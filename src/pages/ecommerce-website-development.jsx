@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import LottieLoop from "../components/lottiecomp";
@@ -9,9 +9,16 @@ import { useSsrPageData } from "../hooks/useSsrPageData";
 import Arrow from "../assets/lotties/right-arrow.json";
 import { StoryShowcase } from "./d2c-performance-marketing.jsx";
 import Divider from "../components/divider";
-import webHero from "../assets/img/ecommerce-website-development1.jpg";
-import webTeam from "../assets/img/ecommerce-website-development2.jpg";
-import webChoice from "../assets/img/ecommerce-website-development3.jpg";
+import ewdHeroDesktop from "../assets/img/ecommerce/ewd-hero-desktop.jpg";
+import ewdHeroPhone from "../assets/img/ecommerce/ewd-hero-phone.jpg";
+import beautyProducts from "../assets/img/ecommerce/beauty-products.jpg";
+import fashionRack from "../assets/img/ecommerce/fashion-rack.jpg";
+import fashionHero from "../assets/img/ecommerce/fashion-hero.jpg";
+import productListing from "../assets/img/ecommerce/product-listing.jpg";
+import checkoutMobile from "../assets/img/ecommerce/checkout-mobile.jpg";
+import electronics from "../assets/img/ecommerce/electronics.jpg";
+import homeLifestyle from "../assets/img/ecommerce/home-lifestyle.jpg";
+import skincareBottles from "../assets/img/ecommerce/skincare-bottles.jpg";
 import razorpayLogo from "../assets/img/razorpay.png";
 import googlePayLogo from "../assets/img/googlepay.png";
 import creditCardLogo from "../assets/img/creditcard.jpg";
@@ -19,6 +26,7 @@ import shiprocketLogo from "../assets/img/shiprocket.png";
 import paytmLogo from "../assets/img/paytm.png";
 import billdeskLogo from "../assets/img/billdesk.jpg";
 import "./ecommerce-marketing.css";
+import "./ecommerce-website-development.css";
 
 function Icon({ children }) {
   return (
@@ -36,54 +44,54 @@ function Icon({ children }) {
   );
 }
 
-const includeIcons = [
-  <Icon key="design"><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M4 9h16M8 13h4" /></Icon>,
-  <Icon key="dev"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4" /></Icon>,
-  <Icon key="pay"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18M7 15h4" /></Icon>,
-  <Icon key="test"><path d="M8 12l2.5 2.5L16 9" /><circle cx="12" cy="12" r="8" /></Icon>,
-];
-
-const serviceIcons = [
-  <Icon key="new"><path d="M6 9h12l-1 10H7L6 9z" /><path d="M9 9V7a3 3 0 0 1 6 0v2" /></Icon>,
-  <Icon key="redesign"><path d="M4 12a8 8 0 0 1 13.5-5.8" /><path d="M16 4v4h-4" /><path d="M20 12a8 8 0 0 1-13.5 5.8" /><path d="M8 20v-4h4" /></Icon>,
-  <Icon key="move"><path d="M4 7h7v10H4z" /><path d="M13 12h6" /><path d="M16 9l3 3-3 3" /></Icon>,
-  <Icon key="custom"><path d="M12 4v16M4 12h16" /><circle cx="12" cy="12" r="8" /></Icon>,
-  <Icon key="speed"><path d="M5 16a7 7 0 1 1 14 0" /><path d="M12 13l3-3" /></Icon>,
-  <Icon key="care"><path d="M12 4l7 3v5c0 4.2-2.8 6.8-7 8-4.2-1.2-7-3.8-7-8V7l7-3z" /></Icon>,
-];
-
-const platformIcons = [
-  <Icon key="hosted"><path d="M7 16h10a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6-1.2A3.5 3.5 0 0 0 7 16z" /></Icon>,
-  <Icon key="woo"><path d="M5 8h14v9H5z" /><path d="M8 8V6a4 4 0 0 1 8 0v2" /></Icon>,
-  <Icon key="custom"><path d="M5 8l7-4 7 4v8l-7 4-7-4z" /><path d="M12 12l7-4M12 12v8M12 12L5 8" /></Icon>,
-];
-
-const categoryIcons = [
-  <Icon key="fmcg"><path d="M4 8h16v10H4z" /><path d="M8 8V6h8v2M4 12h16" /></Icon>,
-  <Icon key="food"><path d="M12 20V10" /><path d="M12 14c-3-.6-5-2.6-5-5 3 .2 5 2 5 5z" /><path d="M12 13c3-.5 5-2 5.4-4.4-3 .4-4.8 1.8-5.4 4.4z" /></Icon>,
-  <Icon key="health"><path d="M12 20s-6-3.6-6-8a3.4 3.4 0 0 1 6-2 3.4 3.4 0 0 1 6 2c0 4.4-6 8-6 8z" /></Icon>,
-  <Icon key="fashion"><path d="M8 6l4 3 4-3 3 2-3 3v9H8V11L5 8z" /></Icon>,
-  <Icon key="life"><path d="M12 8v5M12 13l4 7H8z" /><path d="M8 8h8" /></Icon>,
-];
-
 const PAGE_PATH = "/ecommerce-website-development";
 
 const includes = [
   {
     title: "Store design and user experience",
     text: "How your store looks and feels, from the home page to the product pages and the cart. Good ecommerce web design services make products easy to find and the next step obvious, especially on a mobile device.",
+    tone: "tall",
+    image: fashionHero,
+    icon: (
+      <Icon>
+        <rect x="4" y="5" width="16" height="14" rx="2" />
+        <path d="M4 9h16M8 13h4" />
+      </Icon>
+    ),
   },
   {
     title: "Store development and admin",
     text: "The code and tools behind the design. This covers your product catalogue, search and filters, discount codes, order management and a simple admin panel you can run yourself.",
+    tone: "yellow",
+    image: productListing,
+    icon: (
+      <Icon>
+        <path d="M8 8l-4 4 4 4M16 8l4 4-4 4" />
+      </Icon>
+    ),
   },
   {
     title: "Payments, shipping and integrations",
     text: "UPI, cards and cash on delivery are connected, along with your courier partners, GST invoices and the tools you already use. Orders then move from checkout to doorstep without manual work.",
+    tone: "pink",
+    image: checkoutMobile,
+    icon: (
+      <Icon>
+        <rect x="3" y="6" width="18" height="12" rx="2" />
+        <path d="M3 10h18M7 15h4" />
+      </Icon>
+    ),
   },
   {
     title: "Testing, launch and support",
     text: "Every page, payment, and device is checked before launch. After that, the store is handed over, and we stay available if something needs fixing.",
+    tone: "span2",
+    icon: (
+      <Icon>
+        <path d="M8 12l2.5 2.5L16 9" />
+        <circle cx="12" cy="12" r="8" />
+      </Icon>
+    ),
   },
 ];
 
@@ -91,26 +99,64 @@ const services = [
   {
     title: "New store development",
     text: "Build a new online store from scratch, from the first design to the day it goes live.",
+    icon: (
+      <Icon>
+        <path d="M6 9h12l-1 10H7L6 9z" />
+        <path d="M9 9V7a3 3 0 0 1 6 0v2" />
+      </Icon>
+    ),
   },
   {
     title: "Store redesign",
     text: "Give an older store a cleaner look and an easier path to checkout, without losing what already works.",
+    icon: (
+      <Icon>
+        <path d="M4 12a8 8 0 0 1 13.5-5.8" />
+        <path d="M16 4v4h-4" />
+        <path d="M20 12a8 8 0 0 1-13.5 5.8" />
+        <path d="M8 20v-4h4" />
+      </Icon>
+    ),
   },
   {
     title: "Platform migration",
     text: "Move your store to a better platform, with your products, customers, and Google rankings carried across with care.",
+    icon: (
+      <Icon>
+        <path d="M4 7h7v10H4z" />
+        <path d="M13 12h6" />
+        <path d="M16 9l3 3-3 3" />
+      </Icon>
+    ),
   },
   {
     title: "Custom features and integrations",
     text: "Add what your store is missing, such as subscriptions, bundles, size guides, loyalty points, or links to your inventory and shipping tools.",
+    icon: (
+      <Icon>
+        <path d="M12 4v16M4 12h16" />
+        <circle cx="12" cy="12" r="8" />
+      </Icon>
+    ),
   },
   {
     title: "Speed and conversion fixes",
     text: "Find what slows your store down or makes shoppers leave, then fix the pages and steps that matter most.",
+    icon: (
+      <Icon>
+        <path d="M5 16a7 7 0 1 1 14 0" />
+        <path d="M12 13l3-3" />
+      </Icon>
+    ),
   },
   {
     title: "Store care and support",
     text: "Monthly help to keep your store updated, secure, and running smoothly, so a small issue never costs you a sale.",
+    icon: (
+      <Icon>
+        <path d="M12 4l7 3v5c0 4.2-2.8 6.8-7 8-4.2-1.2-7-3.8-7-8V7l7-3z" />
+      </Icon>
+    ),
   },
 ];
 
@@ -159,16 +205,19 @@ const platforms = [
 const phases = [
   {
     range: "1–2",
+    label: "Plan",
     title: "Weeks 1 and 2: Plan and design",
     text: "We agree on what the store needs and map out the pages. Then you get design samples for the home page, a product page, and the checkout, and you approve a direction before any building starts.",
   },
   {
     range: "3–5",
+    label: "Build",
     title: "Weeks 3 to 5: Build and connect",
     text: "The store is built on a private link that you can open at any time. Products, payments, shipping, and tracking are connected as we go, and you can review progress every week.",
   },
   {
     range: "6",
+    label: "Launch",
     title: "Week 6: Test and go live",
     text: "Every page, payment, and device is tested, and your team is shown how the admin works. The store then goes live on a day you choose, and you receive the logins and files on the same day.",
   },
@@ -294,43 +343,31 @@ const organizationSchema = {
   ],
 };
 
-function Highlight({ children }) {
-  return (
-    <span className="word">
-      <svg
-        className="highlight-shape"
-        width="680"
-        height="125"
-        viewBox="0 0 680 125"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 30.8266L680 0V115.176L340 120.542L0 125V30.8266Z"
-          fill="#EC4899"
-        />
-      </svg>
-      <span>{children}</span>
-    </span>
-  );
-}
+function useEwdReveal() {
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll(".ewdPage .ewdReveal"));
+    if (!nodes.length) return undefined;
 
-function EcomPhoto({ src, alt, priority = false }) {
-  if (!src) return null;
-  return (
-    <figure className="ecomPhoto">
-      <img
-        src={src}
-        alt={alt}
-        width={640}
-        height={480}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        fetchPriority={priority ? "high" : "auto"}
-      />
-    </figure>
-  );
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      nodes.forEach((node) => node.classList.add("isVisible"));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("isVisible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 }
 
 function EcommerceWebsite() {
@@ -339,6 +376,7 @@ function EcommerceWebsite() {
   const homeData = useSsrPageData("/", getHomeData);
   const story = homeData?.our_story;
   const openForm = () => setFormOpen(true);
+  useEwdReveal();
 
   return (
     <>
@@ -369,129 +407,196 @@ function EcommerceWebsite() {
         />
       </Helmet>
 
-      <main className="ecomPage">
-        <section className="container ecomHero">
-          <div className="ecomHeroCopy">
-            <h1>
-              Ecommerce Website Development Company in India for{" "}
-              <Highlight>Stores Built to Sell</Highlight>
-            </h1>
-            <p>
-              GrowBrandz is an ecommerce website development company in India.
-              We design and build stores with the checkout, speed, and tracking
-              that an Indian brand needs from day one.
-            </p>
-            <div className="ecomHeroActions">
-              <button type="button" className="button1" onClick={openForm}>
-                Book a call
-              </button>
-              <Link className="button2" to={{ hash: "#growth-stories" }}>
-                Explore our work
-              </Link>
+      <main className="ewdPage">
+        <section className="container ewdHero">
+          <div className="ewdHeroGrid">
+            <div className="ewdHeroCopy">
+              <p className="ewdEyebrow">Ecommerce Website Development Company in India</p>
+              <h1>
+                Ecommerce Website Development Company in India for{" "}
+                <span className="ewdMark">Stores Built to Sell</span>
+              </h1>
+              <p>
+                GrowBrandz is an ecommerce website development company in India.
+                We design and build stores with the checkout, speed, and tracking
+                that an Indian brand needs from day one.
+              </p>
+              <div className="ewdHeroActions">
+                <button type="button" className="button1" onClick={openForm}>
+                  Book a call
+                </button>
+                <Link className="button2" to={{ hash: "#growth-stories" }}>
+                  Explore our work
+                </Link>
+              </div>
+            </div>
+
+            <div className="ewdHeroStage" aria-hidden="false">
+              <figure className="ewdHeroDesktop">
+                <img
+                  src={ewdHeroDesktop}
+                  alt="Desktop ecommerce website mockup showing fashion, beauty, and lifestyle product collections"
+                  width={960}
+                  height={540}
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </figure>
+              <figure className="ewdHeroPhone">
+                <img
+                  src={ewdHeroPhone}
+                  alt="Smartphone shopping app showing a multi-category ecommerce storefront"
+                  width={360}
+                  height={640}
+                  loading="eager"
+                  decoding="async"
+                />
+              </figure>
+              <figure className="ewdHeroProduct">
+                <img
+                  src={beautyProducts}
+                  alt="Premium beauty product photography"
+                  width={420}
+                  height={420}
+                  loading="eager"
+                  decoding="async"
+                />
+              </figure>
             </div>
           </div>
-          <EcomPhoto
-            priority
-            src={webHero}
-            alt="Hands on a laptop showing an online clothing store, with a phone and a payment card on the desk"
-          />
         </section>
 
-        <section className="container ecomStages">
-          <h2>What our ecommerce website development includes</h2>
-          <p className="ecomIntro">
-            Ecommerce website development is everything that goes into building
-            an online store that people can find, trust, and buy from. Most
-            projects are made up of four parts.
-          </p>
-          <div className="ecomStageGrid">
-            {includes.map((item, index) => (
-              <article key={item.title}>
-                <span>{includeIcons[index]}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="ecomServices">
+        <section className="ewdCaps">
           <div className="container">
-            <div className="ecomServicesHead">
-              <h2>Our ecommerce website development services</h2>
-              <p className="ecomIntro">
-                Whether you are starting fresh or fixing a store you already
-                have, these are the ecommerce website development services
-                GrowBrandz offers.
+            <div className="ewdCapsHead ewdReveal">
+              <h2>What our ecommerce website development includes</h2>
+              <p className="ewdLead">
+                Ecommerce website development is everything that goes into
+                building an online store that people can find, trust, and buy
+                from. Most projects are made up of four parts.
               </p>
             </div>
-            <div className="ecomServiceGrid">
-              {services.map((service, index) => (
-                <article key={service.title}>
-                  <span className="ecomServiceIcon">{serviceIcons[index]}</span>
-                  <div>
-                    <h3>{service.title}</h3>
-                    <p>{service.text}</p>
+            <div className="ewdCapsMosaic">
+              {includes.map((item, index) => (
+                <article
+                  key={item.title}
+                  className={`ewdCap ${item.tone} ${item.image ? "hasMedia" : ""} ewdReveal ewdDelay${index % 3}`.trim()}
+                >
+                  {item.image ? (
+                    <div className="ewdCapShot" aria-hidden="true">
+                      <img src={item.image} alt="" loading="lazy" decoding="async" />
+                    </div>
+                  ) : null}
+                  <div className="ewdCapBody">
+                    <span className="ewdCapIcon">{item.icon}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
                   </div>
-                  <button
-                    type="button"
-                    className={index % 2 === 0 ? "button1" : "button2"}
-                    onClick={openForm}
-                  >
-                    Book a call
-                  </button>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="ecomWhy">
+        <section className="ewdServices">
           <div className="container">
-            <div className="ecomSplit">
-              <div>
-                <h2>Why GrowBrandz stands out from other ecommerce website companies</h2>
-                <p className="ecomIntro">
-                  Every ecommerce website development agency says it has an
-                  expert team and delivers on time. Here is what is actually
-                  different about working with GrowBrandz.
-                </p>
-              </div>
-              <EcomPhoto
-                src={webTeam}
-                alt="Three people planning a layout together around a laptop"
-              />
+            <div className="ewdReveal">
+              <h2>Our ecommerce website development services</h2>
+              <p className="ewdLead">
+                Whether you are starting fresh or fixing a store you already
+                have, these are the ecommerce website development services
+                GrowBrandz offers.
+              </p>
             </div>
-            <ol>
-              {reasons.map((item, index) => (
-                <li key={item.title}>
-                  <span>0{index + 1}</span>
+            <div className="ewdServiceRows">
+              {services.map((service, index) => (
+                <article
+                  key={service.title}
+                  className={`ewdServiceRow ewdReveal ewdDelay${index % 3}`}
+                >
+                  <span>{service.icon}</span>
                   <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
+                    <h3>{service.title}</h3>
+                    <p>{service.text}</p>
                   </div>
-                </li>
+                </article>
               ))}
-            </ol>
-            <div className="ecomWhyActions">
-              <button type="button" className="button1" onClick={openForm}>
-                Book a call
-              </button>
             </div>
           </div>
         </section>
 
-        <section className="container ecomStages">
-          <h2>Which platform fits your store?</h2>
-          <p className="ecomIntro">
-            The right platform depends on your products, your team, and how
-            fast you want to grow. Here is a plain guide to the three common
-            routes.
-          </p>
-          <div className="ecomStageGrid thirds">
+        <section className="ewdWhy">
+          <div className="container ewdWhyInner">
+            <div className="ewdWhySticky ewdReveal">
+              <h2>Why GrowBrandz stands out from other ecommerce website companies</h2>
+              <p className="ewdLead">
+                Every ecommerce website development agency says it has an expert
+                team and delivers on time. Here is what is actually different
+                about working with GrowBrandz.
+              </p>
+              <div className="ewdWhyCollage">
+                <figure>
+                  <img
+                    src={fashionRack}
+                    alt="Fashion products styled for an online store"
+                    width={480}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure>
+                  <img
+                    src={beautyProducts}
+                    alt="Beauty product flat lay for ecommerce"
+                    width={320}
+                    height={320}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <figure>
+                  <img
+                    src={electronics}
+                    alt="Electronics product showcase"
+                    width={320}
+                    height={320}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+            </div>
+            <div className="ewdWhyList">
+              {reasons.map((item, index) => (
+                <article
+                  key={item.title}
+                  className={`ewdWhyItem ewdReveal ewdDelay${index % 3}`}
+                >
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="container ewdTech">
+          <div className="ewdReveal">
+            <h2>Which platform fits your store?</h2>
+            <p className="ewdLead">
+              The right platform depends on your products, your team, and how
+              fast you want to grow. Here is a plain guide to the three common
+              routes.
+            </p>
+          </div>
+          <div className="ewdPlatforms">
             {platforms.map((item, index) => (
-              <article key={item.title}>
-                <span>{platformIcons[index]}</span>
+              <article
+                key={item.title}
+                className={`ewdPlatform ewdReveal ewdDelay${index % 3}`}
+              >
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </article>
@@ -499,8 +604,8 @@ function EcommerceWebsite() {
           </div>
         </section>
 
-        <section className="ecomAsk">
-          <div className="container ecomAskInner">
+        <section className="container ewdFinal">
+          <div className="ewdFinalInner ewdReveal">
             <div>
               <h2>Not sure which to pick?</h2>
               <p>
@@ -513,45 +618,56 @@ function EcommerceWebsite() {
                 Book a call
               </button>
             </div>
-            <EcomPhoto
-              src={webChoice}
-              alt="Two people reviewing a product catalogue together on a laptop"
-            />
+            <div className="ewdFinalArt" aria-hidden="true">
+              <figure>
+                <img src={homeLifestyle} alt="" />
+              </figure>
+              <figure>
+                <img src={skincareBottles} alt="" />
+              </figure>
+            </div>
           </div>
         </section>
 
-        <section className="container ecomDays">
-          <h2>From first call to launch day</h2>
-          <p className="ecomIntro">
-            Most stores launch in about six weeks, though the exact time
-            depends on how many products and features you need. Here is how it
-            usually goes.
-          </p>
-          <ol className="ecomDayTrack">
-            {phases.map((item, index) => (
-              <li key={item.title}>
-                <div className="ecomDayMark" aria-hidden="true">
-                  <span>0{index + 1}</span>
-                  <strong>{item.range}</strong>
-                </div>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <section className="ewdProcess">
+          <div className="container">
+            <div className="ewdProcessHead ewdReveal">
+              <h2>From first call to launch day</h2>
+              <p className="ewdLead">
+                Most stores launch in about six weeks, though the exact time
+                depends on how many products and features you need. Here is how
+                it usually goes.
+              </p>
+            </div>
+            <ol className="ewdJourney">
+              {phases.map((step, index) => (
+                <li
+                  key={step.title}
+                  className={`ewdJourneyItem ewdReveal ewdDelay${index % 3}`}
+                >
+                  <div className="ewdJourneyMark" aria-hidden="true">
+                    <span>{step.label}</span>
+                    <strong>{step.range}</strong>
+                  </div>
+                  <div className="ewdJourneyCopy">
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
-        <section className="ecomMarket">
-          <div className="container ecomMarketInner">
-            <div>
+        <section className="ewdTools">
+          <div className="container ewdToolsInner">
+            <div className="ewdToolsCopy ewdReveal">
               <h2>Connected to the payment and shipping tools you already use</h2>
               <button type="button" className="button1" onClick={openForm}>
                 Book a call
               </button>
             </div>
-            <div className="ecomMarketCollage ecomPayCollage">
+            <div className="ewdToolsCollage ewdReveal" aria-label="Payment and shipping partners">
               {tools.map((tool) => (
                 <span key={tool.name} className={tool.dark ? "logoDark" : undefined}>
                   <img src={tool.src} alt={`${tool.name} logo`} />
@@ -561,29 +677,29 @@ function EcommerceWebsite() {
           </div>
         </section>
 
-        <section className="ecomBrands">
-          <div className="container">
+        <section className="container ewdTech">
+          <div className="ewdReveal">
             <h2>Stores built for your category</h2>
-            <p className="ecomIntro">
+            <p className="ewdLead">
               Shoppers in different categories look for different things, so
               each store is planned around what your buyers need.
             </p>
-            <div className="ecomBrandGrid categories">
-              {categories.map((item, index) => (
-                <article key={item.title}>
-                  <div>
-                    <span className="ecomBrandIcon">{categoryIcons[index]}</span>
-                    <h3>{item.title}</h3>
-                  </div>
-                  <p>{item.text}</p>
-                </article>
-              ))}
-            </div>
+          </div>
+          <div className="ewdCats">
+            {categories.map((item, index) => (
+              <article
+                key={item.title}
+                className={`ewdCat ewdReveal ewdDelay${index % 3}`}
+              >
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="container ecomStories" id="growth-stories">
-          <h2>Explore our growth stories</h2>
+        <section className="container" id="growth-stories" style={{ paddingBottom: "3rem" }}>
+          <h2 className="ewdReveal">Explore our growth stories</h2>
           <StoryShowcase />
         </section>
 
@@ -626,7 +742,7 @@ function EcommerceWebsite() {
                   "Growbrandz was built with one clear belief. Creativity should solve real business problems. After working closely with founders and fast growing D2C brands, we saw a gap between beautiful work and work that truly drives digital sales growth. So we built a team that thinks in strategy, performance, and long term ecommerce revenue growth, not just visuals. We partner closely with brands, understand their goals deeply, and work as an extension of their team to help them scale with clarity and confidence."}
               </p>
               <button type="button" className="button2" onClick={openForm}>
-                Let's talk
+                Let&apos;s talk
               </button>
             </div>
           </div>

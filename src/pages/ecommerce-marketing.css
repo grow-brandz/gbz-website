@@ -251,37 +251,34 @@
 }
 
 .ecomServiceGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7vw;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2vw;
   margin-top: 1.8vw;
 }
 
 .ecomServices article {
-  display: grid;
-  grid-template-columns: 3.6vw minmax(0, 1fr) 16rem;
-  gap: 1.2vw;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85vw;
   margin: 0;
-  padding: 1vw 1.2vw;
+  padding: 1.4vw 1.3vw 1.5vw;
   border-radius: 1.15vw;
   background: var(--background);
-}
-
-.ecomServices article:nth-child(3n + 1) {
-  box-shadow: inset 0.32vw 0 0 var(--secondary);
+  box-shadow: 0.28vw 0.28vw 0 var(--secondary);
 }
 
 .ecomServices article:nth-child(3n + 2) {
-  box-shadow: inset 0.32vw 0 0 var(--primary);
+  box-shadow: 0.28vw 0.28vw 0 var(--primary);
 }
 
 .ecomServices article:nth-child(3n) {
-  box-shadow: inset 0.32vw 0 0 var(--darkpink);
+  box-shadow: 0.28vw 0.28vw 0 var(--darkpink);
 }
 
 .ecomServices article p {
-  margin-top: 0.3vw;
+  margin-top: 0.35vw;
 }
 
 .ecomServiceIcon {
@@ -309,19 +306,52 @@
   color: var(--white);
 }
 
+.ecomServiceCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5vw;
+  margin-top: 1.8vw;
+  padding: 1.4vw 1.6vw;
+  border-radius: 1.15vw;
+  background: var(--secondary);
+  color: var(--white);
+  box-shadow: 0.28vw 0.28vw 0 var(--primary);
+}
+
+.ecomServiceCta h3 {
+  margin: 0;
+  color: var(--white);
+}
+
+.ecomServiceCta p {
+  margin-top: 0.35vw;
+  max-width: 36rem;
+  color: var(--white);
+  opacity: 0.92;
+}
+
 .ecomServices .button1,
 .ecomServices .button2 {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16rem;
+  width: auto;
+  min-width: 12rem;
   height: 3.4rem;
   margin: 0;
-  padding: 0.45rem 0.9rem;
+  padding: 0.45rem 1.4rem;
   white-space: normal;
   text-align: center;
   line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.ecomServiceGrid .button1,
+.ecomServiceGrid .button2 {
+  width: 100%;
+  margin-top: auto;
 }
 
 .ecomMarket {
@@ -1336,21 +1366,30 @@
     font-size: 40px;
   }
 
+  .ecomServiceGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
   .ecomServices article,
   .ecomServices article:nth-child(3n + 1),
   .ecomServices article:nth-child(3n + 2),
   .ecomServices article:nth-child(3n) {
-    grid-template-columns: 52px minmax(0, 1fr);
-    box-shadow: none;
-    border-left: 5px solid var(--secondary);
+    gap: 12px;
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .ecomServices article {
+    box-shadow: 4px 4px 0 var(--secondary);
   }
 
   .ecomServices article:nth-child(3n + 2) {
-    border-left-color: var(--primary);
+    box-shadow: 4px 4px 0 var(--primary);
   }
 
   .ecomServices article:nth-child(3n) {
-    border-left-color: var(--darkpink);
+    box-shadow: 4px 4px 0 var(--darkpink);
   }
 
   .ecomServiceIcon {
@@ -1363,11 +1402,24 @@
     height: 24px;
   }
 
+  .ecomServiceCta {
+    gap: 16px;
+    margin-top: 22px;
+    padding: 20px 18px;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--primary);
+  }
+
   .ecomServices .button1,
   .ecomServices .button2 {
-    grid-column: 1 / -1;
-    width: 100%;
+    width: auto;
+    min-width: 12rem;
     height: 52px;
+  }
+
+  .ecomServiceGrid .button1,
+  .ecomServiceGrid .button2 {
+    width: 100%;
   }
 
   .ecomStageGrid {
@@ -1384,6 +1436,40 @@
   }
 
   .ecomStageGrid span svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ecomIncludesGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .ecomIncludesGrid article {
+    gap: 12px;
+    padding: 22px 18px 20px;
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--secondary);
+  }
+
+  .ecomIncludesGrid article:nth-child(2) {
+    box-shadow: 4px 4px 0 var(--primary);
+  }
+
+  .ecomIncludesGrid article:nth-child(3) {
+    box-shadow: 4px 4px 0 var(--darkpink);
+  }
+
+  .ecomIncludesGrid article:nth-child(4) {
+    box-shadow: 4px 4px 0 var(--pink);
+  }
+
+  .ecomIncludesGrid span {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ecomIncludesGrid span svg {
     width: 20px;
     height: 20px;
   }
@@ -1539,9 +1625,35 @@
     box-shadow: 4px 4px 0 var(--primary);
   }
 
-  .ecomServices article {
+  .ecomIncludesGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ecomIncludesGrid article {
+    gap: 10px;
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .ecomIncludesGrid span {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ecomIncludesGrid span svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ecomServiceGrid {
+    grid-template-columns: 1fr;
     gap: 12px;
-    padding: 14px;
+  }
+
+  .ecomServices article {
+    gap: 10px;
+    padding: 16px 14px;
     border-radius: 16px;
   }
 
@@ -1555,8 +1667,19 @@
     height: 20px;
   }
 
+  .ecomServiceCta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 18px;
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
   .ecomServices .button1,
   .ecomServices .button2 {
+    width: 100%;
+    min-width: 0;
     height: 52px;
   }
 
@@ -1701,6 +1824,82 @@
 
 .ecomWhyActions {
   margin-top: 1.6vw;
+}
+
+.ecomIncludesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.25vw;
+  margin-top: 2.2vw;
+}
+
+.ecomIncludesGrid article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7vw;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 1.45vw 1.3vw 1.4vw;
+  border-radius: 1.25vw;
+  background: var(--white);
+  color: var(--black);
+  box-shadow: 0.28vw 0.28vw 0 var(--secondary);
+}
+
+.ecomIncludesGrid article:nth-child(2) {
+  box-shadow: 0.28vw 0.28vw 0 var(--primary);
+}
+
+.ecomIncludesGrid article:nth-child(3) {
+  box-shadow: 0.28vw 0.28vw 0 var(--darkpink);
+}
+
+.ecomIncludesGrid article:nth-child(4) {
+  box-shadow: 0.28vw 0.28vw 0 var(--pink);
+}
+
+.ecomIncludesGrid span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5vw;
+  height: 2.5vw;
+  border-radius: 1000px;
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.ecomIncludesGrid article:nth-child(2) span {
+  background: var(--primary);
+  color: var(--secondary);
+}
+
+.ecomIncludesGrid article:nth-child(3) span {
+  background: var(--darkpink);
+  color: var(--white);
+}
+
+.ecomIncludesGrid article:nth-child(4) span {
+  background: var(--pink);
+  color: var(--white);
+}
+
+.ecomIncludesGrid span svg {
+  width: 1.2vw;
+  height: 1.2vw;
+}
+
+.ecomIncludesGrid h3 {
+  margin: 0;
+}
+
+.ecomIncludesGrid article p {
+  flex: 1;
+  margin: 0;
 }
 
 .ecomStageGrid.thirds {

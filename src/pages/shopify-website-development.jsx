@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import LottieLoop from "../components/lottiecomp";
@@ -9,14 +9,16 @@ import { useSsrPageData } from "../hooks/useSsrPageData";
 import Arrow from "../assets/lotties/right-arrow.json";
 import { StoryShowcase } from "./d2c-performance-marketing.jsx";
 import Divider from "../components/divider";
-import shopHero from "../assets/img/shopify-website-development1.jpg";
-import shopPay from "../assets/img/shopify-website-development2.jpg";
-import shopReview from "../assets/img/shopify-website-development3.jpg";
+import shopPhoneStore from "../assets/img/shopify/shop-phone-store.jpg";
+import shopDesktopStore from "../assets/img/shopify/shop-desktop-store.jpg";
+import beautyProducts from "../assets/img/shopify/beauty-products.jpg";
+import lifestyleShop from "../assets/img/shopify/lifestyle-shop.jpg";
 import razorpayLogo from "../assets/img/razorpay.png";
 import payuLogo from "../assets/img/payu.png";
 import cashfreeLogo from "../assets/img/cashfree.png";
 import shiprocketLogo from "../assets/img/shiprocket.png";
 import "./ecommerce-marketing.css";
+import "./shopify-website-development.css";
 
 function Icon({ children }) {
   return (
@@ -33,29 +35,6 @@ function Icon({ children }) {
     </svg>
   );
 }
-
-const typeIcons = [
-  <Icon key="theme"><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M4 9h16M8 13h5" /></Icon>,
-  <Icon key="apps"><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></Icon>,
-  <Icon key="custom"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4" /></Icon>,
-  <Icon key="store"><path d="M4 10h16l-1.2 9H5.2L4 10z" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></Icon>,
-];
-
-const serviceIcons = [
-  <Icon key="dev"><path d="M6 9h12l-1 10H7L6 9z" /><path d="M9 9V7a3 3 0 0 1 6 0v2" /></Icon>,
-  <Icon key="design"><path d="M5 16l4-8 3 5 2-3 5 6" /><path d="M4 19h16" /></Icon>,
-  <Icon key="move"><path d="M4 7h7v10H4z" /><path d="M13 12h6" /><path d="M16 9l3 3-3 3" /></Icon>,
-  <Icon key="theme"><path d="M4 6h16v12H4z" /><path d="M8 6V4h8v2" /></Icon>,
-  <Icon key="apps"><path d="M12 4v16M4 12h16" /><circle cx="12" cy="12" r="8" /></Icon>,
-  <Icon key="speed"><path d="M5 16a7 7 0 1 1 14 0" /><path d="M12 13l3-3" /></Icon>,
-];
-
-const teamIcons = [
-  <Icon key="designers"><circle cx="12" cy="8" r="3" /><path d="M6 19c1.2-2.6 3.2-4 6-4s4.8 1.4 6 4" /></Icon>,
-  <Icon key="devs"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4" /></Icon>,
-  <Icon key="lead"><path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" /><path d="M6 19c1-2.4 3-3.5 6-3.5S17 16.6 18 19" /><path d="M18 8h3M19.5 6.5v3" /></Icon>,
-  <Icon key="growth"><path d="M4 16l5-5 3 3 8-8" /><path d="M14 6h6v6" /></Icon>,
-];
 
 const PAGE_PATH = "/shopify-website-development";
 
@@ -82,22 +61,52 @@ const indiaSetup = [
   {
     title: "UPI, cards, and wallet payments",
     text: "Connect payment gateways such as Razorpay, Paytm, and Cashfree to accept UPI, debit cards, credit cards, and supported wallets. We test the payment flow to make sure customers can complete their purchases without unnecessary steps.",
+    icon: (
+      <Icon>
+        <rect x="3" y="6" width="18" height="12" rx="2" />
+        <path d="M3 10h18" />
+      </Icon>
+    ),
   },
   {
     title: "Cash on delivery with order verification",
     text: "Give customers the option to pay when their orders arrive. We can integrate COD verification tools with OTP confirmation and other checks to help reduce fake orders and unnecessary returns.",
+    icon: (
+      <Icon>
+        <path d="M6 9h12l-1 10H7L6 9z" />
+        <path d="M9 9V7a3 3 0 0 1 6 0v2" />
+      </Icon>
+    ),
   },
   {
     title: "GST and invoice configuration",
     text: "Set up your product tax settings and invoice generation based on your business requirements, making order and tax records easier to manage.",
+    icon: (
+      <Icon>
+        <path d="M4 7h16v10H4z" />
+        <path d="M8 7V5h8v2" />
+      </Icon>
+    ),
   },
   {
     title: "Shipping and delivery integration",
     text: "Connect courier platforms such as Shiprocket and other supported delivery partners. Customers can check delivery availability, receive tracking updates, and follow their orders after purchase.",
+    icon: (
+      <Icon>
+        <path d="M4 16l5-5 3 3 8-8" />
+        <path d="M14 6h6v6" />
+      </Icon>
+    ),
   },
   {
     title: "Address and PIN code validation",
     text: "Help customers enter complete delivery details during checkout. PIN code serviceability checks and address validation can reduce avoidable delivery issues.",
+    icon: (
+      <Icon>
+        <circle cx="11" cy="11" r="7" />
+        <path d="M20 20l-3.5-3.5" />
+      </Icon>
+    ),
   },
 ];
 
@@ -105,26 +114,69 @@ const services = [
   {
     title: "Shopify store development",
     text: "Launch a new Shopify store with your product catalogue, collections, payment gateways, shipping options, and essential store settings configured before launch.",
+    tone: "wide",
+    icon: (
+      <Icon>
+        <path d="M6 9h12l-1 10H7L6 9z" />
+        <path d="M9 9V7a3 3 0 0 1 6 0v2" />
+      </Icon>
+    ),
   },
   {
     title: "Shopify website design",
     text: "Create a store that reflects your brand and makes shopping simple. We design homepages, product pages, collection pages, and other important sections with mobile shoppers in mind.",
+    tone: "tall",
+    icon: (
+      <Icon>
+        <path d="M5 16l4-8 3 5 2-3 5 6" />
+        <path d="M4 19h16" />
+      </Icon>
+    ),
   },
   {
     title: "Shopify store migration",
     text: "Moving from WooCommerce, Wix, Magento, or another platform? We help transfer your products, customer information, and important website data while planning URL redirects to protect your existing search visibility.",
+    tone: "",
+    icon: (
+      <Icon>
+        <path d="M4 7h7v10H4z" />
+        <path d="M13 12h6" />
+        <path d="M16 9l3 3-3 3" />
+      </Icon>
+    ),
   },
   {
     title: "Shopify theme customization",
     text: "Make your existing Shopify theme work better for your business. We customise layouts, sections, navigation, and product pages to match your requirements.",
+    tone: "accent",
+    icon: (
+      <Icon>
+        <path d="M4 6h16v12H4z" />
+        <path d="M8 6V4h8v2" />
+      </Icon>
+    ),
   },
   {
     title: "Shopify apps and custom features",
     text: "Need product reviews, subscriptions, loyalty programmes, or other features? We integrate suitable Shopify apps or develop custom functionality when existing apps do not meet your needs.",
+    tone: "soft",
+    icon: (
+      <Icon>
+        <path d="M12 4v16M4 12h16" />
+        <circle cx="12" cy="12" r="8" />
+      </Icon>
+    ),
   },
   {
     title: "Shopify store optimisation",
     text: "Improve page loading speed, mobile usability, navigation, and checkout experience. We identify issues that make shopping difficult and work on practical improvements.",
+    tone: "",
+    icon: (
+      <Icon>
+        <path d="M5 16a7 7 0 1 1 14 0" />
+        <path d="M12 13l3-3" />
+      </Icon>
+    ),
   },
 ];
 
@@ -132,34 +184,55 @@ const team = [
   {
     title: "Shopify website designers",
     text: "Our designers create the visual layout of your store, including the homepage, product pages, and shopping experience. The focus is on making your brand look consistent and your products easy to explore.",
+    icon: (
+      <Icon>
+        <circle cx="12" cy="8" r="3" />
+        <path d="M6 19c1.2-2.6 3.2-4 6-4s4.8 1.4 6 4" />
+      </Icon>
+    ),
   },
   {
     title: "Shopify website developers",
     text: "Our Shopify web developers bring the designs to life. They handle theme development, custom features, payment integrations, shipping connections, and technical setup.",
+    icon: (
+      <Icon>
+        <path d="M8 8l-4 4 4 4M16 8l4 4-4 4" />
+      </Icon>
+    ),
   },
   {
     title: "Dedicated project lead",
     text: "You have one point of contact throughout the project. They share progress updates, coordinate tasks, and help you get answers to your questions.",
+    icon: (
+      <Icon>
+        <path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+        <path d="M6 19c1-2.4 3-3.5 6-3.5S17 16.6 18 19" />
+        <path d="M18 8h3M19.5 6.5v3" />
+      </Icon>
+    ),
   },
   {
     title: "Growth marketing support",
     text: "We also consider what happens after launch. Our marketing team checks important SEO elements, analytics, and conversion tracking so your store is better prepared for marketing campaigns.",
+    icon: (
+      <Icon>
+        <path d="M4 16l5-5 3 3 8-8" />
+        <path d="M14 6h6v6" />
+      </Icon>
+    ),
   },
 ];
 
 const migration = [
   {
-    range: "01",
     title: "Transfer your important store data",
     text: "We migrate your products, images, customer information, and other supported store data. We also check the transferred information against your existing store.",
   },
   {
-    range: "02",
     title: "Set up redirects for existing URLs",
     text: "Your old website URLs are mapped to their relevant new Shopify pages. This helps customers find the right products and helps search engines understand the changes.",
   },
   {
-    range: "03",
     title: "Test before your new store goes live",
     text: "We build and test your Shopify store before switching over. Once the important pages, payments, and checkout are ready and you approve the store, we plan the launch.",
   },
@@ -280,43 +353,31 @@ const organizationSchema = {
   ],
 };
 
-function Highlight({ children }) {
-  return (
-    <span className="word">
-      <svg
-        className="highlight-shape"
-        width="680"
-        height="125"
-        viewBox="0 0 680 125"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 30.8266L680 0V115.176L340 120.542L0 125V30.8266Z"
-          fill="#EC4899"
-        />
-      </svg>
-      <span>{children}</span>
-    </span>
-  );
-}
+function useShopReveal() {
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll(".shopPage .shopReveal"));
+    if (!nodes.length) return undefined;
 
-function EcomPhoto({ src, alt, priority = false }) {
-  if (!src) return null;
-  return (
-    <figure className="ecomPhoto">
-      <img
-        src={src}
-        alt={alt}
-        width={640}
-        height={480}
-        loading={priority ? "eager" : "lazy"}
-        decoding="async"
-        fetchPriority={priority ? "high" : "auto"}
-      />
-    </figure>
-  );
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      nodes.forEach((node) => node.classList.add("isVisible"));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("isVisible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
+    );
+
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 }
 
 function ShopifyDevelopment() {
@@ -325,6 +386,7 @@ function ShopifyDevelopment() {
   const homeData = useSsrPageData("/", getHomeData);
   const story = homeData?.our_story;
   const openForm = () => setFormOpen(true);
+  useShopReveal();
 
   return (
     <>
@@ -355,12 +417,17 @@ function ShopifyDevelopment() {
         />
       </Helmet>
 
-      <main className="ecomPage">
-        <section className="container ecomHero">
-          <div className="ecomHeroCopy">
+      <main className="shopPage">
+        <section className="container shopHero">
+          <div className="shopHeroGlow" aria-hidden="true" />
+          <div className="shopHeroCopy shopReveal">
+            <p className="shopEyebrow">
+              <span className="shopEyebrowDot" aria-hidden="true" />
+              Shopify Website Development Agency in India
+            </p>
             <h1>
               Shopify Website Development Built for{" "}
-              <Highlight>UPI, COD, and Mobile Shoppers</Highlight>
+              <span className="shopMark">UPI, COD, and Mobile Shoppers</span>
             </h1>
             <p>
               Your customers shop on their phones, pay through UPI, and often
@@ -374,7 +441,7 @@ function ShopifyDevelopment() {
               redesign, we help you create an online store that is easy to use
               and ready to grow.
             </p>
-            <div className="ecomHeroActions">
+            <div className="shopHeroActions">
               <button type="button" className="button1" onClick={openForm}>
                 Book a call
               </button>
@@ -383,122 +450,163 @@ function ShopifyDevelopment() {
               </Link>
             </div>
           </div>
-          <EcomPhoto
-            priority
-            src={shopHero}
-            alt="A phone held over a card machine at a shop checkout"
-          />
-        </section>
 
-        <section className="container ecomStages">
-          <h2>What type of Shopify store does your business need?</h2>
-          <p className="ecomIntro">
-            Not every business needs a fully custom Shopify store. The right
-            approach depends on your products, features, budget, and business
-            goals. Here are four ways we can build your store.
-          </p>
-          <div className="ecomStageGrid">
-            {storeTypes.map((item, index) => (
-              <article key={item.title}>
-                <span>{typeIcons[index]}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-          <p className="ecomIntro">
-            Not sure which option is right for your business? Share your
-            requirements, and we will recommend a practical approach that fits
-            your needs.
-          </p>
-          <div className="ecomWhyActions">
-            <button type="button" className="button1" onClick={openForm}>
-              Book a call
-            </button>
-          </div>
-        </section>
-
-        <section className="ecomWhy">
-          <div className="container">
-            <div className="ecomSplit">
-              <div>
-                <h2>Shopify stores designed for the way Indian customers shop</h2>
-                <p className="ecomIntro">
-                  Indian customers have different payment and delivery
-                  preferences. Your store should support these needs from the
-                  beginning. We configure your Shopify store with the right
-                  payment, checkout, tax, and shipping features.
-                </p>
-              </div>
-              <EcomPhoto
-                src={shopPay}
-                alt="A courier with a card machine and a parcel while a customer waits"
+          <div className="shopHeroVisual shopReveal shopRevealDelay1">
+            <span className="shopBlob one" aria-hidden="true" />
+            <span className="shopBlob two" aria-hidden="true" />
+            <figure className="shopHeroDesktop">
+              <img
+                src={shopDesktopStore}
+                alt="Desktop Shopify storefront preview with fashion and beauty products"
+                width={960}
+                height={540}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
               />
-            </div>
-            <ol>
-              {indiaSetup.map((item, index) => (
-                <li key={item.title}>
-                  <span>0{index + 1}</span>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            </figure>
+            <figure className="shopHeroPhone">
+              <img
+                src={shopPhoneStore}
+                alt="Smartphone showing a modern online shopping store"
+                width={360}
+                height={640}
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+            <figure className="shopHeroProduct">
+              <img
+                src={beautyProducts}
+                alt="Premium beauty product photography for an ecommerce brand"
+                width={420}
+                height={420}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
           </div>
         </section>
 
-        <section className="ecomServices">
+        <section className="shopTypes">
           <div className="container">
-            <div className="ecomServicesHead">
-              <h2>Our Shopify website development and design services</h2>
-              <p className="ecomIntro">
-                Whether you are starting a new online store or improving an
-                existing one, our Shopify website development services cover the
-                complete process.
+            <div className="shopReveal">
+              <h2>What type of Shopify store does your business need?</h2>
+              <p className="shopLead">
+                Not every business needs a fully custom Shopify store. The right
+                approach depends on your products, features, budget, and
+                business goals. Here are four ways we can build your store.
               </p>
             </div>
-            <div className="ecomServiceGrid">
-              {services.map((service, index) => (
-                <article key={service.title}>
-                  <span className="ecomServiceIcon">{serviceIcons[index]}</span>
-                  <div>
-                    <h3>{service.title}</h3>
-                    <p>{service.text}</p>
-                  </div>
-                  <button
-                    type="button"
-                    className={index % 2 === 0 ? "button1" : "button2"}
-                    onClick={openForm}
-                  >
-                    Book a call
-                  </button>
+            <div className="shopTypeRow">
+              {storeTypes.map((item, index) => (
+                <article
+                  key={item.title}
+                  className={`shopType shopReveal shopRevealDelay${index % 3}`}
+                >
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="shopLead shopReveal" style={{ marginTop: "1.5rem" }}>
+              Not sure which option is right for your business? Share your
+              requirements, and we will recommend a practical approach that fits
+              your needs.
+            </p>
+            <div className="shopServiceCta shopReveal" style={{ marginTop: "1.25rem" }}>
+              <button type="button" className="button1" onClick={openForm}>
+                Book a call
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="shopWhy">
+          <div className="container shopWhyInner">
+            <div className="shopWhySticky shopReveal">
+              <h2>Shopify stores designed for the way Indian customers shop</h2>
+              <p className="shopLead">
+                Indian customers have different payment and delivery
+                preferences. Your store should support these needs from the
+                beginning. We configure your Shopify store with the right
+                payment, checkout, tax, and shipping features.
+              </p>
+              <figure className="shopWhyVisual">
+                <img
+                  src={lifestyleShop}
+                  alt="Shopper browsing fashion products in a modern retail experience"
+                  width={520}
+                  height={650}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div className="shopWhyGrid">
+              {indiaSetup.map((item, index) => (
+                <article
+                  key={item.title}
+                  className={`shopWhyCard shopReveal shopRevealDelay${index % 3}`}
+                >
+                  <span>{item.icon}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="container ecomStages">
-          <h2>Meet the team behind your Shopify store</h2>
-          <p className="ecomIntro">
-            A successful Shopify project needs more than someone who can design
-            a website or write code. You need a team that understands the
-            complete shopping experience.
-          </p>
-          <p className="ecomIntro">
-            At GrowBrandz, different specialists work together to take your
-            store from idea to launch.
-          </p>
-          <div className="ecomStageGrid">
-            {team.map((item, index) => (
-              <article key={item.title}>
-                <span>{teamIcons[index]}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+        <section className="container shopServices">
+          <div className="shopServicesHead shopReveal">
+            <h2>Our Shopify website development and design services</h2>
+            <p className="shopLead">
+              Whether you are starting a new online store or improving an
+              existing one, our Shopify website development services cover the
+              complete process.
+            </p>
+          </div>
+          <div className="shopServiceBoard">
+            {services.map((service, index) => (
+              <article
+                key={service.title}
+                className={`shopService ${service.tone} shopReveal shopRevealDelay${index % 3}`.trim()}
+              >
+                <span className="shopServiceIcon">{service.icon}</span>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section className="shopTeam">
+          <div className="container">
+            <div className="shopReveal">
+              <h2>Meet the team behind your Shopify store</h2>
+              <p className="shopLead">
+                A successful Shopify project needs more than someone who can
+                design a website or write code. You need a team that understands
+                the complete shopping experience.
+              </p>
+              <p className="shopLead">
+                At GrowBrandz, different specialists work together to take your
+                store from idea to launch.
+              </p>
+            </div>
+            <div className="shopTeamGrid">
+              {team.map((item, index) => (
+                <article
+                  key={item.title}
+                  className={`shopTeamCard shopReveal shopRevealDelay${index % 3}`}
+                >
+                  <span>{item.icon}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -541,7 +649,7 @@ function ShopifyDevelopment() {
                   "Growbrandz was built with one clear belief. Creativity should solve real business problems. After working closely with founders and fast growing D2C brands, we saw a gap between beautiful work and work that truly drives digital sales growth. So we built a team that thinks in strategy, performance, and long term ecommerce revenue growth, not just visuals. We partner closely with brands, understand their goals deeply, and work as an extension of their team to help them scale with clarity and confidence."}
               </p>
               <button type="button" className="button2" onClick={openForm}>
-                Let's talk
+                Let&apos;s talk
               </button>
             </div>
           </div>
@@ -572,56 +680,54 @@ function ShopifyDevelopment() {
           />
         </section>
 
-        <section className="container ecomDays">
-          <h2>Moving your existing store to Shopify? We make the transition easier</h2>
-          <p className="ecomIntro">
-            Changing your ecommerce platform can feel risky, especially when you
-            already have customers and search traffic. We plan the migration
-            carefully to minimise disruption.
-          </p>
-          <ol className="ecomDayTrack">
+        <section className="container shopMigrate">
+          <div className="shopReveal">
+            <h2>Moving your existing store to Shopify? We make the transition easier</h2>
+            <p className="shopLead">
+              Changing your ecommerce platform can feel risky, especially when
+              you already have customers and search traffic. We plan the
+              migration carefully to minimise disruption.
+            </p>
+          </div>
+          <div className="shopMigrateGrid">
             {migration.map((item, index) => (
-              <li key={item.title}>
-                <div className="ecomDayMark" aria-hidden="true">
-                  <span>0{index + 1}</span>
-                  <strong>{item.range}</strong>
-                </div>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              </li>
+              <article
+                key={item.title}
+                className={`shopMigrateCard shopReveal shopRevealDelay${index % 3}`}
+              >
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
             ))}
-          </ol>
+          </div>
         </section>
 
-        <section className="ecomFestive">
+        <section className="shopProcess">
           <div className="container">
-            <h2>What happens after your Shopify store launches?</h2>
-            <p className="ecomIntro">
-              Launching your store is only the beginning. We also help you
-              monitor its performance during the first 30 days.
-            </p>
-            <div className="ecomFestiveBoard">
-              <EcomPhoto
-                src={shopReview}
-                alt="A team reviewing work together on a screen"
-              />
-              <ol className="ecomFestiveSteps">
-                {afterLaunch.map((item) => (
-                  <li key={item.title}>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                  </li>
-                ))}
-              </ol>
+            <div className="shopReveal">
+              <h2>What happens after your Shopify store launches?</h2>
+              <p className="shopLead">
+                Launching your store is only the beginning. We also help you
+                monitor its performance during the first 30 days.
+              </p>
+            </div>
+            <div className="shopAfter">
+              {afterLaunch.map((item, index) => (
+                <article
+                  key={item.title}
+                  className={`shopReveal shopRevealDelay${index % 3}`}
+                >
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="ecomMarket">
-          <div className="container ecomMarketInner">
-            <div>
+        <section className="shopTools">
+          <div className="container shopToolsInner">
+            <div className="shopToolsCopy shopReveal">
               <h2>Connect your Shopify store with the tools you already use</h2>
               <p>
                 Your online store should work smoothly with the tools that
@@ -633,9 +739,15 @@ function ShopifyDevelopment() {
                 Book a call
               </button>
             </div>
-            <div className="ecomMarketCollage ecomPayCollage quad">
-              {tools.map((tool) => (
-                <span key={tool.name} className={tool.dark ? "logoDark" : undefined}>
+            <div
+              className="shopToolsCollage shopReveal"
+              aria-label="Payment and shipping partners"
+            >
+              {tools.map((tool, index) => (
+                <span
+                  key={tool.name}
+                  className={`shopToolTile ${tool.dark ? "logoDark" : ""} shopToolTile${index + 1}`.trim()}
+                >
                   <img src={tool.src} alt={`${tool.name} logo`} />
                 </span>
               ))}
@@ -643,8 +755,8 @@ function ShopifyDevelopment() {
           </div>
         </section>
 
-        <section className="container ecomStories" id="growth-stories">
-          <h2>Explore our growth stories</h2>
+        <section className="container shopStories" id="growth-stories">
+          <h2 className="shopReveal">Explore our growth stories</h2>
           <StoryShowcase />
         </section>
 
