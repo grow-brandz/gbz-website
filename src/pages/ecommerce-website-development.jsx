@@ -17,16 +17,22 @@ import fashionHero from "../assets/img/ecommerce/fashion-hero.jpg";
 import productListing from "../assets/img/ecommerce/product-listing.jpg";
 import checkoutMobile from "../assets/img/ecommerce/checkout-mobile.jpg";
 import electronics from "../assets/img/ecommerce/electronics.jpg";
-import homeLifestyle from "../assets/img/ecommerce/home-lifestyle.jpg";
-import skincareBottles from "../assets/img/ecommerce/skincare-bottles.jpg";
-import razorpayLogo from "../assets/img/razorpay.png";
-import googlePayLogo from "../assets/img/googlepay.png";
-import creditCardLogo from "../assets/img/creditcard.jpg";
-import shiprocketLogo from "../assets/img/shiprocket.png";
-import paytmLogo from "../assets/img/paytm.png";
-import billdeskLogo from "../assets/img/billdesk.jpg";
+import platformChoice from "../assets/img/ecommerce/ewd-platform-choice.jpg";
+import zamZamLogo from "../assets/brands/ZAM_ZAM.png";
+import rioGrandeLogo from "../assets/brands/Rio grande.png";
+import earsLogoImage from "../assets/brands/Ears Lovingly.png";
+import dripLogo from "../assets/brands/Drip.png";
+import veeVeeLogo from "../assets/brands/Vee Vee.png";
 import "./ecommerce-marketing.css";
 import "./ecommerce-website-development.css";
+
+const clientBrands = [
+  { name: "Zam Zam", logo: zamZamLogo },
+  { name: "Rio Grande", logo: rioGrandeLogo },
+  { name: "Ears Lovingly", logo: earsLogoImage },
+  { name: "Drip", logo: dripLogo },
+  { name: "Vee Vee", logo: veeVeeLogo },
+];
 
 function Icon({ children }) {
   return (
@@ -205,31 +211,19 @@ const platforms = [
 const phases = [
   {
     range: "1–2",
-    label: "Plan",
-    title: "Weeks 1 and 2: Plan and design",
+    title: "Plan and design",
     text: "We agree on what the store needs and map out the pages. Then you get design samples for the home page, a product page, and the checkout, and you approve a direction before any building starts.",
   },
   {
     range: "3–5",
-    label: "Build",
-    title: "Weeks 3 to 5: Build and connect",
+    title: "Build and connect",
     text: "The store is built on a private link that you can open at any time. Products, payments, shipping, and tracking are connected as we go, and you can review progress every week.",
   },
   {
     range: "6",
-    label: "Launch",
-    title: "Week 6: Test and go live",
+    title: "Test and go live",
     text: "Every page, payment, and device is tested, and your team is shown how the admin works. The store then goes live on a day you choose, and you receive the logins and files on the same day.",
   },
-];
-
-const tools = [
-  { name: "Razorpay", src: razorpayLogo, dark: true },
-  { name: "Google Pay", src: googlePayLogo },
-  { name: "Credit Cards", src: creditCardLogo },
-  { name: "Shiprocket", src: shiprocketLogo },
-  { name: "Paytm", src: paytmLogo },
-  { name: "BillDesk", src: billdeskLogo },
 ];
 
 const categories = [
@@ -411,15 +405,19 @@ function EcommerceWebsite() {
         <section className="container ewdHero">
           <div className="ewdHeroGrid">
             <div className="ewdHeroCopy">
-              <p className="ewdEyebrow">Ecommerce Website Development Company in India</p>
-              <h1>
-                Ecommerce Website Development Company in India for{" "}
+              <h1 className="ewdHeroTitle">
+                <span>Ecommerce Website Development</span>
+                <span>Company in India for</span>
                 <span className="ewdMark">Stores Built to Sell</span>
               </h1>
-              <p>
-                GrowBrandz is an ecommerce website development company in India.
-                We design and build stores with the checkout, speed, and tracking
-                that an Indian brand needs from day one.
+              <p className="ewdHeroLead">
+                <span>GrowBrandz is an ecommerce website development company</span>
+                <span>
+                  in India. We design and build stores with the checkout,
+                </span>
+                <span>
+                  speed, and tracking that an Indian brand needs from day one.
+                </span>
               </p>
               <div className="ewdHeroActions">
                 <button type="button" className="button1" onClick={openForm}>
@@ -465,6 +463,22 @@ function EcommerceWebsite() {
               </figure>
             </div>
           </div>
+          <div className="d2cBrandMarquee" style={{ margin: "2rem auto 0" }}>
+            <div className="d2cBrandTrack">
+              {[0, 1].map((copy) => (
+                <ul className="d2cBrands" key={copy} aria-hidden={copy === 1}>
+                  {clientBrands.map((brand) => (
+                    <li key={`${brand.name}-${copy}`}>
+                      <img
+                        src={brand.logo}
+                        alt={copy === 0 ? `${brand.name} logo` : ""}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="ewdCaps">
@@ -501,7 +515,7 @@ function EcommerceWebsite() {
 
         <section className="ewdServices">
           <div className="container">
-            <div className="ewdReveal">
+            <div className="ewdServicesHead ewdReveal">
               <h2>Our ecommerce website development services</h2>
               <p className="ewdLead">
                 Whether you are starting fresh or fixing a store you already
@@ -522,6 +536,18 @@ function EcommerceWebsite() {
                   </div>
                 </article>
               ))}
+            </div>
+            <div className="ewdServicesCta ewdReveal">
+              <div className="ewdServicesCtaCopy">
+                <h3>Starting fresh or fixing a store you already have?</h3>
+                <p>
+                  Tell us what you need, and we will share the right next step
+                  for your ecommerce store.
+                </p>
+              </div>
+              <button type="button" className="button1" onClick={openForm}>
+                Book a call
+              </button>
             </div>
           </div>
         </section>
@@ -583,7 +609,7 @@ function EcommerceWebsite() {
         </section>
 
         <section className="container ewdTech">
-          <div className="ewdReveal">
+          <div className="ewdSectionHead ewdReveal">
             <h2>Which platform fits your store?</h2>
             <p className="ewdLead">
               The right platform depends on your products, your team, and how
@@ -618,14 +644,16 @@ function EcommerceWebsite() {
                 Book a call
               </button>
             </div>
-            <div className="ewdFinalArt" aria-hidden="true">
-              <figure>
-                <img src={homeLifestyle} alt="" />
-              </figure>
-              <figure>
-                <img src={skincareBottles} alt="" />
-              </figure>
-            </div>
+            <figure className="ewdFinalArt">
+              <img
+                src={platformChoice}
+                alt="Two people reviewing an ecommerce store design on a laptop"
+                width={720}
+                height={540}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
           </div>
         </section>
 
@@ -646,7 +674,7 @@ function EcommerceWebsite() {
                   className={`ewdJourneyItem ewdReveal ewdDelay${index % 3}`}
                 >
                   <div className="ewdJourneyMark" aria-hidden="true">
-                    <span>{step.label}</span>
+                    <span>Weeks</span>
                     <strong>{step.range}</strong>
                   </div>
                   <div className="ewdJourneyCopy">
@@ -667,18 +695,11 @@ function EcommerceWebsite() {
                 Book a call
               </button>
             </div>
-            <div className="ewdToolsCollage ewdReveal" aria-label="Payment and shipping partners">
-              {tools.map((tool) => (
-                <span key={tool.name} className={tool.dark ? "logoDark" : undefined}>
-                  <img src={tool.src} alt={`${tool.name} logo`} />
-                </span>
-              ))}
-            </div>
           </div>
         </section>
 
         <section className="container ewdTech">
-          <div className="ewdReveal">
+          <div className="ewdSectionHead ewdReveal">
             <h2>Stores built for your category</h2>
             <p className="ewdLead">
               Shoppers in different categories look for different things, so
@@ -698,8 +719,10 @@ function EcommerceWebsite() {
           </div>
         </section>
 
-        <section className="container" id="growth-stories" style={{ paddingBottom: "3rem" }}>
-          <h2 className="ewdReveal">Explore our growth stories</h2>
+        <section className="container ewdStories" id="growth-stories">
+          <div className="ewdSectionHead ewdReveal">
+            <h2>Explore our growth stories</h2>
+          </div>
           <StoryShowcase />
         </section>
 

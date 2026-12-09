@@ -12,9 +12,9 @@
 
 .ewdPage h1,
 .ewdPage h1 * {
-  font-size: clamp(2.35rem, 5.1vw, 5.2rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
 }
 
 .ewdPage h2,
@@ -91,36 +91,53 @@
 /* ---------- Hero (split composition) ---------- */
 .ewdHero {
   position: relative;
-  padding-top: clamp(5.5rem, 7.5vw, 7.5rem);
+  padding-top: clamp(8rem, 11vw, 10.5rem);
   padding-bottom: clamp(2.5rem, 4vw, 4rem);
 }
 
 .ewdHeroGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
-  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.95fr);
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
   align-items: center;
 }
 
-.ewdEyebrow {
-  display: inline-flex;
-  margin-bottom: 1rem;
-  padding: 0.4rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(104, 66, 239, 0.1);
-  color: var(--ewd-purple);
-  font-family: "Poppins", sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
+.ewdHeroCopy h1,
+.ewdHeroTitle {
+  width: fit-content;
+  max-width: 100%;
 }
 
-.ewdHeroCopy h1 {
-  max-width: 13ch;
+.ewdHeroTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.08em;
 }
 
-.ewdHeroCopy > p {
-  max-width: 34rem;
-  margin-top: 1.2rem;
+.ewdHeroTitle > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.ewdHeroTitle .ewdMark {
+  width: fit-content;
+}
+
+.ewdHeroLead {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.95rem;
+  line-height: 1.55;
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+}
+
+.ewdHeroLead span {
+  display: block;
+  white-space: nowrap;
 }
 
 .ewdHeroActions {
@@ -164,7 +181,10 @@
 
 .ewdHeroStage {
   position: relative;
-  min-height: clamp(320px, 34vw, 460px);
+  width: 100%;
+  max-width: 560px;
+  justify-self: end;
+  min-height: clamp(340px, 34vw, 480px);
   opacity: 1;
 }
 
@@ -197,7 +217,7 @@
 .ewdHeroProduct {
   position: absolute;
   right: 0;
-  bottom: -4%;
+  bottom: -2%;
   z-index: 2;
   width: 32%;
   overflow: hidden;
@@ -221,6 +241,15 @@
   object-fit: cover;
 }
 
+.ewdHeroDesktop img,
+.ewdHeroPhone img,
+.ewdHeroProduct img {
+  image-rendering: auto;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
 /* ---------- Capabilities mosaic ---------- */
 .ewdCaps {
   padding: clamp(3rem, 5vw, 5rem) 0;
@@ -228,8 +257,29 @@
 }
 
 .ewdCapsHead {
-  max-width: 42rem;
-  margin-bottom: 1.75rem;
+  max-width: none;
+  margin: 0 auto 1.75rem;
+  text-align: center;
+}
+
+.ewdCapsHead h2 {
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.ewdCapsHead .ewdLead {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 44rem;
+}
+
+@media (max-width: 1200px) {
+  .ewdCapsHead h2 {
+    white-space: normal;
+    max-width: 18em;
+  }
 }
 
 .ewdCapsMosaic {
@@ -531,8 +581,19 @@
 }
 
 .ewdProcessHead {
-  max-width: 40rem;
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  max-width: 44rem;
+  margin: 0 auto clamp(1.75rem, 3vw, 2.5rem);
+  text-align: center;
+}
+
+.ewdProcessHead h2 {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ewdProcessHead .ewdLead {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .ewdJourney {
@@ -633,10 +694,68 @@
   background: #fff;
 }
 
+.ewdServicesHead {
+  margin: 0 auto 0.25rem;
+  text-align: center;
+}
+
+.ewdServicesHead h2 {
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.ewdServicesHead .ewdLead {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 44rem;
+}
+
+@media (max-width: 1200px) {
+  .ewdServicesHead h2 {
+    white-space: normal;
+    max-width: 18em;
+  }
+}
+
 .ewdServiceRows {
   display: grid;
   gap: 0.75rem;
   margin-top: 1.5rem;
+}
+
+.ewdServicesCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 1.75rem;
+  margin-top: 1.75rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 1.25rem;
+  background: var(--ewd-purple);
+  color: #fff;
+  box-shadow: 0.28rem 0.28rem 0 var(--ewd-yellow);
+}
+
+.ewdServicesCtaCopy {
+  flex: 1 1 16rem;
+  max-width: 36rem;
+}
+
+.ewdServicesCtaCopy h3 {
+  margin: 0 0 0.35rem;
+  color: #fff;
+}
+
+.ewdServicesCtaCopy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ewdServicesCta .button1 {
+  flex: 0 0 auto;
 }
 
 .ewdServiceRow {
@@ -683,6 +802,31 @@
 }
 
 /* ---------- Platforms + tech ---------- */
+.ewdSectionHead {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ewdSectionHead h2 {
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ewdSectionHead .ewdLead {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 44rem;
+}
+
+.ewdStories {
+  padding-bottom: 3rem;
+}
+
+.ewdStories .ewdSectionHead {
+  margin-bottom: 1.5rem;
+}
+
 .ewdTech {
   padding: clamp(3rem, 5vw, 4.5rem) 0;
 }
@@ -730,70 +874,28 @@
 }
 
 .ewdToolsInner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  justify-content: center;
   align-items: center;
   padding-top: clamp(2.4rem, 4.5vw, 4rem);
   padding-bottom: clamp(2.4rem, 4.5vw, 4rem);
 }
 
+.ewdToolsCopy {
+  max-width: 40rem;
+  text-align: center;
+}
+
 .ewdToolsCopy h2,
 .ewdToolsCopy h2 * {
   color: #fff;
-  max-width: 14em;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .ewdToolsCopy .button1 {
   margin-top: 1.35rem;
-}
-
-.ewdToolsCollage {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.55rem, 1vw, 0.85rem);
-  padding: clamp(0.7rem, 1.2vw, 1rem);
-  border-radius: 1.35rem;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(6px);
-}
-
-.ewdToolsCollage span {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1.35;
-  padding: 12%;
-  border-radius: 1rem;
-  background: #fff;
-  overflow: hidden;
-  transition: transform 0.35s ease;
-}
-
-.ewdToolsCollage span:nth-child(odd) {
-  transform: rotate(-2.5deg);
-}
-
-.ewdToolsCollage span:nth-child(even) {
-  transform: rotate(2.5deg);
-}
-
-.ewdToolsCollage span:hover {
-  transform: rotate(0deg) translateY(-4px);
-}
-
-.ewdToolsCollage img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.ewdToolsCollage .logoDark {
-  background: #111;
-}
-
-.ewdToolsCollage .logoDark img {
-  filter: brightness(0) invert(1);
 }
 
 .ewdCats {
@@ -852,37 +954,37 @@
 
 .ewdFinalArt {
   position: relative;
-  min-height: 15rem;
-}
-
-.ewdFinalArt figure {
-  position: absolute;
   overflow: hidden;
   margin: 0;
-  border-radius: 1.2rem;
+  width: 100%;
+  min-height: 15rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.25rem;
   border: 3px solid #fff;
+  box-shadow: 0.35rem 0.35rem 0 var(--ewd-pink);
 }
 
-.ewdFinalArt figure:first-child {
-  inset: 0 22% 22% 0;
-  box-shadow: 0.3rem 0.3rem 0 var(--ewd-pink);
-}
-
-.ewdFinalArt figure:last-child {
-  inset: 28% 0 0 28%;
-  box-shadow: 0.3rem 0.3rem 0 var(--ewd-purple);
+.ewdFinalArt img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .ewdPage .homeFAQ {
-  background: var(--ewd-cream);
-  color: var(--ewd-ink);
+  background-color: var(--ewd-pink);
+  background-image: url("data:image/svg+xml,%3Csvg width='104' height='107' viewBox='0 0 104 107' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0.5' y='0.5' width='103' height='106' fill='none' stroke='%23000000' stroke-opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  color: #fff;
 }
 
 .ewdPage .homeFAQ h2,
 .ewdPage .homeFAQ h2 * {
-  color: var(--ewd-ink);
+  color: #fff;
   text-align: center;
   max-width: 14em;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .ewdPage .homeFAQ .faqQuestion,
@@ -890,6 +992,15 @@
   font-family: "Signate", sans-serif;
   font-size: clamp(1.1rem, 2vw, 1.85rem);
   color: #fff;
+}
+
+.ewdPage .homeFAQ .faqItem.open .faqQuestion,
+.ewdPage .homeFAQ .faqItem.open .faqQuestion * {
+  color: var(--ewd-purple);
+}
+
+.ewdPage .homeFAQ .faqItem.open .faqAnswer {
+  color: var(--ewd-ink);
 }
 
 .ewdPage .faqAnswer {
@@ -928,7 +1039,8 @@
   .ewdHeroStage {
     width: min(100%, 520px);
     margin: 0 auto;
-    min-height: 340px;
+    justify-self: center;
+    min-height: 380px;
   }
 
   .ewdCapsMosaic {
@@ -945,14 +1057,6 @@
     position: static;
   }
 
-  .ewdToolsInner {
-    grid-template-columns: 1fr;
-  }
-
-  .ewdToolsCollage {
-    max-width: 28rem;
-  }
-
   .ewdJourney::before {
     display: none;
   }
@@ -964,9 +1068,22 @@
   .ewdCats {
     grid-template-columns: 1fr 1fr;
   }
+
+  .ewdHeroLead span,
+  .ewdHeroTitle > span {
+    white-space: normal;
+  }
 }
 
 @media (max-width: 766px) {
+  .ewdHero {
+    padding-top: 7.5rem;
+  }
+
+  .ewdHeroLead {
+    font-size: 0.95rem;
+  }
+
   .ewdHeroActions {
     flex-direction: column;
   }
@@ -974,14 +1091,28 @@
   .ewdHeroActions .button1,
   .ewdHeroActions .button2,
   .ewdFinalInner .button2,
-  .ewdToolsCopy .button1 {
+  .ewdToolsCopy .button1,
+  .ewdServicesCta .button1 {
     width: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ewdServicesCta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.2rem 1.15rem;
   }
 
   .ewdCapsMosaic,
-  .ewdWhyCollage,
   .ewdCats {
     grid-template-columns: 1fr;
+  }
+
+  .ewdWhyCollage {
+    display: none;
   }
 
   .ewdJourneyItem {
@@ -992,21 +1123,16 @@
     font-size: 1.45rem;
   }
 
-  .ewdToolsCollage {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: none;
-  }
-
   .ewdHeroStage {
-    min-height: 300px;
+    min-height: 320px;
   }
 
   .ewdHeroDesktop {
-    width: 88%;
+    width: 90%;
   }
 
   .ewdHeroPhone {
-    width: 44%;
+    width: 42%;
   }
 
   .ewdHeroProduct {
@@ -1035,7 +1161,8 @@
 
   .ewdFinalArt {
     min-height: 14rem;
-    max-width: 20rem;
+    max-width: none;
+    aspect-ratio: 16 / 10;
   }
 }
 

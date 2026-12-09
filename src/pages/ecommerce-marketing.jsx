@@ -21,7 +21,20 @@ import nykaaLogo from "../assets/img/nykaa.png";
 import jiomartLogo from "../assets/img/jiomart.png";
 import snapdealLogo from "../assets/img/snapdeal.png";
 import ecomCall from "../assets/img/ecom-call.jpg";
+import zamZamLogo from "../assets/brands/ZAM_ZAM.png";
+import rioGrandeLogo from "../assets/brands/Rio grande.png";
+import earsLogoImage from "../assets/brands/Ears Lovingly.png";
+import dripLogo from "../assets/brands/Drip.png";
+import veeVeeLogo from "../assets/brands/Vee Vee.png";
 import "./ecommerce-marketing.css";
+
+const clientBrands = [
+  { name: "Zam Zam", logo: zamZamLogo },
+  { name: "Rio Grande", logo: rioGrandeLogo },
+  { name: "Ears Lovingly", logo: earsLogoImage },
+  { name: "Drip", logo: dripLogo },
+  { name: "Vee Vee", logo: veeVeeLogo },
+];
 
 function StageIcon({ index }) {
   const common = {
@@ -203,17 +216,17 @@ const services = [
 const days = [
   {
     range: "1–30",
-    title: "Days 1 to 30: get the basics right",
+    title: "Get the basics right",
     text: "We study your store, your buyers and your past results, and set up tracking so every order can be traced to where it came from. You receive a short plan that says what will happen first and why.",
   },
   {
     range: "31–60",
-    title: "Days 31 to 60: test what sells",
+    title: "Test what sells",
     text: "The first campaigns go live as small tests. GrowBrandz tries different offers, messages and channels, then keeps what brings orders and drops what does not.",
   },
   {
     range: "61–90",
-    title: "Days 61 to 90: grow what works",
+    title: "Grow what works",
     text: "Budget moves toward the channels that are paying back, and the next set of ideas goes into testing. By the end of month three you have a clear picture of what works for your store and a plan for the next quarter.",
   },
 ];
@@ -490,6 +503,22 @@ function EcommerceMarketing() {
             src={ecomHero}
             alt="A laptop and phone showing a store, ads, search and messages together"
           />
+          <div className="d2cBrandMarquee" style={{ gridColumn: "1 / -1", margin: "1.5rem auto 0" }}>
+            <div className="d2cBrandTrack">
+              {[0, 1].map((copy) => (
+                <ul className="d2cBrands" key={copy} aria-hidden={copy === 1}>
+                  {clientBrands.map((brand) => (
+                    <li key={`${brand.name}-${copy}`}>
+                      <img
+                        src={brand.logo}
+                        alt={copy === 0 ? `${brand.name} logo` : ""}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
         </section>
 
         <section className="ecomWhy">
@@ -1009,7 +1038,7 @@ function EcommerceMarketing() {
                 className="ecomDashCta button1"
                 onClick={openForm}
               >
-                Book a call
+                Download report
               </button>
             </article>
           </div>

@@ -16,6 +16,13 @@
     "gsap"
   ]
 
+# Dynamic XML sitemap (includes static routes + live WordPress blog posts on growbrandz.com)
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/sitemap"
+  status = 200
+  force = true
+
 # Force HTML routes through SSR so a leftover index.html cannot shadow "/"
 # (Netlify serves publish files before non-forced redirects).
 [[redirects]]

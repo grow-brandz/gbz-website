@@ -1270,44 +1270,64 @@
   }
 
   .ecomDash {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
   }
 
-  .ecomDashBoard,
+  .ecomDashBoard {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ecomDashCard {
+    width: 100%;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .ecomDashBoard::before,
+  .ecomDashPlate {
+    display: none;
+  }
+
+  .ecomDashCta,
+  .ecomDashBoard:hover .ecomDashCta,
+  .ecomDashBoard:focus-within .ecomDashCta {
+    position: static;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: fit-content;
+    min-width: 200px;
+    margin: 18px auto 0;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .ecomDashNote {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px;
+    border-radius: 14px;
+    justify-self: stretch;
+    align-self: stretch;
+  }
+
   .note1,
   .note2,
   .note3,
   .note4,
   .note5,
   .note6 {
-    grid-column: 1;
-  }
-
-  .ecomDashBoard { grid-row: 1; }
-
-  .ecomDashBoard::before {
-    display: none;
-  }
-
-  .ecomDashCta {
-    position: static;
-    display: block;
-    width: fit-content;
-    margin: 16px auto 0;
-    opacity: 1;
-    pointer-events: auto;
-    transform: none;
-  }
-  .note1 { grid-row: 2; }
-  .note2 { grid-row: 3; }
-  .note3 { grid-row: 4; }
-  .note4 { grid-row: 5; }
-  .note5 { grid-row: 6; }
-  .note6 { grid-row: 7; }
-
-  .ecomDashPlate {
-    inset: 10px 8px -8px 12px;
+    grid-column: auto;
+    grid-row: auto;
   }
 
   .ecomDayTrack {
@@ -1712,17 +1732,60 @@
     left: 32px;
   }
 
-  .ecomDashHead,
+  .ecomDash {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ecomDashCard {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .ecomDashCta,
+  .ecomDashBoard:hover .ecomDashCta,
+  .ecomDashBoard:focus-within .ecomDashCta {
+    width: 100%;
+    max-width: 260px;
+    margin-top: 14px;
+  }
+
+  .ecomDashHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .ecomDashTools {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .ecomCostBody,
   .ecomRepeatBody,
   .ecomNextBody {
     flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
   }
 
-  .ecomDashGrid,
+  .ecomDashGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
   .ecomMetricPair,
   .ecomChannelPair {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ecomWidget {
+    padding: 12px;
+    border-radius: 12px;
   }
 
   .ecomWidgetOrders,
@@ -1735,14 +1798,14 @@
   }
 
   .ecomDashBrand strong {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .ecomMetricPair strong,
   .ecomWidgetCost strong,
   .ecomRepeatBody strong,
   .ecomChannelPair strong {
-    font-size: 26px;
+    font-size: 20px;
   }
 
   .ecomCheckList span {

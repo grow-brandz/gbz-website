@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import BlogCard from "../components/blogCard";
+import { PageSeo } from "../components/PageSeo.jsx";
 import { useInitialData } from "../ssr/InitialDataContext.jsx";
 import { getCachedBlogPosts, loadBlogPosts } from "../services/blogApi.js";
 
@@ -44,24 +44,11 @@ function Blog() {
 
   return (
     <>
-      <Helmet>
-        <title>Blog | Growbrandz</title>
-
-        <meta
-          name="description"
-          content="Stories, perspectives, and process notes from the Growbrandz team on D2C ecommerce marketing, brand growth, and everything in between."
-        />
-
-        <meta
-          property="og:title"
-          content="Blog | Growbrandz"
-        />
-
-        <meta
-          property="og:description"
-          content="Stories, perspectives, and process notes from the Growbrandz team on D2C ecommerce marketing, brand growth, and everything in between."
-        />
-      </Helmet>
+      <PageSeo
+        title="Blog | Growbrandz"
+        description="Stories, perspectives, and process notes from the Growbrandz team on D2C ecommerce marketing, brand growth, and everything in between."
+        path="/blog"
+      />
 
       <main className="blogPage">
 

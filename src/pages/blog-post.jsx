@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import BlogCard, { blogImage } from "../components/blogCard";
+import { PageSeo } from "../components/PageSeo.jsx";
 import WordpressArticle from "../components/wordpressArticle";
 import Loader from "../components/loader";
 import { getCachedBlogPosts, loadBlogPosts } from "../services/blogApi.js";
@@ -102,12 +103,13 @@ function BlogPost() {
 
   return (
     <>
-      <Helmet>
-        <title>{`${post.title} | Growbrandz`}</title>
-        <meta name="description" content={plainText(post.excerpt)} />
-        <meta property="og:title" content={`${post.title} | Growbrandz`} />
-        <meta property="og:description" content={plainText(post.excerpt)} />
-      </Helmet>
+      <PageSeo
+        title={`${post.title} | Growbrandz`}
+        description={plainText(post.excerpt)}
+        path={`/blog/${post.slug}`}
+        ogImage={blogImage(post) || undefined}
+        type="article"
+      />
       <main className="blogInnerPage">
         <section className="blogPostHero">
           <div className="container blogPostHeroInner">

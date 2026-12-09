@@ -12,8 +12,8 @@
 
 .shopPage h1,
 .shopPage h1 * {
-  font-size: clamp(2.2rem, 4.6vw, 4.8rem);
-  line-height: 1.05;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.06;
   letter-spacing: -0.03em;
 }
 
@@ -73,11 +73,11 @@
 .shopHero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
-  gap: clamp(2rem, 4vw, 4.5rem);
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.95fr);
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
   align-items: center;
-  padding-top: clamp(5.5rem, 8vw, 8rem);
-  padding-bottom: clamp(3rem, 5vw, 5.5rem);
+  padding-top: clamp(8rem, 11vw, 10.5rem);
+  padding-bottom: clamp(2.5rem, 4vw, 4rem);
 }
 
 .shopHeroGlow {
@@ -99,30 +99,26 @@
   z-index: 1;
 }
 
-.shopEyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 1.1rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(104, 66, 239, 0.1);
-  color: var(--shop-purple);
-  font-family: "Poppins", sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
+.shopHeroCopy h1,
+.shopHeroTitle {
+  width: fit-content;
+  max-width: 100%;
 }
 
-.shopEyebrowDot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: var(--shop-pink);
-  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.18);
+.shopHeroTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.08em;
 }
 
-.shopHeroCopy h1 {
-  max-width: 14ch;
+.shopHeroTitle > span {
+  display: block;
+  white-space: nowrap;
+}
+
+.shopHeroTitle .shopMark {
+  width: fit-content;
 }
 
 .shopMark {
@@ -140,9 +136,25 @@
   color: var(--shop-purple);
 }
 
-.shopHeroCopy p {
-  max-width: 38rem;
-  margin-top: 1.15rem;
+.shopHeroCopy > p,
+.shopHeroLead {
+  max-width: 100%;
+  margin-top: 0.95rem;
+}
+
+.shopHeroLead {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: fit-content;
+  max-width: 100%;
+  line-height: 1.55;
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+}
+
+.shopHeroLead span {
+  display: block;
+  white-space: nowrap;
 }
 
 .shopHeroActions {
@@ -166,13 +178,16 @@
 
 .shopHeroVisual {
   position: relative;
-  min-height: clamp(320px, 34vw, 460px);
+  width: 100%;
+  max-width: 560px;
+  justify-self: end;
+  min-height: clamp(340px, 34vw, 480px);
 }
 
 .shopHeroDesktop {
   position: relative;
   z-index: 1;
-  width: 86%;
+  width: 92%;
   margin-left: auto;
   overflow: hidden;
   border-radius: clamp(1.1rem, 1.5vw, 1.6rem);
@@ -211,9 +226,9 @@
 .shopHeroProduct {
   position: absolute;
   right: 0;
-  bottom: -4%;
+  bottom: -2%;
   z-index: 2;
-  width: 34%;
+  width: 32%;
   overflow: hidden;
   border-radius: 1.15rem;
   aspect-ratio: 1;
@@ -380,28 +395,24 @@
   background: #fff;
 }
 
+.shopWhy .shopSectionHead {
+  margin-bottom: clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
 .shopWhyInner {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
-  align-items: start;
-}
-
-.shopWhySticky {
-  position: sticky;
-  top: 6rem;
-}
-
-.shopWhySticky .shopLead {
-  margin-bottom: 1.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: stretch;
 }
 
 .shopWhyVisual {
   position: relative;
-  margin-top: 1.5rem;
+  margin: 0;
   overflow: hidden;
   border-radius: 1.5rem;
-  aspect-ratio: 4 / 5;
+  min-height: 100%;
+  height: 100%;
   box-shadow: 0.45rem 0.45rem 0 var(--shop-purple);
 }
 
@@ -420,6 +431,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
+  min-height: 0;
+  align-content: stretch;
 }
 
 .shopWhyCard {
@@ -493,7 +506,6 @@
 }
 
 .shopServicesHead {
-  max-width: 44rem;
   margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem);
 }
 
@@ -592,6 +604,13 @@
 
 .shopService p {
   flex: 1;
+}
+
+.shopServiceBtnCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
 }
 
 .shopServiceCta {
@@ -734,23 +753,29 @@
 }
 
 .shopToolsInner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(15rem, 0.9fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  justify-content: center;
   align-items: center;
   padding-top: clamp(2.5rem, 4.5vw, 4rem);
   padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
 }
 
+.shopToolsCopy {
+  max-width: 40rem;
+  text-align: center;
+}
+
 .shopToolsCopy h2,
 .shopToolsCopy h2 * {
   color: #fff;
-  max-width: 14em;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .shopToolsCopy p {
   max-width: 36rem;
-  margin-top: 1rem;
+  margin: 1rem auto 0;
   color: rgba(255, 255, 255, 0.9);
 }
 
@@ -758,65 +783,12 @@
   margin-top: 1.4rem;
 }
 
-.shopToolsCollage {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.7rem, 1.2vw, 1rem);
-  padding: clamp(0.75rem, 1.3vw, 1.1rem);
-  border-radius: 1.4rem;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(6px);
-}
-
-.shopToolTile {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1.45;
-  padding: 14%;
-  border-radius: 1rem;
-  background: #fff;
-  overflow: hidden;
-  transition: transform 0.35s ease;
-}
-
-.shopToolTile1 {
-  transform: rotate(-3deg);
-}
-
-.shopToolTile2 {
-  transform: rotate(2.5deg) translateY(0.55rem);
-}
-
-.shopToolTile3 {
-  transform: rotate(2deg) translateY(-0.35rem);
-}
-
-.shopToolTile4 {
-  transform: rotate(-2.5deg);
-}
-
-.shopToolTile:hover {
-  transform: rotate(0deg) translateY(-4px);
-  z-index: 1;
-}
-
-.shopToolTile img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.shopToolTile.logoDark {
-  background: #111;
-}
-
-.shopToolTile.logoDark img {
-  filter: brightness(0) invert(1);
-}
-
 .shopStories {
   padding: clamp(2.5rem, 4vw, 4rem) 0;
+}
+
+.shopStories .shopSectionHead {
+  margin-bottom: 1.5rem;
 }
 
 /* ---------- Process ---------- */
@@ -904,25 +876,69 @@
   margin: 0;
 }
 
+.shopAfterBoard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: stretch;
+  margin-top: 1.75rem;
+}
+
+.shopAfterVisual {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  min-height: 100%;
+  height: 100%;
+  border: 3px solid #fff;
+  box-shadow: 0.35rem 0.35rem 0 var(--shop-pink);
+}
+
+.shopAfterVisual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .shopAfter {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
-  margin-top: 1.75rem;
+  min-height: 0;
 }
 
 .shopAfter article {
   padding: 1.25rem 1.15rem;
   border-radius: 1.2rem;
-  background: rgba(104, 66, 239, 0.07);
+  background: var(--shop-cream);
+  box-shadow: 0.25rem 0.25rem 0 rgba(104, 66, 239, 0.16);
+}
+
+.shopAfter article:nth-child(2) {
+  background: var(--shop-purple);
+  color: #fff;
+  box-shadow: 0.25rem 0.25rem 0 var(--shop-yellow);
+}
+
+.shopAfter article:nth-child(3) {
+  background: var(--shop-yellow);
+  box-shadow: 0.25rem 0.25rem 0 var(--shop-pink);
 }
 
 .shopAfter h3 {
   margin: 0 0 0.4rem;
+  color: inherit;
 }
 
 .shopAfter p {
   margin: 0;
+  color: inherit;
+}
+
+.shopProcess .shopServiceCta {
+  margin-top: 1.75rem;
 }
 
 /* ---------- India / team / migration extras ---------- */
@@ -1132,15 +1148,19 @@
 }
 
 .shopPage .homeFAQ {
-  background: var(--shop-cream);
-  color: var(--shop-ink);
+  background-color: var(--shop-pink);
+  background-image: url("data:image/svg+xml,%3Csvg width='104' height='107' viewBox='0 0 104 107' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0.5' y='0.5' width='103' height='106' fill='none' stroke='%23000000' stroke-opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  color: #fff;
 }
 
 .shopPage .homeFAQ h2,
 .shopPage .homeFAQ h2 * {
-  color: var(--shop-ink);
+  color: #fff;
   text-align: center;
   max-width: 14em;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .shopPage .homeFAQ .faqQuestion,
@@ -1148,6 +1168,32 @@
   font-family: "Signate", sans-serif;
   font-size: clamp(1.1rem, 2vw, 1.85rem);
   color: #fff;
+}
+
+.shopPage .homeFAQ .faqItem.open .faqQuestion,
+.shopPage .homeFAQ .faqItem.open .faqQuestion * {
+  color: var(--shop-purple);
+}
+
+.shopPage .homeFAQ .faqItem.open .faqAnswer {
+  color: var(--shop-ink);
+}
+
+.shopSectionHead {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.shopSectionHead h2 {
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.shopSectionHead .shopLead {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 44rem;
 }
 
 .shopPage .faqItem {
@@ -1180,9 +1226,15 @@
     max-width: none;
   }
 
+  .shopHeroLead span,
+  .shopHeroTitle > span {
+    white-space: normal;
+  }
+
   .shopHeroVisual {
     width: min(100%, 520px);
     margin: 0 auto;
+    justify-self: center;
     min-height: 360px;
   }
 
@@ -1194,21 +1246,12 @@
 
   .shopWhyInner,
   .shopShowStage,
-  .shopToolsInner,
   .shopFinalInner {
     grid-template-columns: 1fr;
   }
 
-  .shopToolsCollage {
-    max-width: 24rem;
-  }
-
-  .shopWhySticky {
-    position: static;
-  }
-
   .shopWhyVisual {
-    max-width: 22rem;
+    min-height: 18rem;
   }
 
   .shopServiceBoard {
@@ -1222,8 +1265,13 @@
   }
 
   .shopMigrateGrid,
-  .shopAfter {
+  .shopAfterBoard {
     grid-template-columns: 1fr;
+  }
+
+  .shopAfterVisual {
+    min-height: 16rem;
+    max-height: 22rem;
   }
 
   .shopFinalArt {
@@ -1234,7 +1282,7 @@
 
 @media (max-width: 766px) {
   .shopHero {
-    padding-top: 5rem;
+    padding-top: 7.5rem;
     padding-bottom: 2.5rem;
   }
 
@@ -1248,10 +1296,10 @@
   .shopToolsCopy .button1,
   .shopFinalInner .button1 {
     width: 100%;
-  }
-
-  .shopToolsCollage {
-    max-width: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
   }
 
   .shopHeroVisual {
@@ -1270,9 +1318,9 @@
     width: 32%;
   }
 
-  .shopHeroChip {
-    font-size: 0.7rem;
-    padding: 0.45rem 0.7rem;
+  .shopWhyVisual,
+  .shopAfterVisual {
+    display: none;
   }
 
   .shopStatsGrid,
