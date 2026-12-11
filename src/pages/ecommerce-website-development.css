@@ -866,36 +866,156 @@
 
 /* ---------- Tools band ---------- */
 .ewdTools {
+  padding: clamp(2.8rem, 5vw, 4.5rem) 0;
   background:
-    linear-gradient(135deg, rgba(255, 215, 3, 0.16), transparent 38%),
-    var(--ewd-purple);
-  color: #fff;
-  overflow: hidden;
+    repeating-linear-gradient(
+      -45deg,
+      rgba(104, 66, 239, 0.035) 0,
+      rgba(104, 66, 239, 0.035) 14px,
+      transparent 14px,
+      transparent 28px
+    ),
+    #f5f0ff;
 }
 
-.ewdToolsInner {
+.ewdToolsFrame {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  border-radius: 2rem;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid rgba(104, 66, 239, 0.16);
+  box-shadow: 0.55rem 0.55rem 0 var(--ewd-purple);
+}
+
+.ewdToolsVisual {
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  gap: 1.75rem;
+  padding: clamp(1.75rem, 3.2vw, 2.75rem);
+  background:
+    radial-gradient(circle at 12% 14%, rgba(236, 72, 153, 0.12), transparent 46%),
+    radial-gradient(circle at 88% 86%, rgba(104, 66, 239, 0.1), transparent 46%),
+    #fff;
+}
+
+.ewdToolsFlow {
+  display: flex;
   align-items: center;
-  padding-top: clamp(2.4rem, 4.5vw, 4rem);
-  padding-bottom: clamp(2.4rem, 4.5vw, 4rem);
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.35rem 1.25rem;
+  border-radius: 1.4rem;
+  background: var(--ewd-cream);
+  border: 1.5px solid rgba(104, 66, 239, 0.14);
+}
+
+.ewdToolsStep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 1.15rem;
+  background: var(--ewd-purple);
+  color: #fff;
+  box-shadow: 0.25rem 0.25rem 0 var(--ewd-ink);
+  flex-shrink: 0;
+}
+
+.ewdToolsStep.isAccent {
+  background: var(--ewd-yellow);
+  color: var(--ewd-ink);
+}
+
+.ewdToolsStep.isPink {
+  background: var(--ewd-pink);
+  color: #fff;
+}
+
+.ewdToolsStep svg {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+.ewdToolsWire {
+  flex: 1;
+  max-width: 4.5rem;
+  height: 0;
+  border-top: 2px dashed rgba(104, 66, 239, 0.42);
+}
+
+.ewdToolsDock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.ewdToolsLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.75rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1.5px solid rgba(104, 66, 239, 0.14);
+  box-shadow: 0 8px 18px rgba(29, 21, 56, 0.05);
+}
+
+.ewdToolsLogo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .ewdToolsCopy {
-  max-width: 40rem;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  padding: clamp(2rem, 3.8vw, 3.25rem);
+  background:
+    radial-gradient(circle at 88% 16%, rgba(236, 72, 153, 0.2), transparent 44%),
+    var(--ewd-yellow);
+  color: var(--ewd-ink);
 }
 
 .ewdToolsCopy h2,
 .ewdToolsCopy h2 * {
-  color: #fff;
+  color: var(--ewd-ink);
   max-width: none;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0;
 }
 
 .ewdToolsCopy .button1 {
-  margin-top: 1.35rem;
+  margin-top: 1.65rem;
+  background: var(--ewd-purple);
+  color: #fff;
+  box-shadow: 0.28rem 0.28rem 0 var(--ewd-ink);
+}
+
+.ewdToolsCopy .button1:hover {
+  background: var(--ewd-ink);
+  color: var(--ewd-yellow);
+}
+
+@media (max-width: 1024px) {
+  .ewdToolsFrame {
+    grid-template-columns: 1fr;
+  }
+
+  .ewdToolsDock {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .ewdToolsCopy {
+    padding: 1.6rem 1.35rem;
+  }
 }
 
 .ewdCats {
@@ -923,45 +1043,39 @@
 
 /* ---------- Final CTA ---------- */
 .ewdFinal {
-  padding: clamp(3rem, 5vw, 5rem) 0 clamp(4rem, 6vw, 6rem);
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+  padding: clamp(2rem, 3.2vw, 2.75rem) 0;
+  background: var(--ewd-yellow);
 }
 
 .ewdFinalInner {
   position: relative;
-  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(12rem, 0.85fr);
-  gap: 1.75rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
   align-items: center;
-  padding: clamp(1.8rem, 3.5vw, 3rem);
-  border-radius: 1.8rem;
-  background: var(--ewd-yellow);
-  box-shadow: 0.45rem 0.45rem 0 var(--ewd-purple);
 }
 
 .ewdFinalInner h2 {
-  max-width: 14ch;
+  max-width: none;
 }
 
 .ewdFinalInner p {
-  max-width: 34rem;
-  margin-top: 0.9rem;
+  max-width: 38rem;
+  margin-top: 0.7rem;
 }
 
 .ewdFinalInner .button2 {
-  margin-top: 1.4rem;
+  margin-top: 1.25rem;
 }
 
 .ewdFinalArt {
   position: relative;
   overflow: hidden;
   margin: 0;
-  width: 100%;
-  min-height: 15rem;
+  width: clamp(13rem, 18vw, 17rem);
   aspect-ratio: 4 / 3;
-  border-radius: 1.25rem;
-  border: 3px solid #fff;
-  box-shadow: 0.35rem 0.35rem 0 var(--ewd-pink);
+  border-radius: 0.9rem;
 }
 
 .ewdFinalArt img {
@@ -1106,6 +1220,10 @@
     padding: 1.2rem 1.15rem;
   }
 
+  .ewdServicesCtaCopy {
+    flex: 0 0 auto;
+  }
+
   .ewdCapsMosaic,
   .ewdCats {
     grid-template-columns: 1fr;
@@ -1124,7 +1242,7 @@
   }
 
   .ewdHeroStage {
-    min-height: 320px;
+    display: none;
   }
 
   .ewdHeroDesktop {
@@ -1156,13 +1274,11 @@
   }
 
   .ewdFinalInner {
-    padding: 1.4rem;
+    padding: 0;
   }
 
   .ewdFinalArt {
-    min-height: 14rem;
-    max-width: none;
-    aspect-ratio: 16 / 10;
+    display: none;
   }
 }
 

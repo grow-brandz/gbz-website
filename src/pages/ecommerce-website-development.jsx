@@ -18,6 +18,12 @@ import productListing from "../assets/img/ecommerce/product-listing.jpg";
 import checkoutMobile from "../assets/img/ecommerce/checkout-mobile.jpg";
 import electronics from "../assets/img/ecommerce/electronics.jpg";
 import platformChoice from "../assets/img/ecommerce/ewd-platform-choice.jpg";
+import razorpayLogo from "../assets/img/razorpay.png";
+import paytmLogo from "../assets/img/paytm.png";
+import cashfreeLogo from "../assets/img/cashfree.png";
+import shiprocketLogo from "../assets/img/shiprocket.png";
+import googlepayLogo from "../assets/img/googlepay.png";
+import payuLogo from "../assets/img/payu.png";
 import zamZamLogo from "../assets/brands/ZAM_ZAM.png";
 import rioGrandeLogo from "../assets/brands/Rio grande.png";
 import earsLogoImage from "../assets/brands/Ears Lovingly.png";
@@ -364,6 +370,15 @@ function useEwdReveal() {
   }, []);
 }
 
+const integrationPartners = [
+  { name: "Razorpay", logo: razorpayLogo },
+  { name: "Paytm", logo: paytmLogo },
+  { name: "Cashfree", logo: cashfreeLogo },
+  { name: "Shiprocket", logo: shiprocketLogo },
+  { name: "Google Pay", logo: googlepayLogo },
+  { name: "PayU", logo: payuLogo },
+];
+
 function EcommerceWebsite() {
   const [activeIndex, setActiveIndex] = useState(null);
   const [formOpen, setFormOpen] = useState(false);
@@ -630,8 +645,8 @@ function EcommerceWebsite() {
           </div>
         </section>
 
-        <section className="container ewdFinal">
-          <div className="ewdFinalInner ewdReveal">
+        <section className="ewdFinal">
+          <div className="container ewdFinalInner ewdReveal">
             <div>
               <h2>Not sure which to pick?</h2>
               <p>
@@ -688,12 +703,48 @@ function EcommerceWebsite() {
         </section>
 
         <section className="ewdTools">
-          <div className="container ewdToolsInner">
-            <div className="ewdToolsCopy ewdReveal">
-              <h2>Connected to the payment and shipping tools you already use</h2>
-              <button type="button" className="button1" onClick={openForm}>
-                Book a call
-              </button>
+          <div className="container">
+            <div className="ewdToolsFrame">
+              <div className="ewdToolsVisual">
+                <div className="ewdToolsFlow" aria-hidden="true">
+                  <span className="ewdToolsStep">
+                    <Icon>
+                      <path d="M6 8h12l1 12H5L6 8z" />
+                      <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                    </Icon>
+                  </span>
+                  <span className="ewdToolsWire" />
+                  <span className="ewdToolsStep isAccent">
+                    <Icon>
+                      <rect x="3" y="6" width="18" height="12" rx="2" />
+                      <path d="M3 10h18" />
+                      <path d="M7 14h4" />
+                    </Icon>
+                  </span>
+                  <span className="ewdToolsWire" />
+                  <span className="ewdToolsStep isPink">
+                    <Icon>
+                      <path d="M3 7h11v9H3z" />
+                      <path d="M14 10h4l3 3v3h-7z" />
+                      <circle cx="7.5" cy="18" r="1.6" />
+                      <circle cx="17.5" cy="18" r="1.6" />
+                    </Icon>
+                  </span>
+                </div>
+                <div className="ewdToolsDock">
+                  {integrationPartners.map((partner) => (
+                    <div key={partner.name} className="ewdToolsLogo">
+                      <img src={partner.logo} alt={partner.name} loading="lazy" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="ewdToolsCopy">
+                <h2>Connected to the payment and shipping tools you already use</h2>
+                <button type="button" className="button1" onClick={openForm}>
+                  Book a call
+                </button>
+              </div>
             </div>
           </div>
         </section>

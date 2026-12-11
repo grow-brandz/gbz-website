@@ -652,6 +652,8 @@
 }
 
 .shopType {
+  display: flex;
+  flex-direction: column;
   padding: 1.25rem 1.15rem 1.35rem;
   border-radius: 1.25rem;
   background: var(--shop-cream);
@@ -663,7 +665,33 @@
 }
 
 .shopType p {
-  margin: 0;
+  margin: 0 0 1rem;
+}
+
+.shopTypeTimeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgba(104, 66, 239, 0.18);
+  font-size: 0.9rem;
+}
+
+.shopTypeTimeline span {
+  color: rgba(29, 21, 56, 0.72);
+  font-weight: 500;
+}
+
+.shopTypeTimeline strong {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(104, 66, 239, 0.12);
+  color: var(--shop-purple);
+  font-weight: 800;
+  letter-spacing: 0.01em;
 }
 
 /* ---------- Showcase ---------- */
@@ -744,43 +772,179 @@
 
 /* ---------- Tools band ---------- */
 .shopTools {
+  position: relative;
   background:
-    linear-gradient(145deg, rgba(255, 215, 3, 0.18), transparent 42%),
-    radial-gradient(circle at 88% 20%, rgba(236, 72, 153, 0.28), transparent 40%),
-    var(--shop-purple);
+    radial-gradient(circle at 12% 18%, rgba(255, 215, 3, 0.2), transparent 36%),
+    radial-gradient(circle at 90% 82%, rgba(236, 72, 153, 0.28), transparent 42%),
+    linear-gradient(125deg, #1b1236 0%, #371e80 54%, #6842ef 100%);
   color: #fff;
   overflow: hidden;
 }
 
+.shopTools::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 3.2rem 3.2rem;
+  pointer-events: none;
+}
+
 .shopToolsInner {
-  display: flex;
-  justify-content: center;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
   align-items: center;
-  padding-top: clamp(2.5rem, 4.5vw, 4rem);
-  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  padding-top: clamp(3.2rem, 5.5vw, 5.25rem);
+  padding-bottom: clamp(3.2rem, 5.5vw, 5.25rem);
 }
 
 .shopToolsCopy {
-  max-width: 40rem;
-  text-align: center;
+  position: relative;
+  text-align: left;
+  max-width: 34rem;
+}
+
+.shopToolsCopy::before {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--shop-yellow), var(--shop-pink));
+  margin-bottom: 1.25rem;
 }
 
 .shopToolsCopy h2,
 .shopToolsCopy h2 * {
   color: #fff;
   max-width: none;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0;
 }
 
 .shopToolsCopy p {
-  max-width: 36rem;
-  margin: 1rem auto 0;
-  color: rgba(255, 255, 255, 0.9);
+  max-width: 32rem;
+  margin: 1.15rem 0 0;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .shopToolsCopy .button1 {
-  margin-top: 1.4rem;
+  margin-top: 1.65rem;
+}
+
+.shopToolsVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shopToolsHub {
+  position: relative;
+  width: min(100%, 27rem);
+  aspect-ratio: 420 / 320;
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(104, 66, 239, 0.42), rgba(23, 16, 44, 0.72) 70%);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0.45rem 0.45rem 0 var(--shop-yellow),
+    0 24px 50px rgba(10, 6, 26, 0.42);
+  overflow: hidden;
+}
+
+.shopToolsLinks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shopToolsCenter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.1rem;
+  height: 5.1rem;
+  border-radius: 1.5rem;
+  background: var(--shop-yellow);
+  color: var(--shop-ink);
+  box-shadow:
+    0 0 0 10px rgba(255, 215, 3, 0.16),
+    0 16px 32px rgba(10, 6, 26, 0.45);
+}
+
+.shopToolsCenter svg {
+  width: 2.35rem;
+  height: 2.35rem;
+}
+
+.shopToolsNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.35rem;
+  height: 3.35rem;
+  border-radius: 1.05rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 24px rgba(10, 6, 26, 0.3);
+}
+
+.shopToolsNode svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.shopToolsNode.n1 {
+  left: 20%;
+  top: 25%;
+  color: var(--shop-yellow);
+}
+
+.shopToolsNode.n2 {
+  left: 80%;
+  top: 25%;
+  background: rgba(236, 72, 153, 0.28);
+  border-color: rgba(236, 72, 153, 0.55);
+}
+
+.shopToolsNode.n3 {
+  left: 15%;
+  top: 53%;
+  background: rgba(104, 66, 239, 0.45);
+  border-color: rgba(186, 168, 255, 0.45);
+}
+
+.shopToolsNode.n4 {
+  left: 85%;
+  top: 53%;
+  color: var(--shop-yellow);
+}
+
+.shopToolsNode.n5 {
+  left: 26%;
+  top: 81%;
+  background: rgba(236, 72, 153, 0.24);
+  border-color: rgba(236, 72, 153, 0.5);
+}
+
+.shopToolsNode.n6 {
+  left: 74%;
+  top: 81%;
+  background: rgba(104, 66, 239, 0.45);
+  border-color: rgba(186, 168, 255, 0.45);
 }
 
 .shopStories {
@@ -789,6 +953,41 @@
 
 .shopStories .shopSectionHead {
   margin-bottom: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .shopToolsInner {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .shopToolsCopy {
+    max-width: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .shopToolsCenter {
+    width: 4.1rem;
+    height: 4.1rem;
+    border-radius: 1.2rem;
+  }
+
+  .shopToolsCenter svg {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .shopToolsNode {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.85rem;
+  }
+
+  .shopToolsNode svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
 }
 
 /* ---------- Process ---------- */
@@ -1303,7 +1502,7 @@
   }
 
   .shopHeroVisual {
-    min-height: 300px;
+    display: none;
   }
 
   .shopHeroDesktop {

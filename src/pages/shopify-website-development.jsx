@@ -51,19 +51,23 @@ const PAGE_PATH = "/shopify-website-development";
 const storeTypes = [
   {
     title: "Customised Shopify theme",
-    text: "Start with a proven Shopify theme and customise its colours, fonts, product pages, and collections to match your brand. A good choice if you are launching your first online store. Typical timeline: 3-4 weeks.",
+    text: "Start with a proven Shopify theme and customise its colours, fonts, product pages, and collections to match your brand. A good choice if you are launching your first online store.",
+    timeline: "3-4 weeks",
   },
   {
     title: "Shopify theme with essential apps",
-    text: "Add apps for customer reviews, product bundles, subscriptions, and COD verification. We select and test the apps your store actually needs, without adding unnecessary features. Typical timeline: 4-6 weeks.",
+    text: "Add apps for customer reviews, product bundles, subscriptions, and COD verification. We select and test the apps your store actually needs, without adding unnecessary features.",
+    timeline: "4-6 weeks",
   },
   {
     title: "Custom Shopify development",
-    text: "Need something beyond standard themes and apps? We build custom sections, product layouts, and additional features to match your business requirements. Typical timeline: 6-10 weeks.",
+    text: "Need something beyond standard themes and apps? We build custom sections, product layouts, and additional features to match your business requirements.",
+    timeline: "6-10 weeks",
   },
   {
     title: "Fully custom Shopify storefront",
-    text: "Get a storefront designed around your brand, product catalogue, and shopping experience. This approach is suitable for businesses with more complex design and functionality requirements. Typical timeline: 10 weeks or more.",
+    text: "Get a storefront designed around your brand, product catalogue, and shopping experience. This approach is suitable for businesses with more complex design and functionality requirements.",
+    timeline: "10 weeks or more",
   },
 ];
 
@@ -431,15 +435,6 @@ function ShopifyDevelopment() {
             </h1>
             <p className="shopHeroLead">
               <span>
-                Your customers shop on their phones, pay through UPI, and often
-              </span>
-              <span>
-                prefer cash on delivery. Your Shopify store should make all of
-              </span>
-              <span>this easy.</span>
-            </p>
-            <p className="shopHeroLead">
-              <span>
                 GrowBrandz is a Shopify website development agency in India.
               </span>
               <span>
@@ -534,6 +529,10 @@ function ShopifyDevelopment() {
                 >
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
+                  <div className="shopTypeTimeline">
+                    <span>Typical timeline:</span>
+                    <strong>{item.timeline}</strong>
+                  </div>
                 </article>
               ))}
             </div>
@@ -771,18 +770,6 @@ function ShopifyDevelopment() {
                 ))}
               </div>
             </div>
-            <div className="shopServiceCta shopReveal">
-              <div>
-                <h3>Ready to launch with support after go-live?</h3>
-                <p>
-                  Book a call and we will walk you through the first 30 days of
-                  store care.
-                </p>
-              </div>
-              <button type="button" className="button1" onClick={openForm}>
-                Book a call
-              </button>
-            </div>
           </div>
         </section>
 
@@ -799,6 +786,87 @@ function ShopifyDevelopment() {
               <button type="button" className="button1" onClick={openForm}>
                 Book a call
               </button>
+            </div>
+            <div className="shopToolsVisual" aria-hidden="true">
+              <div className="shopToolsHub">
+                <svg
+                  className="shopToolsLinks"
+                  viewBox="0 0 420 320"
+                  fill="none"
+                >
+                  <circle
+                    cx="210"
+                    cy="160"
+                    r="118"
+                    stroke="rgba(255,255,255,0.16)"
+                    strokeWidth="1.5"
+                    strokeDasharray="6 6"
+                  />
+                  <circle
+                    cx="210"
+                    cy="160"
+                    r="74"
+                    stroke="rgba(255,215,3,0.28)"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M84 82 L210 160 M336 82 L210 160 M62 168 L210 160 M358 168 L210 160 M108 258 L210 160 M312 258 L210 160"
+                    stroke="rgba(255,255,255,0.18)"
+                    strokeWidth="1.5"
+                    strokeDasharray="4 6"
+                  />
+                </svg>
+
+                <div className="shopToolsCenter">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M6 8h12l1 12H5L6 8z" />
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                    <path d="M9.5 13.5 11.2 15l3.5-3.5" />
+                  </svg>
+                </div>
+
+                <div className="shopToolsNode n1">
+                  <Icon>
+                    <rect x="3" y="6" width="18" height="12" rx="2" />
+                    <path d="M3 10h18" />
+                  </Icon>
+                </div>
+                <div className="shopToolsNode n2">
+                  <Icon>
+                    <path d="M3 7h11v9H3z" />
+                    <path d="M14 10h4l3 3v3h-7z" />
+                    <circle cx="7.5" cy="18" r="1.6" />
+                    <circle cx="17.5" cy="18" r="1.6" />
+                  </Icon>
+                </div>
+                <div className="shopToolsNode n3">
+                  <Icon>
+                    <path d="m12 3.5 2.5 5 5.5.8-4 3.9.9 5.5L12 16l-4.9 2.7.9-5.5-4-3.9 5.5-.8 2.5-5z" />
+                  </Icon>
+                </div>
+                <div className="shopToolsNode n4">
+                  <Icon>
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </Icon>
+                </div>
+                <div className="shopToolsNode n5">
+                  <Icon>
+                    <path d="M4 19h16" />
+                    <path d="M7 15v-4" />
+                    <path d="M12 15V8" />
+                    <path d="M17 15v-6" />
+                  </Icon>
+                </div>
+                <div className="shopToolsNode n6">
+                  <Icon>
+                    <path d="M12 22v-5" />
+                    <path d="M9 8V2" />
+                    <path d="M15 8V2" />
+                    <path d="M18 8v4a6 6 0 0 1-12 0V8z" />
+                  </Icon>
+                </div>
+              </div>
             </div>
           </div>
         </section>

@@ -619,10 +619,10 @@ function EcommerceMarketing() {
             Here is what to expect after you say yes, month by month.
           </p>
           <ol className="ecomDayTrack">
-            {days.map((item, index) => (
+            {days.map((item) => (
               <li key={item.title}>
                 <div className="ecomDayMark" aria-hidden="true">
-                  <span>0{index + 1}</span>
+                  <span>DAYS</span>
                   <strong>{item.range}</strong>
                 </div>
                 <div>
