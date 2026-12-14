@@ -16,7 +16,7 @@
     "gsap"
   ]
 
-# Dynamic XML sitemap (includes static routes + live WordPress blog posts on growbrandz.com)
+# XML sitemap containing the configured URLs only
 [[redirects]]
   from = "/sitemap.xml"
   to = "/.netlify/functions/sitemap"
