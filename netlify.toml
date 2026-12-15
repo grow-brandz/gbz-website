@@ -16,6 +16,85 @@
     "gsap"
   ]
 
+# Permanently consolidate duplicate URLs before the SSR catch-all.
+[[redirects]]
+  from = "/blog/how-can-d2c-brands-increase-average-order-value-without-discounts-2"
+  to = "/blog/how-can-d2c-brands-increase-average-order-value-without-discounts"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-do-successful-d2c-brands-build-strong-online-communities-2"
+  to = "/blog/how-do-successful-d2c-brands-build-strong-online-communities"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/what-is-customer-lifetime-value-and-why-does-it-matter-for-d2c-brands-2"
+  to = "/blog/what-is-customer-lifetime-value-and-why-does-it-matter-for-d2c-brands"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-can-ecommerce-brands-improve-website-conversion-rates-2"
+  to = "/blog/how-can-ecommerce-brands-improve-website-conversion-rates"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/what-is-the-best-seo-strategy-for-ecommerce-websites-in-2026-2"
+  to = "/blog/what-is-the-best-seo-strategy-for-ecommerce-websites-in-2026"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/steps-to-increase-conversion-rates-on-a-d2c-website-2"
+  to = "/blog/steps-to-increase-conversion-rates-on-a-d2c-website"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/what-is-performance-marketing-and-how-does-it-work-2"
+  to = "/blog/what-is-performance-marketing-and-how-does-it-work"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-to-build-a-customer-journey-map-for-better-conversions-2"
+  to = "/blog/how-to-build-a-customer-journey-map-for-better-conversions"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-to-use-personalization-in-marketing-to-increase-sales-2"
+  to = "/blog/how-to-use-personalization-in-marketing-to-increase-sales"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/how-to-improve-landing-page-conversion-rate-for-online-brands-2"
+  to = "/blog/how-to-improve-landing-page-conversion-rate-for-online-brands"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/shopify-website-development"
+  to = "/shopify-website-development"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ecommerce-performance-marketing"
+  to = "/ecommerce-marketing-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/ecommerce-seo-services"
+  to = "/ecommerce-marketing-agency"
+  status = 301
+  force = true
+
 # XML sitemap containing the configured URLs only
 [[redirects]]
   from = "/sitemap.xml"
