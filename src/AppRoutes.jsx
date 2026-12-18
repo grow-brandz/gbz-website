@@ -14,6 +14,7 @@ import D2cInfluencer from "./pages/d2c-influencer-marketing.jsx";
 import EcommerceMarketing from "./pages/ecommerce-marketing.jsx";
 import EcommerceWebsite from "./pages/ecommerce-website-development.jsx";
 import ShopifyDevelopment from "./pages/shopify-website-development.jsx";
+import GoogleAdsAgency from "./pages/google-ads-agency.jsx";
 import Thanks from "./components/thanks.jsx";
 import NotFound from "./components/404.jsx";
 
@@ -49,6 +50,7 @@ function AppRoutes() {
         path="/shopify-website-development"
         element={<ShopifyDevelopment />}
       />
+      <Route path="/google-ads-agency" element={<GoogleAdsAgency />} />
       <Route path="/contact" element={<Contact />} />
 
       <Route path="/thankyou" element={<Thanks />} />
