@@ -9,16 +9,17 @@ import { getHomeData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
 import Hero from "../assets/lotties/services-hero.json";
 import Arrow from "../assets/lotties/right-arrow.json";
-import zamZamVideo from "../assets/videos/zam-zam.mp4";
-import rioGrandeVideo from "../assets/videos/rio-grande.mp4";
-import earsVideo from "../assets/videos/ears-lovingly.mp4";
-import dripVideo from "../assets/videos/drip-dessert-lab.mp4";
-import veeVeeVideo from "../assets/videos/vee-vee-house-of-cashews.mp4";
 import zamZamLogo from "../assets/brands/zam-zam.png";
 import rioGrandeLogo from "../assets/brands/rio-grande.png";
 import earsLogoImage from "../assets/brands/ears-lovingly.png";
 import dripLogo from "../assets/brands/drip.png";
 import veeVeeLogo from "../assets/brands/vee-vee.png";
+
+const zamZamVideo = "/media/video/zam-zam.mp4";
+const rioGrandeVideo = "/media/video/rio-grande.mp4";
+const earsVideo = "/media/video/ears-lovingly.mp4";
+const dripVideo = "/media/video/drip-dessert-lab.mp4";
+const veeVeeVideo = "/media/video/vee-vee-house-of-cashews.mp4";
 
 const PAGE_PATH = "/d2c-performance-marketing";
 

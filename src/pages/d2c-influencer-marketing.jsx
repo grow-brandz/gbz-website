@@ -14,12 +14,13 @@ import rioGrandeLogo from "../assets/brands/rio-grande.png";
 import earsLogoImage from "../assets/brands/ears-lovingly.png";
 import dripLogo from "../assets/brands/drip.png";
 import veeVeeLogo from "../assets/brands/vee-vee.png";
-import reel1 from "../assets/videos/brand-1.mp4";
-import reel2 from "../assets/videos/brand-2.mp4";
-import reel3 from "../assets/videos/brand-3.mp4";
-import reel4 from "../assets/videos/brand-4.mp4";
-import reel5 from "../assets/videos/brand-5.mp4";
 import { CategoryIcon, StoryShowcase } from "./d2c-performance-marketing.jsx";
+
+const reel1 = "/media/video/brand-1.mp4";
+const reel2 = "/media/video/brand-2.mp4";
+const reel3 = "/media/video/brand-3.mp4";
+const reel4 = "/media/video/brand-4.mp4";
+const reel5 = "/media/video/brand-5.mp4";
 
 const PAGE_PATH = "/d2c-influencer-marketing";
 
