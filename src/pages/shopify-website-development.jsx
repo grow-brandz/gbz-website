@@ -14,11 +14,11 @@ import shopDesktopStore from "../assets/img/shopify/shop-desktop-store.jpg";
 import beautyProducts from "../assets/img/shopify/beauty-products.jpg";
 import lifestyleShop from "../assets/img/shopify/lifestyle-shop.jpg";
 import shopAfterLaunch from "../assets/img/shopify/shop-after-launch.jpg";
-import zamZamLogo from "../assets/brands/ZAM_ZAM.png";
-import rioGrandeLogo from "../assets/brands/Rio grande.png";
-import earsLogoImage from "../assets/brands/Ears Lovingly.png";
-import dripLogo from "../assets/brands/Drip.png";
-import veeVeeLogo from "../assets/brands/Vee Vee.png";
+import zamZamLogo from "../assets/brands/zam-zam.png";
+import rioGrandeLogo from "../assets/brands/rio-grande.png";
+import earsLogoImage from "../assets/brands/ears-lovingly.png";
+import dripLogo from "../assets/brands/drip.png";
+import veeVeeLogo from "../assets/brands/vee-vee.png";
 import "./ecommerce-marketing.css";
 import "./shopify-website-development.css";
 

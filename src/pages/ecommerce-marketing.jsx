@@ -21,11 +21,11 @@ import nykaaLogo from "../assets/img/nykaa.png";
 import jiomartLogo from "../assets/img/jiomart.png";
 import snapdealLogo from "../assets/img/snapdeal.png";
 import ecomCall from "../assets/img/ecom-call.jpg";
-import zamZamLogo from "../assets/brands/ZAM_ZAM.png";
-import rioGrandeLogo from "../assets/brands/Rio grande.png";
-import earsLogoImage from "../assets/brands/Ears Lovingly.png";
-import dripLogo from "../assets/brands/Drip.png";
-import veeVeeLogo from "../assets/brands/Vee Vee.png";
+import zamZamLogo from "../assets/brands/zam-zam.png";
+import rioGrandeLogo from "../assets/brands/rio-grande.png";
+import earsLogoImage from "../assets/brands/ears-lovingly.png";
+import dripLogo from "../assets/brands/drip.png";
+import veeVeeLogo from "../assets/brands/vee-vee.png";
 import "./ecommerce-marketing.css";
 
 const clientBrands = [

@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import LottieLoop from "../components/lottiecomp";
 import Divider from "../components/divider";
-import Hero from "../assets/lotties/processHero.json";
-import PContent1 from "../assets/lotties/processcontentfloat1.json";
-import PContent2 from "../assets/lotties/processcontentfloat2.json";
-import Content1 from "../assets/lotties/sadprocess.json";
-import Content2 from "../assets/lotties/happyprocess.json";
+import Hero from "../assets/lotties/process-hero.json";
+import PContent1 from "../assets/lotties/process-content-float-1.json";
+import PContent2 from "../assets/lotties/process-content-float-2.json";
+import Content1 from "../assets/lotties/sad-process.json";
+import Content2 from "../assets/lotties/happy-process.json";
 import { getOurProcessData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
 import { PageSeo } from "../components/PageSeo";

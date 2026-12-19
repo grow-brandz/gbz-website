@@ -7,13 +7,13 @@ import ContactFormModal from "../components/contactFormModal";
 import { PageSeo } from "../components/PageSeo";
 import { getHomeData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
-import Hero from "../assets/lotties/servicesHero.json";
+import Hero from "../assets/lotties/services-hero.json";
 import Arrow from "../assets/lotties/right-arrow.json";
-import zamZamLogo from "../assets/brands/ZAM_ZAM.png";
-import rioGrandeLogo from "../assets/brands/Rio grande.png";
-import earsLogoImage from "../assets/brands/Ears Lovingly.png";
-import dripLogo from "../assets/brands/Drip.png";
-import veeVeeLogo from "../assets/brands/Vee Vee.png";
+import zamZamLogo from "../assets/brands/zam-zam.png";
+import rioGrandeLogo from "../assets/brands/rio-grande.png";
+import earsLogoImage from "../assets/brands/ears-lovingly.png";
+import dripLogo from "../assets/brands/drip.png";
+import veeVeeLogo from "../assets/brands/vee-vee.png";
 import {
   CategoryIcon,
   StoryShowcase,

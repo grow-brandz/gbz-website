@@ -2,7 +2,7 @@ import { useState } from "react";
 import { getBookACallData } from "../services/api";
 import LottieLoop from "../components/lottiecomp";
 import ContactFormModal from "../components/contactFormModal";
-import Hero from "../assets/lotties/contactHero.json";
+import Hero from "../assets/lotties/contact-hero.json";
 import { useSsrPageData } from "../hooks/useSsrPageData";
 import { PageSeo } from "../components/PageSeo";
 

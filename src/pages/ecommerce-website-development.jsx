@@ -24,11 +24,11 @@ import cashfreeLogo from "../assets/img/cashfree.png";
 import shiprocketLogo from "../assets/img/shiprocket.png";
 import googlepayLogo from "../assets/img/googlepay.png";
 import payuLogo from "../assets/img/payu.png";
-import zamZamLogo from "../assets/brands/ZAM_ZAM.png";
-import rioGrandeLogo from "../assets/brands/Rio grande.png";
-import earsLogoImage from "../assets/brands/Ears Lovingly.png";
-import dripLogo from "../assets/brands/Drip.png";
-import veeVeeLogo from "../assets/brands/Vee Vee.png";
+import zamZamLogo from "../assets/brands/zam-zam.png";
+import rioGrandeLogo from "../assets/brands/rio-grande.png";
+import earsLogoImage from "../assets/brands/ears-lovingly.png";
+import dripLogo from "../assets/brands/drip.png";
+import veeVeeLogo from "../assets/brands/vee-vee.png";
 import "./ecommerce-marketing.css";
 import "./ecommerce-website-development.css";
 

@@ -1,6 +1,6 @@
 import LottieLoop from "../components/lottiecomp";
 import Divider from "../components/divider";
-import Hero from "../assets/lotties/approachHero.json";
+import Hero from "../assets/lotties/approach-hero.json";
 import Content1 from "../assets/lotties/traditional.json";
 import Content2 from "../assets/lotties/us.json";
 import { getOurApproachData } from "../services/api";

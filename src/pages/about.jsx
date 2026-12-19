@@ -1,8 +1,8 @@
 import LottieLoop from "../components/lottiecomp";
 import Divider from "../components/divider";
-import Hero from "../assets/lotties/aboutHero.json";
-import Content1 from "../assets/lotties/aboutcontentfloat1.json";
-import Content2 from "../assets/lotties/aboutcontentfloat2.json";
+import Hero from "../assets/lotties/about-hero.json";
+import Content1 from "../assets/lotties/about-content-float-1.json";
+import Content2 from "../assets/lotties/about-content-float-2.json";
 import { getAboutData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
 import { PageSeo } from "../components/PageSeo";
