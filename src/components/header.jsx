@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import LottieLoop from "./lottiecomp";
 import ContactFormModal from "./contactFormModal";
-import MobileOne from "../assets/lotties/header-mobile.json";
 
 export const serviceMenu = [
   {
@@ -239,7 +238,10 @@ function Header() {
             <Link onClick={() => setMenuOpen(false)} className="lblog" to="/blog">Blog</Link>
             <Link onClick={() => setMenuOpen(false)} className="lcontact" to="/contact">Contact Us</Link>
 
-            <LottieLoop animationData={MobileOne} className="headerDec" />
+            <LottieLoop
+              src={() => import("../assets/lotties/header-mobile.json")}
+              className="headerDec"
+            />
           </div>
         </div>
       </div>

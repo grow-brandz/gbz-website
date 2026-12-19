@@ -1,8 +1,5 @@
 import LottieLoop from "../components/lottiecomp";
 import Divider from "../components/divider";
-import Hero from "../assets/lotties/about-hero.json";
-import Content1 from "../assets/lotties/about-content-float-1.json";
-import Content2 from "../assets/lotties/about-content-float-2.json";
 import { getAboutData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
 import { PageSeo } from "../components/PageSeo";
@@ -62,7 +59,10 @@ function About() {
 
           <p>{banner?.paragraph}</p>
 
-          <LottieLoop animationData={Hero} className="commonHeroFloat aboutHeroFloat" />
+          <LottieLoop
+            src={() => import("../assets/lotties/about-hero.json")}
+            className="commonHeroFloat aboutHeroFloat"
+          />
         </section>
 
         <Divider
@@ -120,14 +120,20 @@ function About() {
             <div className="line">
               <b>Our role is direct: </b>
               make it effortless for people to understand who you are and{" "}
-              <LottieLoop animationData={Content1} className="aboutContent1" />{" "}
+              <LottieLoop
+                src={() => import("../assets/lotties/about-content-float-1.json")}
+                className="aboutContent1"
+              />{" "}
               <b>trust what you offer.</b>
             </div>
 
             {/* Paragraph 3 */}
             <div className="line">
               From <b>D2C marketing</b> to conversion ready{" "}
-              <LottieLoop animationData={Content2} className="aboutContent2" /> builds to
+              <LottieLoop
+                src={() => import("../assets/lotties/about-content-float-2.json")}
+                className="aboutContent2"
+              /> builds to
               sharp, modern communication, we help brands grow with confidence and{" "}
               <b>
                 {pageData?.about?.paragraph?.[2]?.paragraph?.includes("voice")

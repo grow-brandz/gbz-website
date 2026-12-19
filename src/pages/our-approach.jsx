@@ -1,8 +1,5 @@
 import LottieLoop from "../components/lottiecomp";
 import Divider from "../components/divider";
-import Hero from "../assets/lotties/approach-hero.json";
-import Content1 from "../assets/lotties/traditional.json";
-import Content2 from "../assets/lotties/us.json";
 import { getOurApproachData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
 import { PageSeo } from "../components/PageSeo";
@@ -67,7 +64,10 @@ function OurApproach() {
             {pageData?.banner?.paragraph ||
               "We follow a strategic marketing approach that helps founders scale with confidence, combining a growth marketing approach with a long term brand growth approach that actually works in the real world."}
           </p>
-          <LottieLoop animationData={Hero} className="commonHeroFloat approachHeroFloat" />
+          <LottieLoop
+            src={() => import("../assets/lotties/approach-hero.json")}
+            className="commonHeroFloat approachHeroFloat"
+          />
         </section>
         <Divider
           bgColor="#6842EF"
@@ -254,7 +254,7 @@ function OurApproach() {
                 </svg>
 
                 <LottieLoop
-                  animationData={Content1}
+                  src={() => import("../assets/lotties/traditional.json")}
                   className="theyVSusLottie LottieThey"
                 />
               </div>
@@ -295,7 +295,7 @@ function OurApproach() {
                 </svg>
 
                 <LottieLoop
-                  animationData={Content2}
+                  src={() => import("../assets/lotties/us.json")}
                   className="theyVSusLottie LottieUs"
                 />
               </div>

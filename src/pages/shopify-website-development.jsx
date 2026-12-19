@@ -6,7 +6,6 @@ import ContactFormModal from "../components/contactFormModal";
 import { PageSeo } from "../components/PageSeo";
 import { getHomeData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
-import Arrow from "../assets/lotties/right-arrow.json";
 import { StoryShowcase } from "./d2c-performance-marketing.jsx";
 import Divider from "../components/divider";
 import shopPhoneStore from "../assets/img/shopify/shop-phone-store.jpg";
@@ -673,7 +672,10 @@ function ShopifyDevelopment() {
                   alt={story?.team_member_name || "Jafer, Chief executive officer"}
                 />
               )}
-              <LottieLoop animationData={Arrow} className="homeceoFloat2" />
+              <LottieLoop
+                src={() => import("../assets/lotties/right-arrow.json")}
+                className="homeceoFloat2"
+              />
             </div>
             <div className="contentSide">
               <div className="ceoHeading">

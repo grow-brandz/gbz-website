@@ -7,8 +7,6 @@ import ContactFormModal from "../components/contactFormModal";
 import { PageSeo } from "../components/PageSeo";
 import { getHomeData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
-import Hero from "../assets/lotties/services-hero.json";
-import Arrow from "../assets/lotties/right-arrow.json";
 import zamZamLogo from "../assets/brands/zam-zam.png";
 import rioGrandeLogo from "../assets/brands/rio-grande.png";
 import earsLogoImage from "../assets/brands/ears-lovingly.png";
@@ -688,7 +686,7 @@ function D2cWhatsapp() {
             </div>
           </div>
           <LottieLoop
-            animationData={Hero}
+            src={() => import("../assets/lotties/services-hero.json")}
             className="commonHeroFloat servicesHeroFloat"
           />
         </section>
@@ -864,7 +862,10 @@ function D2cWhatsapp() {
                   alt={story?.team_member_name || "Jafer, Chief executive officer"}
                 />
               )}
-              <LottieLoop animationData={Arrow} className="homeceoFloat2" />
+              <LottieLoop
+                src={() => import("../assets/lotties/right-arrow.json")}
+                className="homeceoFloat2"
+              />
             </div>
             <div className="contentSide">
               <div className="ceoHeading">

@@ -1,17 +1,19 @@
-import Hero from "../assets/lotties/services-hero.json";
 import Divider from "../components/divider";
 import LottieLoop from "../components/lottiecomp";
 import useCardStack from "../components/cardstack";
-import S1 from "../assets/lotties/s-1.json";
-import S2 from "../assets/lotties/s-2.json";
-import S3 from "../assets/lotties/s-3.json";
-import S4 from "../assets/lotties/s-4.json";
-import S5 from "../assets/lotties/s-5.json";
-import S6 from "../assets/lotties/s-6.json";
 import { Link } from "react-router-dom";
 import { getServicesData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
 import { PageSeo } from "../components/PageSeo";
+
+const serviceAnimationLoaders = [
+  () => import("../assets/lotties/s-1.json"),
+  () => import("../assets/lotties/s-2.json"),
+  () => import("../assets/lotties/s-3.json"),
+  () => import("../assets/lotties/s-4.json"),
+  () => import("../assets/lotties/s-5.json"),
+  () => import("../assets/lotties/s-6.json"),
+];
 
 function Services() {
   const pageData = useSsrPageData("/services", getServicesData);
@@ -20,7 +22,6 @@ function Services() {
 
   const banner = pageData?.banner;
   const specialize = pageData?.growbrandz_specializes;
-  const serviceAnimations = [S1, S2, S3, S4, S5, S6];
 
   const bannerTitle = banner?.title || "Result driven agency";
   const words = bannerTitle.split(" ");
@@ -63,7 +64,7 @@ function Services() {
           <p>{banner?.paragraph}</p>
 
           <LottieLoop
-            animationData={Hero}
+            src={() => import("../assets/lotties/services-hero.json")}
             className="commonHeroFloat servicesHeroFloat"
           />
         </section>
@@ -87,7 +88,7 @@ function Services() {
                   </p>
 
                   <LottieLoop
-                    animationData={serviceAnimations[index]}
+                    src={serviceAnimationLoaders[index]}
                     className="listLottie"
                   />
 
