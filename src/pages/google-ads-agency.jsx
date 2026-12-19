@@ -3,16 +3,14 @@ import { Helmet } from "react-helmet-async";
 import ContactFormModal from "../components/contactFormModal";
 import Divider from "../components/divider";
 import { PageSeo } from "../components/PageSeo";
+import GrowthStories from "../components/GrowthStories";
+import JaferSection from "../components/JaferSection";
+import ServiceFaq from "../components/ServiceFaq";
 import { getHomeData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
-import {
-  JaferSection,
-  StoryShowcase,
-} from "./d2c-performance-marketing.jsx";
 import googleAdsEvolutionImage from "../assets/img/ecom-hero.png";
 import googleAdsFeedImage from "../assets/img/ecommerce/beauty-products.jpg";
 import googleAdsReportImage from "../assets/img/ecom-report.jpg";
-import "./google-ads-agency.css";
 
 const PAGE_PATH = "/google-ads-agency";
 
@@ -256,28 +254,6 @@ function ProductFeedIllustration() {
   );
 }
 
-function GoogleFaqIcon({ active }) {
-  return (
-    <span className={`faqIcon ${active ? "rotate" : ""}`} aria-hidden="true">
-      <svg viewBox="0 0 44 44" fill="none">
-        <rect
-          width="44"
-          height="44"
-          rx="22"
-          fill={active ? "#6842EF" : "#EFECFD"}
-        />
-        <path
-          d="M16 19L22 25L28 19"
-          stroke={active ? "#EFECFD" : "#EC4899"}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </span>
-  );
-}
-
 function useGoogleReveal() {
   useEffect(() => {
     const nodes = Array.from(
@@ -314,7 +290,6 @@ function useGoogleReveal() {
 
 function GoogleAdsAgency() {
   const [formOpen, setFormOpen] = useState(false);
-  const [activeFaqIndex, setActiveFaqIndex] = useState(null);
   const homeData = useSsrPageData("/", getHomeData);
   const story = homeData?.our_story;
   useGoogleReveal();
@@ -736,12 +711,7 @@ function GoogleAdsAgency() {
           </div>
         </section>
 
-        <section className="container shopStories" id="growth-stories">
-          <div className="shopSectionHead">
-            <h2>Explore our growth stories</h2>
-          </div>
-          <StoryShowcase />
-        </section>
+        <GrowthStories />
 
         <Divider
           bgColor="#FFD703"
@@ -759,34 +729,10 @@ function GoogleAdsAgency() {
           gridStroke="#000000"
         />
 
-        <section className="homeFAQ">
-          <h2>Google Ads questions D2C founders ask</h2>
-          <div className="FAQ">
-            {faqItems.map((item, index) => {
-              const isOpen = activeFaqIndex === index;
-
-              return (
-                <div
-                  key={item.question}
-                  className={`faqItem ${isOpen ? "open" : ""}`}
-                >
-                  <button
-                    type="button"
-                    className="faqQuestion"
-                    aria-expanded={isOpen}
-                    onClick={() =>
-                      setActiveFaqIndex(isOpen ? null : index)
-                    }
-                  >
-                    <span>{item.question}</span>
-                    <GoogleFaqIcon active={isOpen} />
-                  </button>
-                  {isOpen && <p className="faqAnswer">{item.answer}</p>}
-                </div>
-              );
-            })}
-          </div>
-        </section>
+        <ServiceFaq
+          title="Google Ads questions D2C founders ask"
+          items={faqItems}
+        />
       </main>
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
     </>
