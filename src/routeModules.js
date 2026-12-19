@@ -87,6 +87,10 @@ export function resolveRouteComponent(url = "/") {
   return NotFound;
 }
 
+export function isNotFoundRoute(url = "/") {
+  return resolveRouteComponent(url) === NotFound;
+}
+
 export async function preloadRoute(url = "/") {
   const Component = resolveRouteComponent(url);
   if (Component?.preload) {

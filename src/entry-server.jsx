@@ -5,7 +5,7 @@ import { HelmetProvider } from "react-helmet-async";
 
 import AppContent from "./AppContent.jsx";
 import { InitialDataProvider } from "./ssr/InitialDataContext.jsx";
-import { preloadRoute } from "./routeModules.js";
+import { isNotFoundRoute, preloadRoute } from "./routeModules.js";
 
 export async function render(url, initialData = null) {
   await preloadRoute(url);
@@ -25,6 +25,7 @@ export async function render(url, initialData = null) {
   return {
     html,
     helmet: helmetContext.helmet,
+    status: isNotFoundRoute(url) ? 404 : 200,
   };
 }
 

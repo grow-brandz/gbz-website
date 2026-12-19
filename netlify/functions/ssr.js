@@ -26,7 +26,7 @@ export async function handler(event) {
     );
 
     const initialData = await getServerData(url);
-    const { html, helmet } = await render(url, initialData);
+    const { html, helmet, status } = await render(url, initialData);
 
     const head = `
       ${helmet?.title?.toString() || ""}
@@ -50,7 +50,7 @@ export async function handler(event) {
       : "public, s-maxage=120, stale-while-revalidate=600";
 
     return {
-      statusCode: 200,
+      statusCode: status || 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
         "Cache-Control": cacheControl,
