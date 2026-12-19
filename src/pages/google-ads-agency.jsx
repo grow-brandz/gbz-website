@@ -11,6 +11,7 @@ import {
 } from "./d2c-performance-marketing.jsx";
 import googleAdsEvolutionImage from "../assets/img/ecom-hero.png";
 import googleAdsFeedImage from "../assets/img/ecommerce/beauty-products.jpg";
+import googleAdsReportImage from "../assets/img/ecom-report.jpg";
 import "./google-ads-agency.css";
 
 const PAGE_PATH = "/google-ads-agency";
@@ -213,53 +214,6 @@ const faqItems = [
   },
 ];
 
-function GoogleChangeIllustration() {
-  return (
-    <svg
-      className="googleAdsIllustration"
-      viewBox="0 0 560 440"
-      role="img"
-      aria-labelledby="google-change-title google-change-desc"
-    >
-      <title id="google-change-title">Google Ads signals across an AI-powered search page</title>
-      <desc id="google-change-desc">
-        An illustrated search results page connects product feed details to ad placements and campaign reporting.
-      </desc>
-      <defs>
-        <linearGradient id="changeGlow" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#FFD703" />
-          <stop offset="1" stopColor="#ED58DF" />
-        </linearGradient>
-      </defs>
-      <circle cx="426" cy="93" r="52" fill="#ED58DF" />
-      <circle cx="90" cy="357" r="36" fill="#FFD703" />
-      <path d="M75 64h392a24 24 0 0 1 24 24v244a24 24 0 0 1-24 24H75a24 24 0 0 1-24-24V88a24 24 0 0 1 24-24Z" fill="#FFF2EC" stroke="#2D2323" strokeWidth="4" />
-      <path d="M51 111h440" stroke="#2D2323" strokeWidth="3" />
-      <circle cx="76" cy="88" r="5" fill="#6842EF" />
-      <circle cx="96" cy="88" r="5" fill="#ED58DF" />
-      <circle cx="116" cy="88" r="5" fill="#FFD703" />
-      <rect x="83" y="136" width="238" height="41" rx="20.5" fill="white" stroke="#6842EF" strokeWidth="3" />
-      <circle cx="108" cy="156" r="8" fill="none" stroke="#6842EF" strokeWidth="3" />
-      <path d="m114 162 9 9" stroke="#6842EF" strokeWidth="3" strokeLinecap="round" />
-      <path d="M143 153h145M143 163h101" stroke="#AAA1B5" strokeWidth="4" strokeLinecap="round" />
-      <rect x="83" y="199" width="181" height="104" rx="14" fill="white" />
-      <rect x="99" y="215" width="52" height="52" rx="12" fill="#FFD703" />
-      <path d="M111 250c8-13 18-21 29-25l5 8-7 17h-27Z" fill="#6842EF" />
-      <path d="M165 222h78M165 236h59M99 282h122" stroke="#2D2323" strokeWidth="5" strokeLinecap="round" />
-      <rect x="279" y="199" width="207" height="104" rx="14" fill="#6842EF" />
-      <text x="298" y="226" fill="#FFD703" fontFamily="Arial, sans-serif" fontSize="13" fontWeight="700" letterSpacing="1.5">AI MAX</text>
-      <path d="M299 243h156M299 257h127" stroke="white" strokeWidth="5" strokeLinecap="round" opacity=".8" />
-      <path d="M299 279h74" stroke="#FFD703" strokeWidth="5" strokeLinecap="round" />
-      <rect x="83" y="316" width="403" height="25" rx="12.5" fill="url(#changeGlow)" />
-      <path d="M359 371h112" stroke="#2D2323" strokeWidth="2" strokeDasharray="5 7" />
-      <circle cx="392" cy="371" r="7" fill="#6842EF" />
-      <circle cx="434" cy="371" r="7" fill="#ED58DF" />
-      <circle cx="471" cy="371" r="7" fill="#FFD703" stroke="#2D2323" strokeWidth="2" />
-      <path d="m129 340 9 17 18 2-13 12 4 18-18-9-16 9 3-18-13-12 18-2 8-17Z" fill="#FFF2EC" stroke="#2D2323" strokeWidth="3" />
-    </svg>
-  );
-}
-
 function ProductFeedIllustration() {
   return (
     <svg
@@ -421,7 +375,7 @@ function GoogleAdsAgency() {
                 Book a call <span aria-hidden="true">↗</span>
               </button>
               <a className="googleAdsTextLink" href="#growth-stories">
-                Explore our work <span aria-hidden="true">↓</span>
+                Explore our work <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
@@ -480,62 +434,74 @@ function GoogleAdsAgency() {
             </p>
           </div>
           <div className="googleChangeGrid">
-            <div className="googleChangeArt">
-              <img
-                className="googleChangePhoto"
-                src={googleAdsEvolutionImage}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-              />
-              <GoogleChangeIllustration />
-            </div>
-            <div className="googleChangePoints">
-              <article>
-                <span className="googlePointNumber">01</span>
-                <div>
-                  <h3>AI Max now builds ads from your product feed</h3>
-                  <p>
-                    AI Max is a setting that lets Google match your ads to more
-                    searches and write ad text from your product feed and
-                    landing pages. It can bring in new buyers, so D2C brands
-                    should set wording limits and keep their feeds accurate.
-                  </p>
-                </div>
-              </article>
-              <article>
-                <span className="googlePointNumber">02</span>
-                <div>
-                  <h3>Your ads can now show up inside AI answers</h3>
-                  <p>
-                    Google now shows ads inside AI Overviews and AI Mode, in the
-                    places where it has launched them. To be considered,
-                    campaigns need to use AI Max, Performance Max, or broad
-                    match, and Shopping ads depend on a clean product feed.
-                  </p>
-                </div>
-              </article>
-              <article>
-                <span className="googlePointNumber">03</span>
-                <div>
-                  <h3>Performance Max now shows where your money goes</h3>
-                  <p>
-                    Performance Max used to be a black box. It now includes
-                    channel reports and search term reports, so you can see
-                    whether your budget went to Search, Shopping, YouTube, or
-                    Display.
-                  </p>
-                </div>
-              </article>
-            </div>
+            <article className="googleChangeCard">
+              <div className="googleChangeCardImage">
+                <img
+                  src={googleAdsEvolutionImage}
+                  alt="Google search and product advertising displayed on digital screens"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="googleChangeCardContent">
+                <h3>AI Max now builds ads from your product feed</h3>
+                <p>
+                  AI Max is a setting that lets Google match your ads to more
+                  searches and write ad text from your product feed and
+                  landing pages. It can bring in new buyers, so D2C brands
+                  should set wording limits and keep their feeds accurate.
+                </p>
+              </div>
+            </article>
+            <article className="googleChangeCard">
+              <div className="googleChangeCardImage">
+                <img
+                  src={googleAdsFeedImage}
+                  alt="Beauty products arranged for online shopping"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="googleChangeCardContent">
+                <h3>Your ads can now show up inside AI answers</h3>
+                <p>
+                  Google now shows ads inside AI Overviews and AI Mode, in the
+                  places where it has launched them. To be considered,
+                  campaigns need to use AI Max, Performance Max, or broad
+                  match, and Shopping ads depend on a clean product feed.
+                </p>
+              </div>
+            </article>
+            <article className="googleChangeCard">
+              <div className="googleChangeCardImage">
+                <img
+                  src={googleAdsReportImage}
+                  alt="An ecommerce marketer reviewing campaign reports and charts"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="googleChangeCardContent">
+                <h3>Performance Max now shows where your money goes</h3>
+                <p>
+                  Performance Max used to be a black box. It now includes
+                  channel reports and search term reports, so you can see
+                  whether your budget went to Search, Shopping, YouTube, or
+                  Display.
+                </p>
+              </div>
+            </article>
           </div>
         </section>
 
         <section className="googleServicesSection" id="google-services" data-google-reveal>
           <div className="container">
-            <div className="googleSectionHeader">
-              <h2>Our Google Ads management services for D2C brands</h2>
+            <div className="googleSectionHeader googleServicesHeader">
+              <h2>
+                <span>Our Google Ads</span>
+                <span>management services</span>
+                <span>for D2C brands</span>
+              </h2>
               <p>
                 Our Google Ads management services cover every part of Google
                 that a D2C brand can use to find buyers. As a Google advertising
@@ -543,6 +509,15 @@ function GoogleAdsAgency() {
                 so the campaigns support each other instead of competing for the
                 same budget.
               </p>
+              <div className="googleServicesActions">
+                <button
+                  type="button"
+                  className="googleAdsButton"
+                  onClick={() => setFormOpen(true)}
+                >
+                  Book a call <span aria-hidden="true">↗</span>
+                </button>
+              </div>
             </div>
             <div className="googleServicesGrid">
               {campaignServices.map((service) => (
@@ -560,7 +535,10 @@ function GoogleAdsAgency() {
 
         <section className="googleCampaignSection container" data-google-reveal>
           <div className="googleSectionHeader">
-            <h2>Google Ads for ecommerce: which campaign fits you?</h2>
+            <h2>
+              <span>Google Ads for ecommerce:</span>
+              <span>which campaign fits you?</span>
+            </h2>
             <p>
               The right campaign depends on your catalogue and your order
               volume. For most D2C ecommerce stores, the choice comes down to
@@ -581,7 +559,10 @@ function GoogleAdsAgency() {
         <section className="googleFeedSection" data-google-reveal>
           <div className="container">
             <div className="googleFeedHeader">
-              <h2>Your product feed is now your ad creative</h2>
+              <h2>
+                <span>Your product feed is</span>
+                <span>now your ad creative</span>
+              </h2>
               <p>
                 Your product feed is the list of products you send to Google
                 Merchant Center, and Google's AI now reads it to write and
@@ -636,7 +617,10 @@ function GoogleAdsAgency() {
         <section className="googleBudgetSection" data-google-reveal>
           <div className="container">
             <div className="googleSectionHeader googleReveal">
-              <h2>Where your budget goes, step by step</h2>
+              <h2>
+                <span>Where your budget</span>
+                <span>goes, step by step</span>
+              </h2>
               <p>
                 Your Google Ads budget is released in three stages, so big
                 spending only starts once tracking and your feed are working.
@@ -660,7 +644,11 @@ function GoogleAdsAgency() {
         <section className="googleOwnershipSection" data-google-reveal>
           <div className="container">
             <div className="googleSectionHeader googleReveal">
-              <h2>Nothing hidden: your account, your data, your call</h2>
+              <h2>
+                <span>Nothing hidden:</span>
+                <span>your account, your data,</span>
+                <span>your call</span>
+              </h2>
               <p>
                 You should be able to leave your Google Ads agency at any time
                 and take everything with you. Here is how that works at
@@ -683,7 +671,11 @@ function GoogleAdsAgency() {
 
         <section className="googleAgencySection container" data-google-reveal>
           <div className="googleSectionHeader">
-            <h2>Agency, freelancer, or in-house: which fits you?</h2>
+            <h2>
+              <span>Agency, freelancer,</span>
+              <span>or in-house:</span>
+              <span>which fits you?</span>
+            </h2>
             <p>
               All three can work, and the right one depends on your budget and
               how much you want to manage yourself.
@@ -723,7 +715,10 @@ function GoogleAdsAgency() {
 
         <section className="googleCategorySection container" data-google-reveal>
           <div className="googleSectionHeader">
-            <h2>How Google Ads changes for each D2C category</h2>
+            <h2>
+              <span>How Google Ads changes</span>
+              <span>for each D2C category</span>
+            </h2>
             <p>
               Each D2C category behaves differently on Google, so campaigns are
               planned around what your buyers search for and what Google
