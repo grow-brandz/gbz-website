@@ -16251,3 +16251,945 @@ html body .googleAdsPage .homeFAQ {
     padding: 48px 20px 64px;
   }
 }
+
+/* src/pages/meta-ads-agency.css */
+.metaAdsPage {
+  --meta-ink: #2d2323;
+  --meta-purple: #6842ef;
+  --meta-yellow: #ffd703;
+  --meta-pink: #ed58df;
+  --meta-darkpink: #ec4899;
+  --meta-peach: #fff2ec;
+  --meta-text: #474747;
+  color: var(--meta-ink);
+  background: #fff;
+  overflow-x: clip;
+}
+
+.metaAdsPage h1,
+.metaAdsPage h2,
+.metaAdsPage h3,
+.metaAdsPage p {
+  width: auto;
+  max-width: none;
+}
+
+.metaAdsPage h1,
+.metaAdsPage h2 {
+  font-family: "Signate", "Poppins", sans-serif;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.metaAdsPage h1 {
+  font-size: clamp(2.35rem, 4.2vw, 4.35rem);
+  line-height: 1.05;
+}
+
+.metaAdsPage h2 {
+  font-size: clamp(2rem, 3.3vw, 3.35rem);
+  line-height: 1.1;
+}
+
+.metaAdsPage h3 {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.05rem, 1.2vw, 1.28rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.metaAdsButton {
+  display: inline-flex;
+  min-height: 3.4rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.35rem;
+  border: 2px solid var(--meta-yellow);
+  border-radius: 999px;
+  background: var(--meta-yellow);
+  color: var(--meta-ink);
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.metaAdsButton:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--meta-pink);
+}
+
+.metaAdsButton:focus-visible,
+.metaAdsTextLink:focus-visible,
+.metaAdsInlineLink:focus-visible {
+  outline: 3px solid var(--meta-yellow);
+  outline-offset: 4px;
+}
+
+.metaAdsTextLink,
+.metaAdsInlineLink {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  color: inherit;
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.metaAdsHero {
+  position: relative;
+  overflow: hidden;
+  padding: 9.4rem 0 4.2rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(237, 88, 223, 0.28), transparent 26%),
+    radial-gradient(circle at 12% 80%, rgba(255, 215, 3, 0.12), transparent 24%),
+    linear-gradient(135deg, #22181c 0%, #2d2323 46%, #3a2468 100%);
+}
+
+.metaAdsHeroInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(20rem, 0.98fr);
+  gap: clamp(1.4rem, 3.6vw, 3.8rem);
+  align-items: center;
+}
+
+.metaAdsHero h1 span {
+  color: var(--meta-yellow);
+}
+
+.metaAdsLead {
+  max-width: 37rem;
+  margin-top: 1.25rem;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(0.98rem, 1.08vw, 1.1rem);
+  line-height: 1.65;
+}
+
+.metaAdsActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem 1.4rem;
+  align-items: center;
+  margin-top: 1.7rem;
+}
+
+.metaAdsHero .metaAdsTextLink {
+  color: #fff;
+}
+
+.metaAdsHeroVisual {
+  position: relative;
+  min-height: 34rem;
+}
+
+.metaHeroStage {
+  position: absolute;
+  inset: 8% 4% 6% 10%;
+  border-radius: 2.2rem;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(104, 66, 239, 0.22));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.metaFeedCard,
+.metaPhone,
+.metaStoryPhone,
+.metaStoryStill,
+.metaTargetingMedia,
+.metaServicesVisual,
+.metaAgencyVisual,
+.metaCreativeFrame {
+  overflow: hidden;
+}
+
+.metaFeedCard {
+  position: absolute;
+  top: 2.2rem;
+  left: 0;
+  z-index: 2;
+  width: min(62%, 16.8rem);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  background: #fff;
+  color: var(--meta-ink);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
+  transform: rotate(-8deg);
+}
+
+.metaFeedTop {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.85rem 0.9rem;
+}
+
+.metaFeedAvatar {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--meta-purple), var(--meta-pink));
+}
+
+.metaFeedTop b,
+.metaFeedTop small {
+  display: block;
+}
+
+.metaFeedTop b {
+  font-size: 0.86rem;
+}
+
+.metaFeedTop small {
+  color: #7a7272;
+  font-size: 0.72rem;
+}
+
+.metaFeedCard img,
+.metaPhone img,
+.metaStoryPhone img,
+.metaStoryStill img,
+.metaTargetingMedia img,
+.metaServicesVisual img,
+.metaAgencyVisual img,
+.metaCreativeFrame img,
+.metaTrackingDesktop,
+.metaTrackingReport {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.metaFeedCard img {
+  height: 12.2rem;
+}
+
+.metaFeedCaption {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.85rem 0.9rem 1rem;
+}
+
+.metaFeedCaption i {
+  display: block;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #efe8e4;
+}
+
+.metaFeedCaption i:last-child {
+  width: 62%;
+}
+
+.metaPhone {
+  position: absolute;
+  right: 0.2rem;
+  bottom: 0.2rem;
+  z-index: 3;
+  width: min(54%, 14.8rem);
+  border: 8px solid #120e0e;
+  border-radius: 2rem;
+  background: #120e0e;
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.34);
+  animation: metaPhoneFloat 5.5s ease-in-out infinite;
+}
+
+.metaPhone img {
+  height: 25rem;
+  object-position: center 28%;
+}
+
+.metaPhoneNotch {
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  z-index: 1;
+  width: 4.4rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #120e0e;
+  transform: translateX(-50%);
+}
+
+.metaPhoneUi {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 1rem;
+  left: 0.8rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: #fff;
+}
+
+.metaPhoneUi span {
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.metaPhoneActions {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.metaPhoneActions i {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.metaStoryPhone {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.2rem;
+  z-index: 1;
+  width: 9.4rem;
+  height: 18.6rem;
+  overflow: hidden;
+  border: 6px solid #120e0e;
+  border-radius: 1.55rem;
+  background: #120e0e;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.32));
+}
+
+.metaStoryPhone img {
+  object-fit: cover;
+  object-position: 78% 28%;
+  transform: scale(1.95);
+  transform-origin: 82% 38%;
+}
+
+.metaStoryStill {
+  position: absolute;
+  left: 1.4rem;
+  bottom: 1.2rem;
+  z-index: 4;
+  width: 7.4rem;
+  height: 7.4rem;
+  border: 4px solid #fff;
+  border-radius: 1.15rem;
+  transform: rotate(-7deg);
+  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.24);
+}
+
+.metaStoryChip {
+  position: absolute;
+  top: 0.15rem;
+  left: 38%;
+  z-index: 4;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--meta-ink);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.metaStoryChip span {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9ce34, #ee2a7b, #6228d7);
+}
+
+.metaSectionIntro {
+  max-width: 46rem;
+  margin-bottom: 2.1rem;
+}
+
+.metaSectionIntro p,
+.metaTargetingHead p,
+.metaServicesIntro p,
+.metaTrackingIntro p,
+.metaTargetingCopy p,
+.metaServicesList p,
+.metaAgencyRail p,
+.metaCreativeShowcase p,
+.metaTrackingFlow p {
+  color: var(--meta-text);
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+  line-height: 1.65;
+}
+
+.metaSectionIntro p,
+.metaTargetingHead p {
+  margin-top: 0.95rem;
+}
+
+.metaAdsPage section {
+  scroll-margin-top: 7.5rem;
+}
+
+.metaTargetingSection,
+.metaAgencySection,
+.metaCreativeSection {
+  padding: 4.6rem 0 4.4rem;
+}
+
+.metaTargetingSection {
+  background:
+    linear-gradient(180deg, #fff 0%, #fff8f3 100%);
+}
+
+.metaTargetingHead {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.5rem 3rem;
+  align-items: end;
+  margin-bottom: 2.2rem;
+}
+
+.metaTargetingEditorial {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.metaTargetingItem {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 1.5rem 2rem;
+  align-items: center;
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(45, 35, 35, 0.08);
+}
+
+.metaTargetingItem.isReverse {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.metaTargetingItem.isReverse .metaTargetingMedia {
+  order: 2;
+}
+
+.metaTargetingMedia {
+  position: relative;
+  height: 16.5rem;
+  border-radius: 1.6rem 0.5rem 1.6rem 1.6rem;
+}
+
+.metaTargetingItem.isReverse .metaTargetingMedia {
+  border-radius: 0.5rem 1.6rem 1.6rem 1.6rem;
+}
+
+.metaTargetingTag {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.15rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--meta-yellow);
+  color: var(--meta-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.metaTargetingCopy h3 {
+  margin-bottom: 0.55rem;
+}
+
+.metaServicesSection {
+  padding: 4.6rem 0 4.5rem;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(237, 88, 223, 0.16), transparent 24%),
+    #1c1616;
+  color: #fff;
+}
+
+.metaServicesLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(1.6rem, 3.5vw, 3.6rem);
+  align-items: start;
+}
+
+.metaServicesIntro {
+  position: sticky;
+  top: 6.5rem;
+}
+
+.metaServicesIntro p {
+  margin: 1rem 0 1.3rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.metaServicesVisual {
+  max-width: 14.5rem;
+  background: transparent;
+}
+
+.metaServicesVisual img {
+  height: 24rem;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 1.7rem;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.32));
+}
+
+.metaServicesCta {
+  margin-top: 1.4rem;
+}
+
+.metaServicesList {
+  display: grid;
+}
+
+.metaServicesList article {
+  display: grid;
+  grid-template-columns: 2.8rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 180ms ease;
+}
+
+.metaServicesList article:hover {
+  transform: translateX(0.35rem);
+}
+
+.metaServicesList article:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.metaServiceMark {
+  display: grid;
+  width: 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: rgba(255, 215, 3, 0.12);
+  color: var(--meta-yellow);
+}
+
+.metaServiceMark svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.metaServicesList h3 {
+  margin-bottom: 0.35rem;
+}
+
+.metaServicesList p {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.metaAdsInlineLink {
+  margin-top: 0.7rem;
+  color: var(--meta-yellow);
+}
+
+.metaAgencySection {
+  background: #fff;
+}
+
+.metaAgencyLayout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(1.6rem, 3.4vw, 3.4rem);
+  align-items: start;
+}
+
+.metaAgencyVisual {
+  position: sticky;
+  top: 6.8rem;
+  border-radius: 1.8rem 0.6rem 1.8rem 1.8rem;
+  box-shadow: 0 18px 40px rgba(45, 35, 35, 0.12);
+}
+
+.metaAgencyVisual img {
+  height: 28rem;
+  object-position: center 28%;
+}
+
+.metaAgencyIntro {
+  max-width: none;
+  margin-bottom: 1.4rem;
+}
+
+.metaAgencyRail {
+  display: grid;
+  gap: 0;
+}
+
+.metaAgencyRail article {
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  gap: 0.9rem;
+  padding: 1.05rem 0;
+  border-top: 1px solid rgba(45, 35, 35, 0.1);
+}
+
+.metaAgencyRail article:last-child {
+  border-bottom: 1px solid rgba(45, 35, 35, 0.1);
+}
+
+.metaAgencyMark {
+  padding-top: 0.12rem;
+  color: var(--meta-pink);
+  font-family: "Signate", "Poppins", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.metaAgencyRail h3 {
+  margin-bottom: 0.35rem;
+}
+
+.metaCreativeSection {
+  background:
+    linear-gradient(180deg, #fff4ee 0%, var(--meta-peach) 100%);
+}
+
+.metaCreativeShowcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 1.15rem 1.2rem;
+}
+
+.metaCreativeLead,
+.metaCreativePortrait,
+.metaCreativeTile {
+  min-width: 0;
+}
+
+.metaCreativeLead {
+  grid-row: span 2;
+}
+
+.metaCreativeFrame {
+  margin-bottom: 0.8rem;
+  border-radius: 1.35rem;
+}
+
+.metaCreativeLead .metaCreativeFrame {
+  height: 26.5rem;
+}
+
+.metaCreativePortrait .metaCreativeFrame {
+  height: 18.5rem;
+}
+
+.metaCreativeShowcase h3 {
+  margin-bottom: 0.4rem;
+}
+
+.metaCreativeRail {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem 1.6rem;
+  margin-top: 0.4rem;
+}
+
+.metaCreativeTile {
+  display: grid;
+  grid-template-columns: 9.4rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(45, 35, 35, 0.1);
+}
+
+.metaCreativeTile .metaCreativeFrame {
+  height: 10.4rem;
+  margin-bottom: 0;
+  border-radius: 1rem;
+}
+
+.metaCreativeTile .metaCreativeFrame.isDevice {
+  background: #f4efe9;
+}
+
+.metaCreativeTile .metaCreativeFrame.isDevice img {
+  object-fit: contain;
+  object-position: center top;
+}
+
+.metaTrackingSection {
+  padding: 4.6rem 0 4.8rem;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255, 215, 3, 0.16), transparent 22%),
+    var(--meta-purple);
+  color: #fff;
+}
+
+.metaTrackingLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.6rem, 3.4vw, 3.4rem);
+  align-items: start;
+}
+
+.metaTrackingIntro p {
+  margin-top: 0.95rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.metaTrackingVisual {
+  position: relative;
+  min-height: 19rem;
+  margin-top: 1.5rem;
+  padding-bottom: 1.4rem;
+}
+
+.metaTrackingDesktop {
+  width: 100%;
+  height: 16.5rem;
+  object-position: center 16%;
+  border-radius: 1.3rem;
+  box-shadow: 0 16px 32px rgba(20, 10, 40, 0.24);
+}
+
+.metaTrackingReport {
+  position: absolute;
+  right: 0.2rem;
+  bottom: 0;
+  width: 46%;
+  height: 8.4rem;
+  object-position: center 40%;
+  border: 5px solid #fff;
+  border-radius: 1rem;
+  box-shadow: 0 12px 24px rgba(20, 10, 40, 0.22);
+}
+
+.metaTrackingFlow {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metaTrackingFlow li {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 1rem;
+  position: relative;
+  padding: 0 0 1.45rem;
+}
+
+.metaTrackingFlow li:not(:last-child)::before {
+  position: absolute;
+  top: 2.5rem;
+  bottom: 0;
+  left: 1.15rem;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.22);
+  content: "";
+}
+
+.metaTrackingMark {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--meta-yellow);
+  color: var(--meta-ink);
+}
+
+.metaTrackingMark svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.metaTrackingFlow h3 {
+  margin-bottom: 0.3rem;
+}
+
+.metaTrackingFlow p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.metaAdsPage.metaRevealReady [data-meta-reveal] {
+  opacity: 0;
+  transform: translateY(1.1rem);
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.metaAdsPage.metaRevealReady [data-meta-reveal].isVisible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes metaPhoneFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.45rem);
+  }
+}
+
+@media (max-width: 1100px) {
+  .metaAdsHeroInner,
+  .metaServicesLayout,
+  .metaAgencyLayout,
+  .metaTrackingLayout,
+  .metaTargetingHead,
+  .metaTargetingItem,
+  .metaTargetingItem.isReverse {
+    grid-template-columns: 1fr;
+  }
+
+  .metaTargetingItem.isReverse .metaTargetingMedia {
+    order: 0;
+  }
+
+  .metaAdsHeroVisual {
+    min-height: 30rem;
+    max-width: 34rem;
+  }
+
+  .metaServicesIntro,
+  .metaAgencyVisual {
+    position: static;
+  }
+
+  .metaAgencyVisual img {
+    height: 22rem;
+  }
+
+  .metaCreativeShowcase {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metaCreativeLead {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
+  .metaCreativeLead .metaCreativeFrame {
+    height: 18rem;
+  }
+
+  .metaCreativeRail {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .metaAdsHero {
+    padding: 7.2rem 0 3.1rem;
+  }
+
+  .metaAdsHeroInner,
+  .metaTargetingSection .container,
+  .metaServicesLayout,
+  .metaAgencyLayout,
+  .metaCreativeSection .container,
+  .metaTrackingLayout {
+    padding-right: 1.2rem;
+    padding-left: 1.2rem;
+  }
+
+  .metaAdsHeroVisual {
+    min-height: 27rem;
+    margin-top: 0.3rem;
+  }
+
+  .metaTargetingSection,
+  .metaServicesSection,
+  .metaAgencySection,
+  .metaCreativeSection,
+  .metaTrackingSection {
+    padding: 3.2rem 0;
+  }
+
+  .metaTargetingMedia,
+  .metaCreativeLead .metaCreativeFrame,
+  .metaCreativePortrait .metaCreativeFrame {
+    height: 13.5rem;
+  }
+
+  .metaServicesVisual {
+    max-width: 13.5rem;
+  }
+
+  .metaServicesVisual img {
+    height: 18rem;
+  }
+
+  .metaCreativeShowcase {
+    grid-template-columns: 1fr;
+  }
+
+  .metaCreativeTile {
+    grid-template-columns: 7.2rem minmax(0, 1fr);
+  }
+
+  .metaCreativeTile .metaCreativeFrame {
+    height: 8.2rem;
+  }
+
+  .metaStoryPhone,
+  .metaStoryStill {
+    display: none;
+  }
+
+  .metaPhone img {
+    height: 21.5rem;
+  }
+
+  .metaTrackingReport {
+    right: 0.4rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .metaAdsHero h1 {
+    font-size: 2.1rem;
+  }
+
+  .metaAdsHeroVisual {
+    min-height: 24rem;
+  }
+
+  .metaFeedCard {
+    width: 70%;
+  }
+
+  .metaFeedCard img {
+    height: 9.6rem;
+  }
+
+  .metaPhone {
+    width: 60%;
+  }
+
+  .metaPhone img {
+    height: 18.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .metaPhone,
+  .metaAdsButton,
+  .metaServicesList article,
+  .metaAdsPage.metaRevealReady [data-meta-reveal],
+  .metaAdsPage.metaRevealReady [data-meta-reveal].isVisible {
+    animation: none;
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}

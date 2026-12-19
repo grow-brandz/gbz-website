@@ -57,6 +57,9 @@ export const ShopifyDevelopment = lazyRoute(() =>
 export const GoogleAdsAgency = lazyRoute(() =>
   import("./pages/google-ads-agency.jsx")
 );
+export const MetaAdsAgency = lazyRoute(() =>
+  import("./pages/meta-ads-agency.jsx")
+);
 export const Thanks = lazyRoute(() => import("./components/thanks.jsx"));
 export const NotFound = lazyRoute(() => import("./components/404.jsx"));
 
@@ -73,6 +76,7 @@ const EXACT_ROUTES = {
   "/ecommerce-website-development": EcommerceWebsite,
   "/shopify-website-development": ShopifyDevelopment,
   "/google-ads-agency": GoogleAdsAgency,
+  "/meta-ads-agency": MetaAdsAgency,
   "/contact": Contact,
   "/thankyou": Thanks,
   "/blog": Blog,

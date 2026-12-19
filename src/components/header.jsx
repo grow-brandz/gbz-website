@@ -33,7 +33,7 @@ export const serviceMenu = [
     items: [
       { label: "Google Ads", to: "/google-ads-agency" },
       { label: "PPC Advertising" },
-      { label: "Meta Ads (Facebook & Instagram)" },
+      { label: "Meta Ads (Facebook & Instagram)", to: "/meta-ads-agency" },
     ],
   },
 ];

@@ -12,6 +12,7 @@ import {
   EcommerceMarketing,
   EcommerceWebsite,
   GoogleAdsAgency,
+  MetaAdsAgency,
   Home,
   NotFound,
   OurApproach,
@@ -55,6 +56,7 @@ function AppRoutes() {
           element={<ShopifyDevelopment />}
         />
         <Route path="/google-ads-agency" element={<GoogleAdsAgency />} />
+        <Route path="/meta-ads-agency" element={<MetaAdsAgency />} />
         <Route path="/contact" element={<Contact />} />
 
         <Route path="/thankyou" element={<Thanks />} />
