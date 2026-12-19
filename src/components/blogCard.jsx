@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Blog1 from "../assets/img/blog-img1.jpg";
 import Blog2 from "../assets/img/blog-img2.jpg";
 import Blog3 from "../assets/img/blog-img3.jpg";
+import { getCanonicalPath } from "../utils/canonicalPaths.js";
 
 const FALLBACK_IMAGES = [Blog1, Blog2, Blog3];
 
@@ -12,8 +13,10 @@ export function blogImage(post) {
 }
 
 function BlogCard({ post }) {
+  const path = getCanonicalPath(`/blog/${post.slug}`);
+
   return (
-    <Link className="blogCard" to={`/blog/${post.slug}`}>
+    <Link className="blogCard" to={path}>
       <div className="blogCardImage">
         <img src={blogImage(post)} alt={post.title} loading="lazy" />
       </div>

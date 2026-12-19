@@ -1,0 +1,3801 @@
+.googleAdsPage {
+  --google-ink: #2d2323;
+  --google-purple: #6842ef;
+  --google-yellow: #ffd703;
+  --google-pink: #ed58df;
+  --google-peach: #fff2ec;
+  color: var(--google-ink);
+  background: #fff;
+}
+
+.googleAdsPage h1,
+.googleAdsPage h2,
+.googleAdsPage h3,
+.googleAdsPage p {
+  width: auto;
+}
+
+.googleAdsPage h1,
+.googleAdsPage h2 {
+  font-family: "Signate", "Poppins", sans-serif;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.googleAdsPage h1,
+.googleAdsPage h1 * {
+  font-size: 4.6vw;
+  line-height: 108%;
+}
+
+.googleAdsPage h2,
+.googleAdsPage h2 * {
+  font-size: 3.6vw;
+  line-height: 112%;
+}
+
+.googleAdsPage h3,
+.googleAdsPage h3 * {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.35vw;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 130%;
+}
+
+.googleAdsHero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(24rem, 0.9fr);
+  gap: 5vw;
+  align-items: center;
+  min-height: 41rem;
+  padding-top: 7rem;
+  padding-bottom: 5rem;
+  overflow: hidden;
+  color: white;
+  background: var(--google-purple);
+}
+
+.googleAdsHero::after {
+  position: absolute;
+  inset: auto -5% -18rem -5%;
+  height: 24rem;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.googleAdsHeroCopy,
+.googleAdsHeroVisual {
+  position: relative;
+  z-index: 1;
+}
+
+.googleAdsHero h1 {
+  margin-top: 1.15rem;
+}
+
+.googleAdsHero h1 span {
+  color: var(--google-yellow);
+}
+
+.googleAdsLead {
+  max-width: 39rem;
+  margin-top: 1.6rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.111vw;
+  line-height: 150%;
+}
+
+.googleAdsActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.googleAdsButton {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.9rem 1.4rem;
+  border: 2px solid var(--google-yellow);
+  border-radius: 999px;
+  background: var(--google-yellow);
+  color: var(--google-ink);
+  font-size: 1.111vw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.googleAdsButton:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--google-pink);
+}
+
+.googleAdsButton:focus-visible,
+.googleAdsTextLink:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.googleAdsTextLink {
+  display: inline-flex;
+  gap: 0.55rem;
+  align-items: center;
+  color: white;
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.googleAdsHeroVisual {
+  display: grid;
+  min-height: 28rem;
+  place-items: center;
+}
+
+.heroOrbit {
+  position: absolute;
+  width: min(94%, 28rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  transform: rotate(-24deg) scaleY(0.45);
+}
+
+.heroOrbitOne {
+  transform: rotate(38deg) scaleY(0.47);
+}
+
+.heroOrbitTwo {
+  transform: rotate(-35deg) scaleY(0.7);
+}
+
+.heroProductCard {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(19rem, 78%);
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.2rem;
+  border: 3px solid var(--google-ink);
+  border-radius: 1.1rem;
+  background: var(--google-peach);
+  color: var(--google-ink);
+  box-shadow: 9px 9px 0 var(--google-pink);
+  transform: rotate(-5deg);
+}
+
+.heroProductImage {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1.55;
+  margin: 0.8rem 0;
+  border-radius: 0.7rem;
+  background: var(--google-yellow);
+  place-items: center;
+}
+
+.heroProductImage svg {
+  width: 7rem;
+  max-width: 75%;
+}
+
+.googleChangeSection,
+.googleCampaignSection,
+.googleProfitSection {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+.googleChangeIntro {
+  max-width: 52rem;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.googleAdsPage h2 {
+  margin-top: 0.75rem;
+}
+
+.googleChangeIntro > p:last-child,
+.googleSectionHeader > p:last-child {
+  max-width: 45rem;
+  margin: 1.2rem auto 0;
+  color: #635b60;
+  font-size: 1.111vw;
+  line-height: 150%;
+}
+
+.googleChangeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 4vw;
+  align-items: center;
+}
+
+.googleChangeArt,
+.googleFeedArt {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 27rem;
+  border: 2px solid var(--google-ink);
+  border-radius: 1.5rem;
+  background: var(--google-peach);
+  box-shadow: 0.55rem 0.55rem 0 var(--google-purple);
+  place-items: center;
+}
+
+.googleAdsIllustration {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+}
+
+.googleChangePoints {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.googleChangePoints article {
+  display: grid;
+  grid-template-columns: 2.8rem 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.googlePointNumber {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--google-yellow);
+  font-size: 0.8rem;
+  font-weight: 700;
+  place-items: center;
+}
+
+.googleChangePoints h3,
+.googleServiceCard h3,
+.googleCampaignCard h3,
+.googleProfitCards h3 {
+  font-size: 1.35vw;
+}
+
+.googleChangePoints p,
+.googleServiceCard p,
+.googleCampaignCard p,
+.googleProfitCards p {
+  margin-top: 0.4rem;
+  color: #635b60;
+  font-size: 1.111vw;
+  line-height: 150%;
+}
+
+.googleServicesSection {
+  padding: 7rem 0;
+  background: var(--google-ink);
+  color: white;
+}
+
+.googleSectionHeader {
+  max-width: 54rem;
+}
+
+.googleServicesSection .googleSectionHeader {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.8rem;
+  text-align: center;
+}
+
+.googleServicesSection .googleSectionHeader > p:last-child {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.googleServicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.googleServiceCard {
+  display: flex;
+  min-height: 15rem;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.045);
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.googleServiceCard:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px);
+}
+
+.googleServiceMeta {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.6rem;
+  color: var(--google-yellow);
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+.googleServiceDot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--google-pink);
+}
+
+.googleServiceCard p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.googleCampaignSection .googleSectionHeader {
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.googleCampaignGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.googleCampaignCard {
+  min-height: 16.5rem;
+  padding: 1.5rem;
+  border: 1px solid #e8dfdd;
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0.3rem 0.3rem 0 var(--google-peach);
+}
+
+.googleCampaignCard:nth-child(2) {
+  background: var(--google-yellow);
+}
+
+.googleCampaignCard:nth-child(3) {
+  background: var(--google-purple);
+  color: white;
+}
+
+.googleCampaignIndex {
+  display: block;
+  margin-bottom: 2rem;
+  color: var(--google-purple);
+  font-family: "Signate", sans-serif;
+  font-size: 2.2rem;
+}
+
+.googleCampaignCard:nth-child(3) .googleCampaignIndex,
+.googleCampaignCard:nth-child(3) p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.googleFeedSection {
+  position: relative;
+  overflow: hidden;
+  padding: 7rem 0;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(236, 72, 153, 0.13) 0 7rem, transparent 7.1rem),
+    var(--google-peach);
+}
+
+.googleFeedHeader {
+  max-width: 58rem;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.googleFeedHeader h2 {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.googleFeedHeader > p {
+  max-width: 43rem;
+  margin: 1.15rem auto 0;
+  color: #635b60;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.googleFeedGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(22rem, 0.92fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: center;
+}
+
+.googleFeedArt {
+  min-height: 30rem;
+  border-radius: 1.75rem;
+  background: white;
+  box-shadow: 0.65rem 0.65rem 0 var(--google-pink);
+}
+
+.googleFeedChecklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-content: center;
+}
+
+.googleFeedChecklist article {
+  position: relative;
+  min-height: 10.5rem;
+  padding: 1.35rem 1.25rem 1.2rem;
+  overflow: hidden;
+  border: 1px solid rgba(45, 35, 35, 0.12);
+  border-radius: 1rem;
+  background: #fffdfa;
+  box-shadow: 0 0.3rem 0 rgba(45, 35, 35, 0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.googleFeedChecklist article::before {
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: 0 0 0.3rem 0.3rem;
+  background: var(--google-purple);
+  content: "";
+}
+
+.googleFeedChecklist article:nth-child(3n + 2)::before {
+  background: var(--google-pink);
+}
+
+.googleFeedChecklist article:nth-child(3n)::before {
+  background: var(--google-yellow);
+}
+
+.googleFeedChecklist article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.55rem 0 rgba(45, 35, 35, 0.08);
+}
+
+.googleFeedChecklist h3 {
+  margin-top: 0.25rem;
+  font-size: clamp(1rem, 1.15vw, 1.25rem);
+  line-height: 1.35;
+}
+
+.googleFeedChecklist p {
+  margin-top: 0.55rem;
+  color: #635b60;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.55;
+}
+
+.googleProfitSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: clamp(5rem, 8vw, 7rem);
+  padding-bottom: clamp(5rem, 8vw, 7rem);
+  background: var(--google-ink);
+  color: white;
+}
+
+.googleProfitSection::before {
+  position: absolute;
+  top: -15rem;
+  right: -9rem;
+  z-index: -1;
+  width: 34rem;
+  height: 34rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3rem rgba(255, 255, 255, 0.025),
+    0 0 0 6rem rgba(255, 255, 255, 0.02);
+  content: "";
+}
+
+.googleProfitSection .googleSectionHeader {
+  max-width: 62rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.googleProfitSection .googleSectionHeader > p:last-child {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.googleProfitCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.googleProfitCards article {
+  position: relative;
+  min-height: 17rem;
+  padding: 1.65rem 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(45, 35, 35, 0.16);
+  border-radius: 1.15rem;
+  background: var(--google-peach);
+  color: var(--google-ink);
+  box-shadow: 0.35rem 0.35rem 0 rgba(255, 255, 255, 0.14);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.googleProfitCards article::before {
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  width: 3rem;
+  height: 0.3rem;
+  border-radius: 0 0 0.35rem 0.35rem;
+  background: var(--google-purple);
+  content: "";
+}
+
+.googleProfitCards article:nth-child(2) {
+  background: var(--google-yellow);
+}
+
+.googleProfitCards article:nth-child(2)::before,
+.googleProfitCards article:nth-child(4)::before {
+  background: var(--google-pink);
+}
+
+.googleProfitCards article:nth-child(3) {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--google-purple);
+  color: white;
+}
+
+.googleProfitCards article:nth-child(3)::before {
+  background: var(--google-yellow);
+}
+
+.googleProfitCards article:nth-child(4) {
+  background: white;
+}
+
+.googleProfitCards article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.7rem 0 rgba(255, 255, 255, 0.14);
+}
+
+.googleProfitCards h3 {
+  margin-top: 0.65rem;
+  font-size: clamp(1.05rem, 1.3vw, 1.4rem);
+  line-height: 1.3;
+}
+
+.googleProfitCards article p {
+  margin-top: 0.65rem;
+  color: #635b60;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.55;
+}
+
+.googleProfitCards article:nth-child(3) p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.googleBudgetSection,
+.googleAgencySection,
+.googleCategorySection {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+.googleBudgetSection .googleSectionHeader,
+.googleAgencySection .googleSectionHeader,
+.googleCategorySection .googleSectionHeader {
+  margin-bottom: 2.5rem;
+}
+
+.googleBudgetSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+  background: var(--google-peach);
+}
+
+.googleBudgetSection::before {
+  position: absolute;
+  top: -15rem;
+  left: -12rem;
+  z-index: -1;
+  width: 34rem;
+  height: 34rem;
+  border: 1px solid rgba(104, 66, 239, 0.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3rem rgba(104, 66, 239, 0.035),
+    0 0 0 6rem rgba(104, 66, 239, 0.025);
+  content: "";
+}
+
+.googleBudgetSection .googleSectionHeader {
+  max-width: 62rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.googleBudgetSection .googleSectionHeader > p:last-child {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.googleBudgetGrid,
+.googleOwnershipGrid,
+.googleAgencyGrid,
+.googleCategoryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.googleBudgetCard,
+.googleOwnershipGrid article,
+.googleAgencyGrid article,
+.googleCategoryGrid article {
+  padding: 1.5rem;
+  border: 1px solid #e8dfdd;
+  border-radius: 1rem;
+  background: white;
+}
+
+.googleBudgetCard > span,
+.googleAgencyGrid article > span,
+.googleCategoryGrid article > span {
+  display: inline-block;
+  margin-bottom: 1.6rem;
+  color: var(--google-purple);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.googleBudgetCard h3,
+.googleOwnershipGrid h3,
+.googleAgencyGrid h3,
+.googleCategoryGrid h3 {
+  font-size: 1.35vw;
+  line-height: 1.4;
+}
+
+.googleBudgetCard p,
+.googleOwnershipGrid p,
+.googleAgencyGrid p,
+.googleCategoryGrid p {
+  margin-top: 0.6rem;
+  color: #635b60;
+  font-size: 1.111vw;
+  line-height: 1.65;
+}
+
+.googleAgencySection {
+  position: relative;
+}
+
+.googleAgencySection .googleSectionHeader {
+  max-width: 52rem;
+  margin-bottom: 3.25rem;
+}
+
+.googleAgencyComparison {
+  border-top: 1px solid #d9cfcb;
+}
+
+.googleAgencyOption {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem minmax(14rem, 0.72fr) minmax(20rem, 1.28fr);
+  align-items: start;
+  column-gap: 2rem;
+  padding: 2.15rem 0;
+  border-bottom: 1px solid #d9cfcb;
+}
+
+.googleAgencyOption::before {
+  position: absolute;
+  top: 1.75rem;
+  bottom: 1.75rem;
+  left: -1.1rem;
+  width: 0.25rem;
+  border-radius: 999px;
+  background: transparent;
+  content: "";
+}
+
+.googleAgencyOption1::before {
+  background: var(--google-ink);
+}
+
+.googleAgencyOption2::before {
+  background: var(--google-purple);
+}
+
+.googleAgencyOption3::before {
+  background: var(--google-pink);
+}
+
+.googleAgencyNumber {
+  padding-top: 0.2rem;
+  color: var(--google-purple);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.googleAgencyOption1 .googleAgencyNumber {
+  color: var(--google-ink);
+}
+
+.googleAgencyOption3 .googleAgencyNumber {
+  color: var(--google-pink);
+}
+
+.googleAgencyOption h3 {
+  margin: 0;
+  max-width: 21rem;
+  font-family: "Poppins", sans-serif;
+  font-size: 1.35vw;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.googleAgencyOption p {
+  max-width: 39rem;
+  margin: 0;
+  color: #635b60;
+  font-size: 1.111vw;
+  line-height: 1.65;
+}
+
+.googleAgencyOption3 h3 {
+  color: var(--google-purple);
+}
+
+.googleBudgetGrid {
+  gap: 1.2rem;
+}
+
+.googleBudgetCard {
+  min-height: 18rem;
+  padding: 1.75rem;
+  border: 1px solid rgba(45, 35, 35, 0.15);
+  border-radius: 1.25rem;
+  background: white;
+  box-shadow: 0.35rem 0.35rem 0 rgba(45, 35, 35, 0.08);
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+.googleBudgetCard:nth-child(2) {
+  background: var(--google-yellow);
+}
+
+.googleBudgetCard:nth-child(3) {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--google-purple);
+  color: white;
+}
+
+.googleBudgetCard:nth-child(3) p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.googleBudgetCard > span {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: var(--google-purple);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 700;
+  place-items: center;
+}
+
+.googleBudgetCard:nth-child(2) > span {
+  background: var(--google-pink);
+}
+
+.googleBudgetCard:nth-child(3) > span {
+  background: var(--google-yellow);
+  color: var(--google-ink);
+}
+
+.googleBudgetCard h3 {
+  font-size: clamp(1.05rem, 1.3vw, 1.35rem);
+  line-height: 1.35;
+}
+
+.googleBudgetCard p {
+  margin-top: 0.7rem;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.6;
+}
+
+.googleBudgetCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.7rem 0 rgba(45, 35, 35, 0.1);
+}
+
+.googleReveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.googleReveal.isVisible {
+  opacity: 1;
+  transform: none;
+}
+
+.googleRevealDelay1 {
+  transition-delay: 100ms;
+}
+
+.googleRevealDelay2 {
+  transition-delay: 200ms;
+}
+
+.googleBudgetCard.googleReveal.isVisible:hover {
+  transform: translateY(-4px);
+}
+
+.googleOwnershipSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 7rem 0;
+  background: var(--google-peach);
+  color: var(--google-ink);
+}
+
+.googleOwnershipSection::before {
+  position: absolute;
+  top: -12rem;
+  right: -9rem;
+  z-index: -1;
+  width: 30rem;
+  height: 30rem;
+  border: 1px solid rgba(104, 66, 239, 0.14);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3rem rgba(104, 66, 239, 0.035),
+    0 0 0 6rem rgba(104, 66, 239, 0.025);
+  content: "";
+}
+
+.googleOwnershipSection .googleSectionHeader {
+  max-width: 62rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.googleOwnershipSection .googleSectionHeader > p:last-child {
+  margin-left: auto;
+  margin-right: auto;
+  color: #635b60;
+}
+
+.googleOwnershipGrid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-rows: repeat(2, minmax(12rem, auto));
+  gap: 1.15rem;
+}
+
+.googleOwnershipGrid article {
+  position: relative;
+  display: flex;
+  min-height: 12rem;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+  border: 1px solid rgba(45, 35, 35, 0.16);
+  border-radius: 1.25rem;
+  background: white;
+  color: var(--google-ink);
+  box-shadow: 0.35rem 0.35rem 0 rgba(45, 35, 35, 0.08);
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+.googleOwnershipGrid article::before {
+  position: absolute;
+  top: 0;
+  left: 2rem;
+  width: 3.5rem;
+  height: 0.3rem;
+  border-radius: 0 0 0.35rem 0.35rem;
+  background: var(--google-purple);
+  content: "";
+}
+
+.googleOwnershipGrid article:first-child {
+  grid-row: span 2;
+  min-height: 25rem;
+  background: var(--google-yellow);
+}
+
+.googleOwnershipGrid article:first-child::after {
+  position: absolute;
+  right: -5rem;
+  bottom: -7rem;
+  z-index: 0;
+  width: 19rem;
+  height: 19rem;
+  border: 1px solid rgba(45, 35, 35, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2rem rgba(45, 35, 35, 0.035),
+    0 0 0 4rem rgba(45, 35, 35, 0.025);
+  content: "";
+  pointer-events: none;
+}
+
+.googleOwnershipGrid article:nth-child(2)::before {
+  background: var(--google-pink);
+}
+
+.googleOwnershipGrid article:nth-child(2) {
+  background: #fffdfa;
+}
+
+.googleOwnershipGrid article:nth-child(3) {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--google-purple);
+  color: white;
+}
+
+.googleOwnershipGrid article:nth-child(3)::before {
+  background: var(--google-yellow);
+}
+
+.googleOwnershipGrid h3,
+.googleOwnershipGrid p {
+  position: relative;
+  z-index: 1;
+}
+
+.googleOwnershipGrid h3 {
+  font-size: clamp(1.05rem, 1.35vw, 1.4rem);
+  line-height: 1.35;
+}
+
+.googleOwnershipGrid p {
+  margin-top: 0.7rem;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  line-height: 1.6;
+}
+
+.googleOwnershipGrid article:nth-child(3) p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.googleOwnershipGrid article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.7rem 0 rgba(45, 35, 35, 0.1);
+}
+
+.googleOwnershipGrid article.googleReveal.isVisible:hover {
+  transform: translateY(-4px);
+}
+
+.googleAuditSection {
+  padding: 5rem 0;
+  background: var(--google-purple);
+  color: white;
+}
+
+.googleAuditInner {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.googleAuditInner > div {
+  max-width: 48rem;
+}
+
+.googleAuditInner p {
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.111vw;
+  line-height: 1.7;
+}
+
+.googleAuditInner .googleAdsButton {
+  flex: 0 0 auto;
+}
+
+.googleCategoryGrid article:nth-child(3n + 2) {
+  background: var(--google-yellow);
+}
+
+.googleCategoryGrid article:nth-child(3n) {
+  background: var(--google-peach);
+}
+
+.googleAdsPage .homeFAQ h2,
+.googleAdsPage .homeFAQ h2 * {
+  font-size: 3.2vw;
+  line-height: 110%;
+  text-align: center;
+}
+
+.googleAdsPage .homeFAQ .faqQuestion,
+.googleAdsPage .homeFAQ .faqQuestion * {
+  font-family: "Signate", sans-serif;
+  font-size: 2.014vw;
+}
+
+.googleAdsPage .homeFAQ .faqQuestion {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.googleAdsPage .homeFAQ .faqQuestion:focus-visible {
+  outline: 3px solid var(--secondary) !important;
+  outline-offset: 4px;
+}
+
+.googleAdsPage .homeFAQ .faqAnswer {
+  color: var(--black);
+  font-size: 1.111vw;
+  line-height: 150%;
+}
+
+@media (max-width: 900px) {
+  .googleAdsHero {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
+    gap: 2rem;
+  }
+
+  .googleChangeGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .googleFeedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .googleFeedArt {
+    min-height: 25rem;
+  }
+
+  .googleServicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .googleProfitCards,
+  .googleBudgetGrid,
+  .googleOwnershipGrid,
+  .googleAgencyGrid,
+  .googleCategoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .googleAgencyOption {
+    grid-template-columns: 4.5rem minmax(10rem, 0.8fr) minmax(14rem, 1.2fr);
+    column-gap: 1.25rem;
+  }
+
+  .googleAgencyOption h3 {
+    font-size: 1.25rem;
+  }
+
+  .googleAgencyOption p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .googleAdsHero {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    min-height: auto;
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+  }
+
+  .googleAdsHero h1 {
+    font-size: 34px !important;
+    line-height: 110%;
+  }
+
+  .googleAdsPage h1,
+  .googleAdsPage h1 * {
+    font-size: 34px !important;
+    line-height: 110%;
+  }
+
+  .googleAdsPage h2,
+  .googleAdsPage h2 * {
+    font-size: 34px !important;
+    line-height: 112%;
+  }
+
+  .googleAdsPage .homeFAQ h2,
+  .googleAdsPage .homeFAQ h2 * {
+    font-size: 36px !important;
+    line-height: 110%;
+  }
+
+  .googleAdsPage h3,
+  .googleAdsPage h3 * {
+    font-size: 22px !important;
+    line-height: 130%;
+  }
+
+  .googleAdsPage .homeFAQ .faqQuestion,
+  .googleAdsPage .homeFAQ .faqQuestion * {
+    font-size: 22px !important;
+  }
+
+  .googleAdsPage p {
+    font-size: 16px !important;
+    line-height: 150%;
+  }
+
+  .googleAdsButton,
+  .googleAdsTextLink {
+    font-size: 14px;
+  }
+
+  .googleAdsHeroVisual {
+    min-height: 22rem;
+  }
+
+  .heroProductCard {
+    width: min(17rem, 72%);
+  }
+
+  .googleChangeSection,
+  .googleCampaignSection,
+  .googleProfitSection,
+  .googleBudgetSection,
+  .googleAgencySection,
+  .googleCategorySection {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .googleChangeIntro {
+    margin-bottom: 2rem;
+    text-align: left;
+  }
+
+  .googleChangeIntro > p:last-child,
+  .googleSectionHeader > p:last-child {
+    margin-left: 0;
+  }
+
+  .googleServicesSection .googleSectionHeader > p:last-child {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .googleCampaignSection .googleSectionHeader > p:last-child {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .googleChangeGrid,
+  .googleFeedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .googleFeedHeader {
+    margin-bottom: 2.25rem;
+  }
+
+  .googleFeedChecklist {
+    grid-template-columns: 1fr;
+  }
+
+  .googleFeedChecklist article {
+    min-height: 0;
+  }
+
+  .googleChangeArt,
+  .googleFeedArt {
+    min-height: 19rem;
+    border-radius: 1rem;
+  }
+
+  .googleServicesSection,
+  .googleFeedSection,
+  .googleOwnershipSection {
+    padding: 4.5rem 0;
+  }
+
+  .googleServicesGrid,
+  .googleCampaignGrid,
+  .googleProfitCards,
+  .googleBudgetGrid,
+  .googleOwnershipGrid,
+  .googleAgencyGrid,
+  .googleCategoryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .googleAgencySection .googleSectionHeader {
+    margin-bottom: 2.25rem;
+  }
+
+  .googleAgencyOption {
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    row-gap: 1.15rem;
+    padding: 1.75rem 0;
+  }
+
+  .googleAgencyOption::before {
+    top: 1.4rem;
+    bottom: 1.4rem;
+    left: -0.65rem;
+  }
+
+  .googleAgencyOption h3 {
+    max-width: none;
+    font-size: 1.12rem;
+  }
+
+  .googleAgencyOption p {
+    grid-column: 1 / -1;
+    max-width: none;
+    padding-left: 4rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .googleOwnershipGrid {
+    grid-template-rows: auto;
+  }
+
+  .googleOwnershipGrid article:first-child {
+    grid-row: auto;
+    min-height: 0;
+  }
+
+  .googleFeedChecklist {
+    grid-template-columns: 1fr;
+  }
+
+  .googleServiceCard {
+    min-height: 13.5rem;
+  }
+
+  .googleCampaignCard {
+    min-height: 14rem;
+  }
+
+  .googleAuditInner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .googleAuditSection {
+    padding: 4.5rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .googleAdsButton,
+  .googleServiceCard,
+  .googleBudgetCard,
+  .googleReveal {
+    transition: none;
+  }
+
+  .googleReveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.googleAdsPage [data-google-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.googleAdsPage [data-google-reveal].isVisible {
+  opacity: 1;
+  transform: none;
+}
+
+.googleAdsPage .googleAdsHero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  max-width: none;
+  min-height: min(52rem, calc(100svh - 5rem));
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+  margin: 0;
+  padding: max(clamp(6.5rem, 12vh, 9.5rem), 9rem) max(1.5rem, calc((100vw - 82rem) / 2)) clamp(5rem, 9vh, 7rem);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 79% 26%, rgba(120, 87, 255, 0.32), transparent 34rem),
+    radial-gradient(ellipse at 13% 100%, rgba(26, 192, 195, 0.14), transparent 32rem),
+    linear-gradient(128deg, #17162d 0%, #211844 53%, #382075 100%);
+  color: #fff;
+}
+
+.googleAdsPage .googleAdsHero::before,
+.googleAdsPage .googleAdsHero::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.googleAdsPage .googleAdsHero::before {
+  top: -25rem;
+  right: -14rem;
+  width: 65rem;
+  height: 65rem;
+  box-shadow:
+    0 0 0 4rem rgba(255, 255, 255, 0.025),
+    0 0 0 9rem rgba(255, 255, 255, 0.018);
+}
+
+.googleAdsPage .googleAdsHero::after {
+  right: 43%;
+  bottom: -27rem;
+  width: 40rem;
+  height: 40rem;
+  border-color: rgba(255, 215, 3, 0.2);
+}
+
+.googleAdsPage .googleAdsHeroCopy {
+  max-width: 42rem;
+}
+
+.googleAdsPage .googleAdsHero h1 {
+  max-width: 13ch;
+  margin-top: 0;
+  font-size: clamp(3.35rem, 5.25vw, 5.7rem);
+  letter-spacing: -0.045em;
+  line-height: 0.99;
+}
+
+.googleAdsPage .googleAdsHero h1 span {
+  color: #ffd703;
+  text-shadow: 0 0 2.2rem rgba(255, 215, 3, 0.22);
+}
+
+.googleAdsPage .googleAdsLead {
+  max-width: 38rem;
+  margin-top: 1.65rem;
+  color: rgba(255, 255, 255, 0.77);
+  font-size: clamp(1rem, 1.08vw, 1.125rem);
+  line-height: 1.8;
+}
+
+.googleAdsPage .googleAdsActions {
+  gap: 1.4rem;
+  margin-top: 2rem;
+}
+
+.googleAdsPage .googleAdsButton {
+  min-height: 3.65rem;
+  padding: 0.9rem 1.55rem;
+  border-color: #ffd703;
+  background: #ffd703;
+  box-shadow: 0 0.5rem 1.6rem rgba(255, 215, 3, 0.15);
+  font-size: 0.98rem;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease;
+}
+
+.googleAdsPage .googleAdsButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0.8rem 2rem rgba(255, 215, 3, 0.27);
+}
+
+.googleAdsPage .googleAdsTextLink {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+.googleAdsPage .googleAdsHeroVisual {
+  min-width: 0;
+  min-height: 33rem;
+  perspective: 1200px;
+}
+
+.googleAdsPage .heroOrbit {
+  width: min(112%, 39rem);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.googleAdsPage .heroOrbitOne {
+  transform: rotate(38deg) scaleY(0.58);
+}
+
+.googleAdsPage .heroOrbitTwo {
+  transform: rotate(-35deg) scaleY(0.8);
+}
+
+.googleAdsPage .googleDashboardWindow {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 41rem);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 1.1rem;
+  background: #f7f8fc;
+  box-shadow:
+    0 2rem 5rem rgba(5, 5, 20, 0.43),
+    0 0 0 0.55rem rgba(255, 255, 255, 0.06);
+  transform: rotateY(-7deg) rotateX(2deg);
+  animation: googleDashboardFloat 7s ease-in-out infinite;
+}
+
+.googleAdsPage .googleDashboardTopbar {
+  display: flex;
+  height: 3.1rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.15rem;
+  border-bottom: 1px solid #e8eaf2;
+  background: #fff;
+}
+
+.googleAdsPage .googleDashboardBrand {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.googleAdsPage .googleDashboardBrand i {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: #ef5c63;
+}
+
+.googleAdsPage .googleDashboardBrand i:nth-child(2) {
+  background: #f4c54b;
+}
+
+.googleAdsPage .googleDashboardBrand i:nth-child(3) {
+  background: #4dbb83;
+}
+
+.googleAdsPage .googleDashboardSearch {
+  width: 44%;
+  height: 1.3rem;
+  margin-left: 0.3rem;
+  border-radius: 99px;
+  background: #f1f2f7;
+}
+
+.googleAdsPage .googleDashboardAvatar {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-left: auto;
+  border: 0.25rem solid #e7e1ff;
+  border-radius: 50%;
+  background: #6842ef;
+}
+
+.googleAdsPage .googleDashboardBody {
+  display: grid;
+  min-height: 23rem;
+  grid-template-columns: 3.15rem minmax(0, 1fr);
+}
+
+.googleAdsPage .googleDashboardRail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+  align-items: center;
+  padding-top: 1.55rem;
+  border-right: 1px solid #e8eaf2;
+  background: #fff;
+}
+
+.googleAdsPage .googleDashboardRail i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.25rem;
+  background: #d7dbe8;
+}
+
+.googleAdsPage .googleDashboardRail i:first-child {
+  background: #6842ef;
+  box-shadow: 0 0 0 0.35rem #eee9ff;
+}
+
+.googleAdsPage .googleDashboardMain {
+  min-width: 0;
+  padding: 1.3rem clamp(0.8rem, 2vw, 1.6rem) 1.2rem;
+}
+
+.googleAdsPage .googleDashboardHeading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.05rem;
+}
+
+.googleAdsPage .googleDashboardHeading i {
+  display: block;
+  width: 7rem;
+  max-width: 45%;
+  height: 0.7rem;
+  border-radius: 1rem;
+  background: #25263b;
+}
+
+.googleAdsPage .googleDashboardHeading i + i {
+  width: 3.1rem;
+  background: #e8e9f1;
+}
+
+.googleAdsPage .googleDashboardMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.googleAdsPage .googleDashboardMetrics i {
+  height: 3.1rem;
+  border: 1px solid #e6e8f0;
+  border-radius: 0.45rem;
+  background:
+    linear-gradient(#25263b, #25263b) 0.55rem 0.65rem / 36% 0.32rem no-repeat,
+    linear-gradient(#d7d9e5, #d7d9e5) 0.55rem 1.3rem / 65% 0.27rem no-repeat,
+    #fff;
+}
+
+.googleAdsPage .googleDashboardMetrics i:nth-child(2) {
+  background:
+    linear-gradient(#25263b, #25263b) 0.55rem 0.65rem / 30% 0.32rem no-repeat,
+    linear-gradient(#d7d9e5, #d7d9e5) 0.55rem 1.3rem / 58% 0.27rem no-repeat,
+    #fff;
+}
+
+.googleAdsPage .googleDashboardMetrics i:nth-child(3) {
+  background:
+    linear-gradient(#25263b, #25263b) 0.55rem 0.65rem / 42% 0.32rem no-repeat,
+    linear-gradient(#d7d9e5, #d7d9e5) 0.55rem 1.3rem / 72% 0.27rem no-repeat,
+    #fff;
+}
+
+.googleAdsPage .googleDashboardChart {
+  position: relative;
+  height: 9.2rem;
+  margin-top: 0.6rem;
+  overflow: hidden;
+  border: 1px solid #e6e8f0;
+  border-radius: 0.45rem;
+  background: #fff;
+}
+
+.googleAdsPage .googleDashboardChartLines {
+  position: absolute;
+  inset: 0.9rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.googleAdsPage .googleDashboardChartLines i {
+  width: 100%;
+  border-top: 1px dashed #e8eaf2;
+}
+
+.googleAdsPage .googleDashboardChart svg {
+  position: absolute;
+  inset: 1.3rem 0.8rem 0.6rem;
+  width: calc(100% - 1.6rem);
+  height: calc(100% - 1.9rem);
+  overflow: visible;
+}
+
+.googleAdsPage .googleDashboardChart path {
+  fill: none;
+  stroke: #6842ef;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+  stroke-dasharray: 750;
+  stroke-dashoffset: 750;
+  animation: googleChartDraw 2.1s 0.3s ease forwards;
+}
+
+.googleAdsPage .googleDashboardChart path + path {
+  stroke: #19b8b1;
+  stroke-width: 2;
+  opacity: 0.68;
+  transform: translateY(13px);
+}
+
+.googleAdsPage .googleDashboardBottom {
+  display: grid;
+  height: 5rem;
+  grid-template-columns: minmax(0, 1.25fr) 2.7rem minmax(2.5rem, 0.65fr);
+  gap: 0.55rem;
+  margin-top: 0.6rem;
+}
+
+.googleAdsPage .googleDashboardAd {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  border: 1px solid #e6e8f0;
+  border-radius: 0.45rem;
+  background: #fff;
+}
+
+.googleAdsPage .googleDashboardAd i {
+  width: 30%;
+  height: 0.34rem;
+  border-radius: 1rem;
+  background: #2f9f68;
+}
+
+.googleAdsPage .googleDashboardAd span {
+  width: 82%;
+  height: 0.3rem;
+  border-radius: 1rem;
+  background: #cdd1df;
+}
+
+.googleAdsPage .googleDashboardAd span:last-child {
+  width: 56%;
+}
+
+.googleAdsPage .googleDashboardDonut {
+  display: grid;
+  border: 0.52rem solid #6842ef;
+  border-right-color: #ffce47;
+  border-bottom-color: #24b7ae;
+  border-radius: 50%;
+  background: #fff;
+  place-items: center;
+}
+
+.googleAdsPage .googleDashboardDonut i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.googleAdsPage .googleDashboardBars {
+  display: flex;
+  align-items: end;
+  justify-content: space-around;
+  padding: 0.45rem 0.3rem;
+  border: 1px solid #e6e8f0;
+  border-radius: 0.45rem;
+  background: #fff;
+}
+
+.googleAdsPage .googleDashboardBars i {
+  width: 0.3rem;
+  height: 40%;
+  border-radius: 0.2rem 0.2rem 0 0;
+  background: #c4b8ff;
+  transform-origin: bottom;
+  animation: googleBarsRise 1.2s ease both;
+}
+
+.googleAdsPage .googleDashboardBars i:nth-child(2) {
+  height: 73%;
+  animation-delay: 80ms;
+}
+
+.googleAdsPage .googleDashboardBars i:nth-child(3) {
+  height: 52%;
+  animation-delay: 160ms;
+}
+
+.googleAdsPage .googleDashboardBars i:nth-child(4) {
+  height: 90%;
+  background: #6842ef;
+  animation-delay: 240ms;
+}
+
+.googleAdsPage .googleDashboardBars i:nth-child(5) {
+  height: 66%;
+  animation-delay: 320ms;
+}
+
+.googleAdsPage .googleDashboardFloat {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  min-width: 5.8rem;
+  height: 2.55rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 0.9rem 2.2rem rgba(4, 4, 18, 0.23);
+}
+
+.googleAdsPage .googleDashboardFloat i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #25ad77;
+}
+
+.googleAdsPage .googleDashboardFloat span {
+  width: 0.8rem;
+  height: 0.28rem;
+  border-radius: 1rem;
+  background: #cdd1df;
+}
+
+.googleAdsPage .googleDashboardFloat span + span {
+  width: 1.1rem;
+}
+
+.googleAdsPage .googleDashboardFloatOne {
+  top: 16%;
+  right: -1.5rem;
+  animation: googleChipFloat 5.4s ease-in-out infinite;
+}
+
+.googleAdsPage .googleDashboardFloatTwo {
+  bottom: 12%;
+  left: -1.4rem;
+  min-width: 6.7rem;
+  height: 2.9rem;
+  animation: googleChipFloat 6.2s 0.7s ease-in-out infinite reverse;
+}
+
+.googleAdsPage .googleDashboardFloatTwo i {
+  width: 0.38rem;
+  height: 0.85rem;
+  border-radius: 0.25rem;
+  background: #6842ef;
+  box-shadow: 0.55rem -0.25rem 0 #f3c641, 1.1rem 0.1rem 0 #1fb6ad;
+}
+
+.googleAdsPage .googleChangeSection,
+.googleAdsPage .googleCampaignSection,
+.googleAdsPage .googleProfitSection,
+.googleAdsPage .googleBudgetSection,
+.googleAdsPage .googleAgencySection,
+.googleAdsPage .googleCategorySection {
+  padding-top: clamp(5rem, 8vw, 8rem);
+  padding-bottom: clamp(5rem, 8vw, 8rem);
+}
+
+.googleAdsPage .googleChangeIntro {
+  max-width: 69rem;
+  margin: 0 auto clamp(2.5rem, 4.2vw, 4.5rem);
+  text-align: center;
+}
+
+.googleAdsPage .googleChangeIntro h2,
+.googleAdsPage .googleSectionHeader h2,
+.googleAdsPage .googleFeedHeader h2,
+.googleAdsPage .googleAuditInner h2 {
+  max-width: 16ch;
+  margin-top: 0;
+  margin-right: auto;
+  margin-left: auto;
+  font-size: clamp(2.35rem, 4.1vw, 4.55rem);
+  letter-spacing: -0.035em;
+  line-height: 1.03;
+}
+
+.googleAdsPage .googleChangeIntro > p:last-child,
+.googleAdsPage .googleSectionHeader > p:last-child {
+  max-width: 43rem;
+  margin: 1.25rem auto 0;
+  color: #615e6b;
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  line-height: 1.8;
+}
+
+.googleAdsPage .googleChangeGrid {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.googleAdsPage .googleChangeArt {
+  min-height: 31rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.7rem;
+  background: #15152b;
+  box-shadow: 0 1.8rem 4rem rgba(29, 22, 68, 0.19);
+  isolation: isolate;
+}
+
+.googleAdsPage .googleChangeArt::after,
+.googleAdsPage .googleFeedArt::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(20, 19, 43, 0.04), rgba(20, 19, 43, 0.4));
+  content: "";
+  pointer-events: none;
+}
+
+.googleAdsPage .googleChangePhoto,
+.googleAdsPage .googleFeedPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.googleAdsPage .googleChangePhoto {
+  object-position: center;
+}
+
+.googleAdsPage .googleChangeArt:hover .googleChangePhoto,
+.googleAdsPage .googleFeedArt:hover .googleFeedPhoto {
+  transform: scale(1.045);
+}
+
+.googleAdsPage .googleChangeArt .googleAdsIllustration {
+  position: absolute;
+  z-index: 1;
+  right: -4%;
+  bottom: -5%;
+  width: min(58%, 22rem);
+  filter: drop-shadow(0 1rem 1.2rem rgba(12, 9, 29, 0.36));
+  transform: rotate(-4deg);
+}
+
+.googleAdsPage .googleChangePoints {
+  gap: 0;
+}
+
+.googleAdsPage .googleChangePoints article {
+  grid-template-columns: 3.3rem minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid #e8e4ed;
+}
+
+.googleAdsPage .googleChangePoints article:last-child {
+  border-bottom: 1px solid #e8e4ed;
+}
+
+.googleAdsPage .googlePointNumber {
+  width: 2.6rem;
+  height: 2.6rem;
+  background: #ece8ff;
+  color: #6842ef;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+}
+
+.googleAdsPage .googleChangePoints h3,
+.googleAdsPage .googleServiceCard h3,
+.googleAdsPage .googleCampaignCard h3,
+.googleAdsPage .googleProfitCards h3,
+.googleAdsPage .googleBudgetCard h3,
+.googleAdsPage .googleOwnershipGrid h3,
+.googleAdsPage .googleAgencyOption h3,
+.googleAdsPage .googleCategoryGrid h3 {
+  font-size: clamp(1.15rem, 1.55vw, 1.55rem);
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+}
+
+.googleAdsPage .googleChangePoints p,
+.googleAdsPage .googleServiceCard p,
+.googleAdsPage .googleCampaignCard p,
+.googleAdsPage .googleProfitCards p,
+.googleAdsPage .googleBudgetCard p,
+.googleAdsPage .googleOwnershipGrid p,
+.googleAdsPage .googleAgencyOption p,
+.googleAdsPage .googleCategoryGrid p {
+  margin-top: 0.55rem;
+  color: #625e6c;
+  font-size: clamp(0.94rem, 1.04vw, 1.02rem);
+  line-height: 1.7;
+}
+
+.googleAdsPage .googleServicesSection {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(3.25rem, 5vw, 5rem) 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(104, 66, 239, 0.48), transparent 22rem),
+    radial-gradient(circle at 15% 100%, rgba(237, 88, 223, 0.09), transparent 24rem),
+    linear-gradient(135deg, #17162b 0%, #21183f 58%, #18152f 100%);
+}
+
+.googleAdsPage .googleServicesSection > .container {
+  max-width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: clamp(1.25rem, 2vw, 2.25rem);
+  padding-left: clamp(1.25rem, 2vw, 2.25rem);
+}
+
+.googleAdsPage .googleServicesSection::after {
+  position: absolute;
+  right: -5rem;
+  bottom: -15rem;
+  z-index: -1;
+  width: 30rem;
+  height: 30rem;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3rem rgba(255, 255, 255, 0.025),
+    0 0 0 6rem rgba(255, 255, 255, 0.02);
+  content: "";
+}
+
+.googleAdsPage .googleServicesSection .googleSectionHeader {
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+
+.googleAdsPage .googleServicesSection .googleSectionHeader h2,
+.googleAdsPage .googleServicesSection .googleSectionHeader > p:last-child {
+  color: #fff;
+}
+
+.googleAdsPage .googleServicesSection .googleServicesHeader {
+  max-width: 78rem;
+  margin: 0 auto clamp(2rem, 3vw, 2.75rem);
+  text-align: center;
+}
+
+.googleAdsPage .googleServicesSection .googleSectionHeader h2 {
+  max-width: 18ch;
+  margin-right: auto;
+  margin-left: auto;
+  font-size: clamp(3.25rem, 4.5vw, 5rem);
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.googleAdsPage .googleServicesSection .googleSectionHeader h2 span {
+  display: block;
+}
+
+.googleAdsPage .googleServicesSection .googleSectionHeader > p {
+  max-width: 46rem;
+  margin: 1.5rem auto 0;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: clamp(1rem, 1.12vw, 1.12rem);
+  line-height: 1.72;
+}
+
+.googleAdsPage .googleServicesActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.googleAdsPage .googleServicesActions .googleAdsButton {
+  min-height: 3.25rem;
+  font-size: 0.95rem;
+}
+
+.googleAdsPage .googleServicesActions .googleAdsTextLink {
+  min-height: 3.25rem;
+  padding: 0.75rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.googleAdsPage .googleServicesVisual {
+  position: relative;
+  min-height: clamp(19rem, 28vw, 27rem);
+  perspective: 70rem;
+}
+
+.googleAdsPage .googleServicesDashboard {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(92%, 38rem);
+  height: clamp(16rem, 24vw, 23rem);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 2.5rem 5rem rgba(10, 8, 32, 0.42),
+    0 0 0 0.55rem rgba(255, 255, 255, 0.035);
+  transform: translate(-50%, -50%) rotateY(-3deg) rotateX(1deg);
+  animation: googleServicesDashboardFloat 6s ease-in-out infinite;
+}
+
+.googleAdsPage .googleServicesDashboardTop {
+  display: flex;
+  height: 2.8rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  border-bottom: 1px solid #ebeaf1;
+  background: #fff;
+}
+
+.googleAdsPage .googleServicesBrand,
+.googleAdsPage .googleServicesControls {
+  display: flex;
+  align-items: center;
+}
+
+.googleAdsPage .googleServicesBrand {
+  gap: 0.23rem;
+}
+
+.googleAdsPage .googleServicesBrand i {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+}
+
+.googleAdsPage .googleServicesBrand i:nth-child(1) { background: #4285f4; }
+.googleAdsPage .googleServicesBrand i:nth-child(2) { background: #ea4335; }
+.googleAdsPage .googleServicesBrand i:nth-child(3) { background: #fbbc04; }
+.googleAdsPage .googleServicesBrand i:nth-child(4) { background: #34a853; }
+
+.googleAdsPage .googleServicesControls {
+  gap: 0.45rem;
+}
+
+.googleAdsPage .googleServicesControls i {
+  width: 1.8rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: #ececf3;
+}
+
+.googleAdsPage .googleServicesControls i:last-child {
+  width: 0.42rem;
+  background: #6842ef;
+}
+
+.googleAdsPage .googleServicesDashboardBody {
+  display: grid;
+  height: calc(100% - 2.8rem);
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+}
+
+.googleAdsPage .googleServicesSidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  padding-top: 1.4rem;
+  border-right: 1px solid #ebeaf1;
+  background: #fbfbfd;
+}
+
+.googleAdsPage .googleServicesSidebar i {
+  width: 1.05rem;
+  height: 1.05rem;
+  border: 2px solid #d7d4e2;
+  border-radius: 0.28rem;
+}
+
+.googleAdsPage .googleServicesSidebar i:first-child {
+  border-color: #6842ef;
+  background: #ece8ff;
+}
+
+.googleAdsPage .googleServicesCanvas {
+  display: grid;
+  grid-template-rows: 3.2rem minmax(8.5rem, 1fr) 3.9rem;
+  gap: 0.55rem;
+  padding: 0.85rem;
+  background: #f7f7fb;
+}
+
+.googleAdsPage .googleServicesMetric {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem;
+  border: 1px solid #ebeaf1;
+  border-radius: 0.55rem;
+  background: #fff;
+}
+
+.googleAdsPage .googleServicesMetric i {
+  height: 0.42rem;
+  border-radius: 999px;
+  background: #dedbea;
+}
+
+.googleAdsPage .googleServicesMetric i:nth-child(1) { width: 28%; background: #6842ef; }
+.googleAdsPage .googleServicesMetric i:nth-child(2) { width: 20%; }
+.googleAdsPage .googleServicesMetric i:nth-child(3) { width: 14%; margin-left: auto; }
+
+.googleAdsPage .googleServicesChart {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ebeaf1;
+  border-radius: 0.55rem;
+  background: #fff;
+}
+
+.googleAdsPage .googleServicesChartGrid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 0 0.7rem;
+}
+
+.googleAdsPage .googleServicesChartGrid i {
+  width: 100%;
+  border-top: 1px dashed #e8e6ef;
+}
+
+.googleAdsPage .googleServicesChart svg {
+  position: absolute;
+  inset: 8% 5% 4%;
+  width: 90%;
+  height: 88%;
+  overflow: visible;
+}
+
+.googleAdsPage .googleServicesChartFill {
+  fill: url(#googleServicesChartFill);
+}
+
+.googleAdsPage .googleServicesChartLine {
+  fill: none;
+  stroke: #6842ef;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.googleAdsPage .googleServicesSearch {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 0.55rem;
+  overflow: hidden;
+  border: 1px solid #ebeaf1;
+  border-radius: 0.55rem;
+  background: #fff;
+  padding: 0.55rem;
+}
+
+.googleAdsPage .googleServicesSearchTop,
+.googleAdsPage .googleServicesSearchText {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 0.35rem;
+  background: #f2efff;
+  padding: 0.5rem;
+}
+
+.googleAdsPage .googleServicesSearchTop i:first-child,
+.googleAdsPage .googleServicesSearchText i:first-child {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  border-radius: 0.25rem;
+  background: #6842ef;
+}
+
+.googleAdsPage .googleServicesSearchTop i:last-child,
+.googleAdsPage .googleServicesSearchText i:last-child {
+  width: 72%;
+  height: 0.38rem;
+  border-radius: 999px;
+  background: #cbc6df;
+}
+
+.googleAdsPage .googleServicesSearchText {
+  background: #fff8dc;
+}
+
+.googleAdsPage .googleServicesSearchText i:first-child {
+  background: #ffd703;
+}
+
+.googleAdsPage .googleServicesOrbit {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.googleAdsPage .googleServicesOrbitOne {
+  inset: 7% 1% 2% 8%;
+  transform: rotate(-12deg);
+}
+
+.googleAdsPage .googleServicesOrbitTwo {
+  inset: 21% -8% 13% 20%;
+  transform: rotate(18deg);
+}
+
+.googleAdsPage .googleServicesFloat {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  height: 2.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 1rem 2.2rem rgba(10, 8, 32, 0.28);
+  backdrop-filter: blur(10px);
+}
+
+.googleAdsPage .googleServicesFloat i {
+  display: block;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+}
+
+.googleAdsPage .googleServicesFloatOne {
+  top: 8%;
+  right: 1%;
+  padding: 0 0.72rem;
+  animation: googleServicesChipFloat 5s ease-in-out infinite;
+}
+
+.googleAdsPage .googleServicesFloatOne i:nth-child(1) { background: #4285f4; }
+.googleAdsPage .googleServicesFloatOne i:nth-child(2) { background: #34a853; }
+.googleAdsPage .googleServicesFloatOne i:nth-child(3) { background: #ffd703; }
+
+.googleAdsPage .googleServicesFloatTwo {
+  bottom: 8%;
+  left: 0;
+  width: 4.8rem;
+  justify-content: center;
+  animation: googleServicesChipFloat 5.8s ease-in-out 0.6s infinite reverse;
+}
+
+.googleAdsPage .googleServicesFloatTwo i:first-child {
+  width: 1.7rem;
+  border-radius: 999px;
+  background: #6842ef;
+}
+
+.googleAdsPage .googleServicesFloatTwo i:last-child {
+  background: #ed58df;
+}
+
+@keyframes googleServicesDashboardFloat {
+  0%, 100% { transform: translate(-50%, -50%) rotateY(-3deg) rotateX(1deg); }
+  50% { transform: translate(-50%, calc(-50% - 0.55rem)) rotateY(-1deg) rotateX(1deg); }
+}
+
+@keyframes googleServicesChipFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.65rem); }
+}
+
+.googleAdsPage .googleServicesGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.googleAdsPage .googleServiceCard {
+  min-height: 17.5rem;
+  grid-column: span 1;
+  grid-row: auto;
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(12px);
+  transition:
+    transform 240ms ease,
+    background-color 240ms ease,
+    border-color 240ms ease;
+}
+
+.googleAdsPage .googleServiceCard:first-child {
+  grid-column: span 1;
+  grid-row: auto;
+  min-height: 17.5rem;
+  justify-content: flex-start;
+  background:
+    radial-gradient(circle at 84% 20%, rgba(255, 215, 3, 0.25), transparent 8rem),
+    linear-gradient(150deg, rgba(104, 66, 239, 0.38), rgba(255, 255, 255, 0.04));
+}
+
+.googleAdsPage .googleServiceCard:nth-child(2),
+.googleAdsPage .googleServiceCard:nth-child(5) {
+  background: rgba(255, 255, 255, 0.085);
+}
+
+.googleAdsPage .googleServiceCard:nth-child(6) {
+  grid-column: span 1;
+}
+
+.googleAdsPage .googleServiceCard:hover {
+  border-color: rgba(255, 215, 3, 0.45);
+  background-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-5px);
+}
+
+.googleAdsPage .googleServiceMeta {
+  justify-content: flex-start;
+  margin-bottom: 1.8rem;
+}
+
+.googleAdsPage .googleServiceDot {
+  width: 0.7rem;
+  height: 0.7rem;
+  background: #ffd703;
+  box-shadow: 0 0 1.2rem rgba(255, 215, 3, 0.65);
+}
+
+.googleAdsPage .googleServiceCard h3 {
+  max-width: 15ch;
+  color: #fff;
+}
+
+.googleAdsPage .googleServiceCard p {
+  margin-top: 0.7rem;
+  color: rgba(255, 255, 255, 0.71);
+  font-size: 0.98rem;
+}
+
+.googleAdsPage .googleCampaignSection .googleSectionHeader {
+  max-width: 48rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.googleAdsPage .googleCampaignSection .googleSectionHeader h2 {
+  max-width: 18ch;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.googleAdsPage .googleCampaignSection .googleSectionHeader h2 span {
+  display: block;
+}
+
+.googleAdsPage .googleCampaignSection .googleSectionHeader > p:last-child {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.googleAdsPage .googleCampaignGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.googleAdsPage .googleCampaignCard {
+  position: relative;
+  min-height: 21rem;
+  padding: clamp(1.5rem, 2.6vw, 2.4rem);
+  overflow: hidden;
+  border: 1px solid #e9e5ef;
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(circle at 100% 0, rgba(104, 66, 239, 0.08), transparent 12rem),
+    #fff;
+  box-shadow: 0 1rem 2.5rem rgba(37, 26, 73, 0.06);
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.googleAdsPage .googleCampaignCard:nth-child(2) {
+  margin-top: 2.7rem;
+  background:
+    radial-gradient(circle at 100% 0, rgba(255, 215, 3, 0.3), transparent 12rem),
+    #fff9dc;
+}
+
+.googleAdsPage .googleCampaignCard:nth-child(3) {
+  background:
+    radial-gradient(circle at 100% 0, rgba(39, 193, 184, 0.25), transparent 12rem),
+    #f1f0ff;
+  color: var(--google-ink);
+}
+
+.googleAdsPage .googleCampaignCard:hover {
+  box-shadow: 0 1.3rem 3rem rgba(37, 26, 73, 0.13);
+  transform: translateY(-5px);
+}
+
+.googleAdsPage .googleCampaignIndex {
+  display: grid;
+  width: 3.1rem;
+  height: 3.1rem;
+  margin-bottom: 3.8rem;
+  border: 1px solid rgba(104, 66, 239, 0.22);
+  border-radius: 50%;
+  background: #fff;
+  color: #6842ef;
+  font-size: 1.05rem;
+  place-items: center;
+}
+
+.googleAdsPage .googleCampaignCard:nth-child(3) .googleCampaignIndex {
+  border-color: rgba(104, 66, 239, 0.22);
+  color: #6842ef;
+}
+
+.googleAdsPage .googleCampaignCard:nth-child(3) p {
+  color: #625e6c;
+}
+
+.googleAdsPage .googleFeedSection {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(5rem, 8vw, 8rem) 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 0 100%, rgba(255, 215, 3, 0.22), transparent 30rem),
+    #f4f1ed;
+}
+
+.googleAdsPage .googleFeedSection::before {
+  position: absolute;
+  top: 7%;
+  right: -4rem;
+  z-index: -1;
+  width: 24rem;
+  height: 24rem;
+  border: 1px solid rgba(104, 66, 239, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3rem rgba(104, 66, 239, 0.035),
+    0 0 0 6rem rgba(104, 66, 239, 0.02);
+  content: "";
+}
+
+.googleAdsPage .googleFeedHeader {
+  max-width: 48rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.googleAdsPage .googleFeedHeader h2 {
+  max-width: 18ch;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.googleAdsPage .googleFeedHeader h2 span {
+  display: block;
+}
+
+.googleAdsPage .googleFeedHeader > p {
+  max-width: 44rem;
+  margin: 1.2rem auto 0;
+  color: #615e6b;
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  line-height: 1.8;
+}
+
+.googleAdsPage .googleFeedGrid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: stretch;
+}
+
+.googleAdsPage .googleFeedChecklist {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.googleAdsPage .googleFeedChecklist article {
+  min-height: 12rem;
+  padding: 1.45rem;
+  border: 1px solid rgba(45, 35, 35, 0.09);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.83);
+  box-shadow: 0 0.7rem 2rem rgba(52, 36, 24, 0.035);
+}
+
+.googleAdsPage .googleFeedChecklist article::before {
+  left: 1.45rem;
+  width: 2rem;
+  height: 0.2rem;
+}
+
+.googleAdsPage .googleFeedChecklist h3 {
+  font-size: clamp(1rem, 1.23vw, 1.28rem);
+  line-height: 1.36;
+}
+
+.googleAdsPage .googleFeedChecklist p {
+  margin-top: 0.6rem;
+  color: #6a6464;
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.googleAdsPage .googleFeedArt {
+  min-height: 36rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.7rem;
+  background: #dbb78b;
+  box-shadow: 0 1.5rem 3.5rem rgba(64, 39, 16, 0.18);
+  isolation: isolate;
+}
+
+.googleAdsPage .googleFeedPhoto {
+  object-position: 48% center;
+}
+
+.googleAdsPage .googleFeedArt::after {
+  background: linear-gradient(180deg, rgba(29, 20, 35, 0.03), rgba(29, 20, 35, 0.42));
+}
+
+.googleAdsPage .googleFeedArt .googleAdsIllustration {
+  position: absolute;
+  z-index: 1;
+  right: -3%;
+  bottom: -3%;
+  width: min(70%, 25rem);
+  filter: drop-shadow(0 1rem 1.5rem rgba(30, 21, 33, 0.32));
+  transform: rotate(4deg);
+  transition: transform 500ms ease;
+}
+
+.googleAdsPage .googleFeedArt:hover .googleAdsIllustration {
+  transform: rotate(1deg) translateY(-0.4rem);
+}
+
+.googleAdsPage .googleProfitSection {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(104, 66, 239, 0.38), transparent 30rem),
+    #17162b;
+  color: #fff;
+}
+
+.googleAdsPage .googleProfitSection .googleSectionHeader {
+  position: sticky;
+  top: 3rem;
+  max-width: 35rem;
+  margin: 0;
+}
+
+.googleAdsPage .googleProfitSection .googleSectionHeader h2 {
+  color: #fff;
+}
+
+.googleAdsPage .googleProfitSection .googleSectionHeader > p:last-child {
+  color: rgba(255, 255, 255, 0.69);
+}
+
+.googleAdsPage .googleProfitCards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.googleAdsPage .googleProfitCards article {
+  min-height: 13rem;
+  padding: 1.65rem 1.4rem 1.65rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+
+.googleAdsPage .googleProfitCards article:nth-child(2n) {
+  padding-right: 0;
+  padding-left: 1.4rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+}
+
+.googleAdsPage .googleProfitCards article:nth-child(3) {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #fff;
+}
+
+.googleAdsPage .googleProfitCards article::before {
+  top: 0;
+  left: 0;
+  width: 2.1rem;
+  height: 0.2rem;
+  background: #ffd703;
+}
+
+.googleAdsPage .googleProfitCards article:nth-child(2n)::before {
+  left: 1.4rem;
+  background: #36c7bc;
+}
+
+.googleAdsPage .googleProfitCards h3 {
+  margin-top: 0.5rem;
+  color: #fff;
+}
+
+.googleAdsPage .googleProfitCards article p,
+.googleAdsPage .googleProfitCards article:nth-child(3) p {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.googleAdsPage .googleProfitCards article:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.googleAdsPage .googleBudgetSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(5rem, 8vw, 8rem) 0;
+  background:
+    linear-gradient(90deg, rgba(104, 66, 239, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(104, 66, 239, 0.045) 1px, transparent 1px),
+    #faf8f3;
+  background-size: 3.5rem 3.5rem;
+}
+
+.googleAdsPage .googleBudgetSection .googleSectionHeader {
+  max-width: 48rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.googleAdsPage .googleBudgetSection .googleSectionHeader h2 {
+  max-width: 18ch;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.googleAdsPage .googleBudgetSection .googleSectionHeader h2 span {
+  display: block;
+}
+
+.googleAdsPage .googleBudgetSection .googleSectionHeader > p:last-child {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.googleAdsPage .googleBudgetGrid {
+  position: relative;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.googleAdsPage .googleBudgetGrid::before {
+  position: absolute;
+  top: 2.8rem;
+  right: 10%;
+  left: 10%;
+  z-index: 0;
+  border-top: 1px dashed rgba(104, 66, 239, 0.35);
+  content: "";
+}
+
+.googleAdsPage .googleBudgetCard {
+  position: relative;
+  z-index: 1;
+  min-height: 21rem;
+  padding: 1.8rem;
+  border: 1px solid #e9e3da;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.8rem 2.2rem rgba(52, 36, 24, 0.06);
+}
+
+.googleAdsPage .googleBudgetCard:nth-child(2) {
+  margin-top: 2rem;
+  background: #fff8dc;
+}
+
+.googleAdsPage .googleBudgetCard:nth-child(3) {
+  margin-top: 4rem;
+  border-color: #31245d;
+  background: #30245d;
+  color: #fff;
+}
+
+.googleAdsPage .googleBudgetCard:nth-child(3) p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.googleAdsPage .googleBudgetCard > span {
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 3.2rem;
+  border: 0.35rem solid #eeeaff;
+  background: #6842ef;
+  color: #fff;
+}
+
+.googleAdsPage .googleBudgetCard:nth-child(2) > span {
+  border-color: #ffedac;
+  background: #e5ae00;
+}
+
+.googleAdsPage .googleBudgetCard:nth-child(3) > span {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: #ffd703;
+  color: #2d2323;
+}
+
+.googleAdsPage .googleBudgetCard:hover,
+.googleAdsPage .googleBudgetCard.googleReveal.isVisible:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 1.1rem 2.6rem rgba(52, 36, 24, 0.11);
+}
+
+.googleAdsPage .googleOwnershipSection {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 8vw, 8rem) 0;
+  background:
+    radial-gradient(ellipse at 90% 15%, rgba(104, 66, 239, 0.15), transparent 28rem),
+    #eeeaff;
+}
+
+.googleAdsPage .googleOwnershipSection .googleSectionHeader {
+  max-width: 48rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.googleAdsPage .googleOwnershipSection .googleSectionHeader h2,
+.googleAdsPage .googleAgencySection .googleSectionHeader h2,
+.googleAdsPage .googleCategorySection .googleSectionHeader h2 {
+  max-width: 18ch;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.googleAdsPage .googleAgencySection .googleSectionHeader h2 {
+  max-width: 23ch;
+}
+
+.googleAdsPage .googleOwnershipSection .googleSectionHeader h2 span,
+.googleAdsPage .googleAgencySection .googleSectionHeader h2 span,
+.googleAdsPage .googleCategorySection .googleSectionHeader h2 span {
+  display: block;
+}
+
+.googleAdsPage .googleOwnershipSection .googleSectionHeader > p:last-child,
+.googleAdsPage .googleAgencySection .googleSectionHeader > p:last-child,
+.googleAdsPage .googleCategorySection .googleSectionHeader > p:last-child {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.googleAdsPage .googleOwnershipGrid {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-rows: repeat(2, minmax(12rem, auto));
+  gap: 1rem;
+}
+
+.googleAdsPage .googleOwnershipGrid article {
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.7rem);
+  border: 1px solid rgba(45, 35, 35, 0.1);
+  border-radius: 1.1rem;
+  box-shadow: 0 0.8rem 2.2rem rgba(31, 25, 67, 0.06);
+}
+
+.googleAdsPage .googleOwnershipGrid article:first-child {
+  background: #ffd703;
+}
+
+.googleAdsPage .googleOwnershipGrid article:nth-child(3) {
+  border-color: #30245d;
+  background: #30245d;
+}
+
+.googleAdsPage .googleOwnershipGrid article:nth-child(3) p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.googleAdsPage .googleOwnershipGrid article:hover,
+.googleAdsPage .googleOwnershipGrid article.googleReveal.isVisible:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1.1rem 2.5rem rgba(31, 25, 67, 0.12);
+}
+
+.googleAdsPage .googleAgencySection .googleSectionHeader {
+  max-width: 48rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.googleAdsPage .googleAgencyComparison {
+  border-top: 1px solid #dcd7e4;
+}
+
+.googleAdsPage .googleAgencyOption {
+  grid-template-columns: 4.5rem minmax(13rem, 0.72fr) minmax(0, 1.28fr);
+  gap: 1.5rem;
+  padding: 2.2rem 1rem;
+  border-color: #dcd7e4;
+  transition: background-color 220ms ease, padding 220ms ease;
+}
+
+.googleAdsPage .googleAgencyOption:hover {
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+  background: #f8f6fb;
+}
+
+.googleAdsPage .googleAgencyOption::before {
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 0;
+  width: 0.22rem;
+}
+
+.googleAdsPage .googleAgencyOption h3 {
+  max-width: 22rem;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.2rem, 1.65vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.googleAdsPage .googleAgencyOption p {
+  max-width: 47rem;
+  font-size: clamp(0.96rem, 1.08vw, 1.06rem);
+}
+
+.googleAdsPage .googleAgencyOption3 h3 {
+  color: #6842ef;
+}
+
+.googleAdsPage .googleAuditSection {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(4rem, 7vw, 6.7rem) 0;
+  background:
+    radial-gradient(circle at 80% 130%, rgba(255, 215, 3, 0.23), transparent 25rem),
+    linear-gradient(118deg, #25194f, #6842ef 72%, #7657ed);
+}
+
+.googleAdsPage .googleAuditSection::after {
+  position: absolute;
+  top: -12rem;
+  right: 10%;
+  z-index: -1;
+  width: 30rem;
+  height: 30rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3rem rgba(255, 255, 255, 0.035),
+    0 0 0 6rem rgba(255, 255, 255, 0.025);
+  content: "";
+}
+
+.googleAdsPage .googleAuditInner {
+  gap: 3rem;
+}
+
+.googleAdsPage .googleAuditInner > div {
+  max-width: 53rem;
+}
+
+.googleAdsPage .googleAuditInner h2 {
+  margin-right: 0;
+  margin-left: 0;
+  text-align: left;
+  color: #fff;
+}
+
+.googleAdsPage .googleAuditInner p {
+  max-width: 45rem;
+  margin: 1.2rem 0 0;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(1rem, 1.14vw, 1.13rem);
+  line-height: 1.75;
+}
+
+.googleAdsPage .googleAuditInner .googleAdsButton {
+  min-width: 12rem;
+  flex: 0 0 auto;
+  color: #211844;
+}
+
+.googleAdsPage .googleCategorySection .googleSectionHeader {
+  max-width: 48rem;
+  margin: 0 auto 2.7rem;
+  text-align: center;
+}
+
+.googleAdsPage .googleCategoryGrid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.googleAdsPage .googleCategoryGrid article {
+  grid-column: span 2;
+  min-width: 0;
+  min-height: 16rem;
+  padding: 1.55rem;
+  border: 1px solid #ece7e2;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.7rem 2rem rgba(42, 31, 23, 0.045);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.googleAdsPage .googleCategoryGrid article:nth-child(2),
+.googleAdsPage .googleCategoryGrid article:nth-child(5) {
+  background: #fff8dc;
+}
+
+.googleAdsPage .googleCategoryGrid article:nth-child(3) {
+  background: #eeeaff;
+}
+
+.googleAdsPage .googleCategoryGrid article:nth-child(4) {
+  grid-column: span 3;
+}
+
+.googleAdsPage .googleCategoryGrid article:nth-child(5) {
+  grid-column: span 3;
+}
+
+.googleAdsPage .googleCategoryGrid article:hover {
+  box-shadow: 0 1rem 2.4rem rgba(42, 31, 23, 0.1);
+  transform: translateY(-4px);
+}
+
+.googleAdsPage .googleCategoryGrid article > span {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 2.1rem;
+  border-radius: 50%;
+  background: #30245d;
+  color: #fff;
+  font-size: 0.75rem;
+  place-items: center;
+}
+
+.googleAdsPage .googleAdsButton:focus-visible,
+.googleAdsPage .googleAdsTextLink:focus-visible {
+  outline: 3px solid #19c4b8;
+  outline-offset: 4px;
+}
+
+@keyframes googleDashboardFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(-7deg) rotateX(2deg);
+  }
+  50% {
+    transform: translateY(-0.65rem) rotateY(-7deg) rotateX(2deg);
+  }
+}
+
+@keyframes googleChartDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes googleBarsRise {
+  from {
+    transform: scaleY(0.12);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes googleChipFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-0.6rem) rotate(2deg);
+  }
+}
+
+@media (max-width: 1000px) {
+  .googleAdsPage .googleAdsHero {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 2.2rem;
+  }
+
+  .googleAdsPage .googleAdsHero h1 {
+    font-size: clamp(3rem, 5.8vw, 4.3rem);
+  }
+
+  .googleAdsPage .googleDashboardBody {
+    min-height: 20rem;
+  }
+
+  .googleAdsPage .googleChangeGrid,
+  .googleAdsPage .googleProfitSection {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .googleAdsPage .googleFeedGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: 1.5rem;
+  }
+
+  .googleAdsPage .googleFeedChecklist {
+    grid-template-columns: 1fr;
+  }
+
+  .googleAdsPage .googleFeedChecklist article {
+    min-height: 0;
+  }
+
+  .googleAdsPage .googleAgencyOption {
+    grid-template-columns: 3.5rem minmax(11rem, 0.75fr) minmax(0, 1.25fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .googleAdsPage .googleAdsHero {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 6.75rem 1.25rem 3.5rem;
+  }
+
+  .googleAdsPage .googleAdsHeroCopy {
+    max-width: 44rem;
+  }
+
+  .googleAdsPage .googleAdsHero h1 {
+    max-width: 12ch;
+    font-size: clamp(2.9rem, 8.5vw, 4.2rem) !important;
+    line-height: 1.02;
+  }
+
+  .googleAdsPage .googleAdsLead {
+    max-width: 42rem;
+  }
+
+  .googleAdsPage .googleAdsHeroVisual {
+    width: min(100%, 38rem);
+    min-height: 25rem;
+    justify-self: center;
+  }
+
+  .googleAdsPage .googleDashboardWindow {
+    width: 94%;
+    transform: none;
+    animation-name: googleDashboardFloatMobile;
+  }
+
+  .googleAdsPage .googleDashboardBody {
+    min-height: 18rem;
+  }
+
+  .googleAdsPage .googleDashboardFloatOne {
+    right: -0.2rem;
+  }
+
+  .googleAdsPage .googleDashboardFloatTwo {
+    left: -0.2rem;
+  }
+
+  .googleAdsPage .googleChangeGrid,
+  .googleAdsPage .googleProfitSection,
+  .googleAdsPage .googleFeedGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .googleAdsPage .googleChangeArt {
+    min-height: clamp(19rem, 68vw, 28rem);
+  }
+
+  .googleAdsPage .googleChangeArt .googleAdsIllustration {
+    width: min(58%, 19rem);
+  }
+
+  .googleAdsPage .googleServicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .googleAdsPage .googleServiceCard,
+  .googleAdsPage .googleServiceCard:first-child,
+  .googleAdsPage .googleServiceCard:nth-child(6) {
+    min-height: 16rem;
+    grid-column: span 1;
+    grid-row: auto;
+    justify-content: flex-start;
+  }
+
+  .googleAdsPage .googleCampaignGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .googleAdsPage .googleCampaignCard,
+  .googleAdsPage .googleCampaignCard:nth-child(2) {
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .googleAdsPage .googleCampaignIndex {
+    margin-bottom: 2rem;
+  }
+
+  .googleAdsPage .googleFeedHeader {
+    margin-bottom: 2rem;
+  }
+
+  .googleAdsPage .googleFeedChecklist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .googleAdsPage .googleFeedArt {
+    min-height: clamp(23rem, 86vw, 32rem);
+  }
+
+  .googleAdsPage .googleProfitSection .googleSectionHeader {
+    position: static;
+  }
+
+  .googleAdsPage .googleBudgetGrid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .googleAdsPage .googleBudgetGrid::before {
+    top: 1rem;
+    bottom: 1rem;
+    left: 1.2rem;
+    width: 0;
+    border-top: 0;
+    border-left: 1px dashed rgba(104, 66, 239, 0.35);
+  }
+
+  .googleAdsPage .googleBudgetCard,
+  .googleAdsPage .googleBudgetCard:nth-child(2),
+  .googleAdsPage .googleBudgetCard:nth-child(3) {
+    min-height: 0;
+    margin-top: 0;
+    margin-left: 1.1rem;
+    padding: 1.5rem;
+  }
+
+  .googleAdsPage .googleBudgetCard > span {
+    margin-bottom: 1.3rem;
+  }
+
+  .googleAdsPage .googleOwnershipGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .googleAdsPage .googleOwnershipGrid article:first-child {
+    grid-row: auto;
+    min-height: 16rem;
+  }
+
+  .googleAdsPage .googleAgencyOption {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 1.7rem 0.4rem;
+  }
+
+  .googleAdsPage .googleAgencyOption:hover {
+    padding-right: 0.8rem;
+    padding-left: 0.8rem;
+  }
+
+  .googleAdsPage .googleAgencyOption p {
+    grid-column: 2;
+  }
+
+  .googleAdsPage .googleAuditInner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .googleAdsPage .googleCategoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .googleAdsPage .googleCategoryGrid article,
+  .googleAdsPage .googleCategoryGrid article:nth-child(4),
+  .googleAdsPage .googleCategoryGrid article:nth-child(5) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .googleAdsPage .googleChangeIntro h2,
+  .googleAdsPage .googleSectionHeader h2,
+  .googleAdsPage .googleFeedHeader h2,
+  .googleAdsPage .googleAuditInner h2 {
+    font-size: clamp(2rem, 9.3vw, 2.55rem) !important;
+    line-height: 1.08;
+  }
+
+  .googleAdsPage .googleChangeSection,
+  .googleAdsPage .googleCampaignSection,
+  .googleAdsPage .googleProfitSection,
+  .googleAdsPage .googleBudgetSection,
+  .googleAdsPage .googleAgencySection,
+  .googleAdsPage .googleCategorySection,
+  .googleAdsPage .googleServicesSection,
+  .googleAdsPage .googleFeedSection,
+  .googleAdsPage .googleOwnershipSection {
+    padding-top: 4.4rem;
+    padding-bottom: 4.4rem;
+  }
+
+  .googleAdsPage .googleServicesSection > .container,
+  .googleAdsPage .googleFeedSection > .container,
+  .googleAdsPage .googleOwnershipSection > .container {
+    width: calc(100% - 2.5rem);
+  }
+
+  .googleAdsPage .googleChangeIntro {
+    margin-bottom: 2rem;
+  }
+
+  .googleAdsPage .googleChangeIntro > p:last-child,
+  .googleAdsPage .googleSectionHeader > p:last-child,
+  .googleAdsPage .googleFeedHeader > p,
+  .googleAdsPage .googleAuditInner p {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .googleAdsPage .googleChangeGrid {
+    gap: 1.8rem;
+  }
+
+  .googleAdsPage .googleChangeArt {
+    min-height: 19rem;
+    border-radius: 1.1rem;
+  }
+
+  .googleAdsPage .googleChangeArt .googleAdsIllustration {
+    right: -5%;
+    bottom: -7%;
+    width: 63%;
+  }
+
+  .googleAdsPage .googleChangePoints article {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 1.25rem 0;
+  }
+
+  .googleAdsPage .googleChangePoints h3,
+  .googleAdsPage .googleServiceCard h3,
+  .googleAdsPage .googleCampaignCard h3,
+  .googleAdsPage .googleProfitCards h3,
+  .googleAdsPage .googleBudgetCard h3,
+  .googleAdsPage .googleOwnershipGrid h3,
+  .googleAdsPage .googleAgencyOption h3,
+  .googleAdsPage .googleCategoryGrid h3 {
+    font-size: 1.15rem !important;
+  }
+
+  .googleAdsPage .googleServicesSection .googleSectionHeader {
+    margin-bottom: 2rem;
+  }
+
+  .googleAdsPage .googleServicesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .googleAdsPage .googleServiceCard,
+  .googleAdsPage .googleServiceCard:first-child,
+  .googleAdsPage .googleServiceCard:nth-child(6) {
+    min-height: 0;
+    padding: 1.4rem;
+  }
+
+  .googleAdsPage .googleServiceCard:first-child {
+    min-height: 14rem;
+  }
+
+  .googleAdsPage .googleServiceMeta {
+    margin-bottom: 1rem;
+  }
+
+  .googleAdsPage .googleCampaignSection .googleSectionHeader,
+  .googleAdsPage .googleCategorySection .googleSectionHeader {
+    margin-bottom: 2rem;
+  }
+
+  .googleAdsPage .googleCampaignCard {
+    padding: 1.4rem;
+  }
+
+  .googleAdsPage .googleFeedGrid {
+    gap: 1.2rem;
+  }
+
+  .googleAdsPage .googleFeedChecklist {
+    grid-template-columns: 1fr;
+  }
+
+  .googleAdsPage .googleFeedChecklist article {
+    padding: 1.25rem;
+  }
+
+  .googleAdsPage .googleFeedArt {
+    min-height: 20rem;
+    border-radius: 1.1rem;
+  }
+
+  .googleAdsPage .googleFeedArt .googleAdsIllustration {
+    right: -7%;
+    bottom: -8%;
+    width: 76%;
+  }
+
+  .googleAdsPage .googleProfitSection {
+    gap: 2rem;
+  }
+
+  .googleAdsPage .googleProfitCards {
+    grid-template-columns: 1fr;
+  }
+
+  .googleAdsPage .googleProfitCards article,
+  .googleAdsPage .googleProfitCards article:nth-child(2n) {
+    min-height: 0;
+    padding: 1.35rem 0;
+    border-left: 0;
+  }
+
+  .googleAdsPage .googleProfitCards article:nth-child(2n)::before {
+    left: 0;
+  }
+
+  .googleAdsPage .googleProfitCards h3 {
+    margin-top: 0.5rem;
+  }
+
+  .googleAdsPage .googleBudgetSection .googleSectionHeader,
+  .googleAdsPage .googleOwnershipSection .googleSectionHeader {
+    margin-bottom: 2rem;
+  }
+
+  .googleAdsPage .googleBudgetCard,
+  .googleAdsPage .googleBudgetCard:nth-child(2),
+  .googleAdsPage .googleBudgetCard:nth-child(3) {
+    padding: 1.3rem;
+  }
+
+  .googleAdsPage .googleOwnershipGrid article,
+  .googleAdsPage .googleOwnershipGrid article:first-child {
+    min-height: 0;
+    padding: 1.5rem;
+  }
+
+  .googleAdsPage .googleOwnershipGrid article:first-child {
+    min-height: 14rem;
+  }
+
+  .googleAdsPage .googleAgencyOption {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: 0.55rem;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .googleAdsPage .googleAgencyOption:hover {
+    padding-right: 0.25rem;
+    padding-left: 0.25rem;
+  }
+
+  .googleAdsPage .googleAgencyOption::before {
+    left: -0.3rem;
+  }
+
+  .googleAdsPage .googleAgencyOption p {
+    grid-column: 2;
+    font-size: 0.95rem;
+  }
+
+  .googleAdsPage .googleAuditSection {
+    padding: 4rem 0;
+  }
+
+  .googleAdsPage .googleCategoryGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .googleAdsPage .googleCategoryGrid article {
+    min-height: 0;
+    padding: 1.4rem;
+  }
+
+  .googleAdsPage .googleCategoryGrid article > span {
+    margin-bottom: 1.3rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .googleAdsPage .googleAdsHero {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .googleAdsPage .googleAdsHero h1 {
+    font-size: 2.55rem !important;
+  }
+
+  .googleAdsPage .googleAdsHeroVisual {
+    min-height: 19rem;
+  }
+
+  .googleAdsPage .googleDashboardBody {
+    min-height: 15rem;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+  }
+
+  .googleAdsPage .googleDashboardTopbar {
+    height: 2.5rem;
+  }
+
+  .googleAdsPage .googleDashboardChart {
+    height: 6.4rem;
+  }
+
+  .googleAdsPage .googleDashboardBottom {
+    height: 3.8rem;
+  }
+
+  .googleAdsPage .googleDashboardFloat {
+    transform: scale(0.84);
+  }
+
+  .googleAdsPage .googleChangeIntro h2,
+  .googleAdsPage .googleSectionHeader h2,
+  .googleAdsPage .googleFeedHeader h2,
+  .googleAdsPage .googleAuditInner h2 {
+    font-size: 2rem !important;
+  }
+
+  .googleAdsPage .googleFeedArt {
+    min-height: 17rem;
+  }
+}
+
+@keyframes googleDashboardFloatMobile {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.35rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .googleAdsPage [data-google-reveal],
+  .googleAdsPage [data-google-reveal].isVisible,
+  .googleAdsPage .googleDashboardWindow,
+  .googleAdsPage .googleDashboardFloat,
+  .googleAdsPage .googleDashboardChart path,
+  .googleAdsPage .googleDashboardBars i,
+  .googleAdsPage .googleChangePhoto,
+  .googleAdsPage .googleFeedPhoto,
+  .googleAdsPage .googleAdsButton,
+  .googleAdsPage .googleServiceCard,
+  .googleAdsPage .googleCampaignCard,
+  .googleAdsPage .googleFeedArt .googleAdsIllustration,
+  .googleAdsPage .googleBudgetCard,
+  .googleAdsPage .googleOwnershipGrid article,
+  .googleAdsPage .googleAgencyOption,
+  .googleAdsPage .googleCategoryGrid article {
+    animation: none;
+    transition: none;
+  }
+
+  .googleAdsPage [data-google-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .googleAdsPage .googleDashboardChart path {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .googleAdsPage .googleAdsHeroVisual,
+  .googleAdsPage .googleChangeArt,
+  .googleAdsPage .googleFeedArt {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .googleAdsPage .googleServicesIntroGrid {
+    grid-template-columns: minmax(0, 0.82fr) minmax(24rem, 1.18fr);
+    gap: 2rem;
+  }
+
+  .googleAdsPage .googleServicesSection .googleSectionHeader h2 {
+    font-size: clamp(2.8rem, 5.8vw, 4.1rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .googleAdsPage .googleServicesSection {
+    padding-top: 4.25rem;
+    padding-bottom: 4.25rem;
+  }
+
+  .googleAdsPage .googleServicesIntroGrid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .googleAdsPage .googleServicesSection .googleSectionHeader {
+    max-width: 38rem;
+  }
+
+  .googleAdsPage .googleServicesSection .googleSectionHeader h2 {
+    max-width: 13ch;
+  }
+
+  .googleAdsPage .googleServicesVisual {
+    width: min(100%, 38rem);
+    min-height: 21rem;
+    justify-self: center;
+  }
+
+  .googleAdsPage .googleServicesDashboard {
+    width: min(94%, 36rem);
+  }
+
+  .googleAdsPage .googleServicesFloatOne {
+    right: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .googleAdsPage .googleServicesIntroGrid {
+    gap: 1.75rem;
+  }
+
+  .googleAdsPage .googleServicesSection .googleSectionHeader h2 {
+    max-width: 12ch;
+    font-size: clamp(2.25rem, 11vw, 3rem) !important;
+    line-height: 1;
+  }
+
+  .googleAdsPage .googleServicesSection .googleSectionHeader > p:last-child {
+    max-width: 34rem;
+    margin-top: 1.15rem;
+  }
+
+  .googleAdsPage .googleServicesVisual {
+    min-height: 17.5rem;
+  }
+
+  .googleAdsPage .googleServicesDashboard {
+    width: 92%;
+    height: 15.5rem;
+  }
+
+  .googleAdsPage .googleServicesDashboardBody {
+    grid-template-columns: 2.7rem minmax(0, 1fr);
+  }
+
+  .googleAdsPage .googleServicesCanvas {
+    grid-template-rows: 2.7rem minmax(6.5rem, 1fr) 3.2rem;
+    gap: 0.4rem;
+    padding: 0.55rem;
+  }
+
+  .googleAdsPage .googleServicesSidebar {
+    gap: 0.85rem;
+  }
+
+  .googleAdsPage .googleServicesSidebar i {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .googleAdsPage .googleServicesSearch {
+    grid-template-columns: 1fr;
+  }
+
+  .googleAdsPage .googleServicesSearchText {
+    display: none;
+  }
+
+  .googleAdsPage .googleServicesFloat {
+    transform: scale(0.88);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .googleAdsPage .googleServicesDashboard,
+  .googleAdsPage .googleServicesFloat {
+    animation: none;
+  }
+}
+
+.googleAdsPage .googleChangeGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: stretch;
+}
+
+.googleAdsPage .googleChangeCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(104, 66, 239, 0.15);
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.5rem rgba(35, 25, 68, 0.09);
+  transition:
+    transform 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.googleAdsPage .googleChangeCard:hover {
+  transform: translateY(-0.4rem);
+  border-color: rgba(104, 66, 239, 0.36);
+  box-shadow: 0 1.5rem 3rem rgba(35, 25, 68, 0.15);
+}
+
+.googleAdsPage .googleChangeCardImage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.48;
+  background: #efebfa;
+}
+
+.googleAdsPage .googleChangeCardImage::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(27, 21, 49, 0.16));
+  content: "";
+  pointer-events: none;
+}
+
+.googleAdsPage .googleChangeCardImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.googleAdsPage .googleChangeCard:hover .googleChangeCardImage img {
+  transform: scale(1.045);
+}
+
+.googleAdsPage .googleChangeCardContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2vw, 1.8rem);
+}
+
+.googleAdsPage .googleChangeCard h3 {
+  margin: 0;
+  color: #21183f;
+  font-size: clamp(1.2rem, 1.55vw, 1.55rem);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.googleAdsPage .googleChangeCard p {
+  margin: 0.8rem 0 0;
+  color: #625e6c;
+  font-size: clamp(0.94rem, 1.02vw, 1rem);
+  line-height: 1.7;
+}
+
+@media (max-width: 1000px) {
+  .googleAdsPage .googleChangeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .googleAdsPage .googleChangeGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .googleAdsPage .googleChangeCardImage {
+    aspect-ratio: 1.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .googleAdsPage .googleChangeCard,
+  .googleAdsPage .googleChangeCardImage img {
+    transition: none;
+  }
+
+  .googleAdsPage .googleChangeCard:hover,
+  .googleAdsPage .googleChangeCard:hover .googleChangeCardImage img {
+    transform: none;
+  }
+}

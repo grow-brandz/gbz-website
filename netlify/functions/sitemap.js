@@ -14,6 +14,7 @@ const URL_PATHS = [
   "/ecommerce-marketing-agency",
   "/ecommerce-website-development",
   "/shopify-website-development",
+  "/google-ads-agency",
 ];
 
 export async function handler() {

@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Navigate, useLocation, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import BlogCard, { blogImage } from "../components/blogCard";
 import { PageSeo } from "../components/PageSeo.jsx";
 import WordpressArticle from "../components/wordpressArticle";
 import Loader from "../components/loader";
 import { getCachedBlogPosts, loadBlogPosts } from "../services/blogApi.js";
+import { getCanonicalPath } from "../utils/canonicalPaths.js";
 
 function plainText(html) {
   return String(html || "")
@@ -31,6 +32,8 @@ function postsExcept(posts, slug) {
 
 function BlogPost() {
   const { slug } = useParams();
+  const location = useLocation();
+  const canonicalPath = getCanonicalPath(location.pathname);
   const cachedPosts = getCachedBlogPosts() || [];
   const cachedPost = cachedPosts.find((post) => post.slug === slug) || null;
 
@@ -46,7 +49,7 @@ function BlogPost() {
     : fetchedRelated;
 
   useEffect(() => {
-    if (cachedPost) return;
+    if (canonicalPath !== location.pathname || cachedPost) return;
 
     let cancelled = false;
     setLoading(true);
@@ -76,7 +79,20 @@ function BlogPost() {
     return () => {
       cancelled = true;
     };
-  }, [slug, cachedPost]);
+  }, [slug, cachedPost, canonicalPath, location.pathname]);
+
+  if (canonicalPath !== location.pathname) {
+    return (
+      <Navigate
+        replace
+        to={{
+          pathname: canonicalPath,
+          search: location.search,
+          hash: location.hash,
+        }}
+      />
+    );
+  }
 
   if (loading && !post) {
     return <Loader />;
