@@ -16149,7 +16149,9 @@ html body .ewdPage .homeFAQ h2 *,
 html body .shopPage .homeFAQ h2,
 html body .shopPage .homeFAQ h2 *,
 html body .googleAdsPage .homeFAQ h2,
-html body .googleAdsPage .homeFAQ h2 * {
+html body .googleAdsPage .homeFAQ h2 *,
+html body .metaAdsPage .homeFAQ h2,
+html body .metaAdsPage .homeFAQ h2 * {
   font-family: "Signate", sans-serif;
   font-size: clamp(28px, 2.4vw, 36px) !important;
   line-height: 110% !important;
@@ -16171,7 +16173,9 @@ html body .ewdPage .homeFAQ .faqQuestion *,
 html body .shopPage .homeFAQ .faqQuestion,
 html body .shopPage .homeFAQ .faqQuestion *,
 html body .googleAdsPage .homeFAQ .faqQuestion,
-html body .googleAdsPage .homeFAQ .faqQuestion * {
+html body .googleAdsPage .homeFAQ .faqQuestion *,
+html body .metaAdsPage .homeFAQ .faqQuestion,
+html body .metaAdsPage .homeFAQ .faqQuestion * {
   font-family: "Signate", sans-serif;
   font-size: 2.014vw !important;
 }
@@ -16180,7 +16184,8 @@ html body .d2cPage .homeFAQ,
 html body .ecomPage .homeFAQ,
 html body .ewdPage .homeFAQ,
 html body .shopPage .homeFAQ,
-html body .googleAdsPage .homeFAQ {
+html body .googleAdsPage .homeFAQ,
+html body .metaAdsPage .homeFAQ {
   padding: 4.5vw 4vw 6vw;
 }
 
@@ -16209,7 +16214,9 @@ html body .googleAdsPage .homeFAQ {
   html body .shopPage .homeFAQ h2,
   html body .shopPage .homeFAQ h2 *,
   html body .googleAdsPage .homeFAQ h2,
-  html body .googleAdsPage .homeFAQ h2 * {
+  html body .googleAdsPage .homeFAQ h2 *,
+  html body .metaAdsPage .homeFAQ h2,
+  html body .metaAdsPage .homeFAQ h2 * {
     font-size: 26px !important;
     line-height: 110% !important;
     width: 100% !important;
@@ -16239,7 +16246,9 @@ html body .googleAdsPage .homeFAQ {
   html body .shopPage .homeFAQ .faqQuestion,
   html body .shopPage .homeFAQ .faqQuestion *,
   html body .googleAdsPage .homeFAQ .faqQuestion,
-  html body .googleAdsPage .homeFAQ .faqQuestion * {
+  html body .googleAdsPage .homeFAQ .faqQuestion *,
+  html body .metaAdsPage .homeFAQ .faqQuestion,
+  html body .metaAdsPage .homeFAQ .faqQuestion * {
     font-size: 22px !important;
   }
 
@@ -16247,7 +16256,8 @@ html body .googleAdsPage .homeFAQ {
   html body .ecomPage .homeFAQ,
   html body .ewdPage .homeFAQ,
   html body .shopPage .homeFAQ,
-  html body .googleAdsPage .homeFAQ {
+  html body .googleAdsPage .homeFAQ,
+  html body .metaAdsPage .homeFAQ {
     padding: 48px 20px 64px;
   }
 }
@@ -16617,7 +16627,11 @@ html body .googleAdsPage .homeFAQ {
 .metaServicesList p,
 .metaAgencyRail p,
 .metaCreativeShowcase p,
-.metaTrackingFlow p {
+.metaTrackingFlow p,
+.metaIndiaGrid p,
+.metaOwnershipGrid p,
+.metaAuditInner p,
+.metaCategoryGrid p {
   color: var(--meta-text);
   font-size: clamp(0.95rem, 1.05vw, 1.05rem);
   line-height: 1.65;
@@ -16729,8 +16743,34 @@ html body .googleAdsPage .homeFAQ {
 }
 
 .metaServicesVisual {
+  position: relative;
   max-width: 14.5rem;
   background: transparent;
+}
+
+.metaCreativeFrame {
+  position: relative;
+}
+
+.metaImageSize {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 6;
+  padding: 0.16rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(18, 14, 14, 0.8);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.metaFeedCard .metaImageSize {
+  top: 4.35rem;
 }
 
 .metaServicesVisual img {
@@ -17019,6 +17059,208 @@ html body .googleAdsPage .homeFAQ {
   color: rgba(255, 255, 255, 0.82);
 }
 
+.metaIndiaSection,
+.metaOwnershipSection,
+.metaCategorySection {
+  padding: 4.6rem 0;
+}
+
+.metaIndiaSection {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(237, 88, 223, 0.12), transparent 24%),
+    linear-gradient(180deg, #fff8f3 0%, #fff 100%);
+}
+
+.metaOwnershipSection {
+  background: #fff;
+}
+
+.metaOwnershipSection .metaSectionIntro,
+.metaCategorySection .metaSectionIntro {
+  max-width: 54rem;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.metaOwnershipSection .metaSectionIntro h2,
+.metaCategorySection .metaSectionIntro h2,
+.metaOwnershipSection .metaSectionIntro p,
+.metaCategorySection .metaSectionIntro p {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.metaCategorySection {
+  background: var(--meta-peach);
+}
+
+.metaPlanMark {
+  display: grid;
+  width: 2.7rem;
+  height: 2.7rem;
+  margin-bottom: 1rem;
+  place-items: center;
+  border-radius: 0.9rem;
+  background: var(--meta-yellow);
+  color: var(--meta-ink);
+}
+
+.metaPlanMark svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.metaIndiaGrid,
+.metaOwnershipGrid,
+.metaCategoryGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.metaIndiaGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.metaIndiaGrid article,
+.metaOwnershipGrid article,
+.metaCategoryGrid article {
+  padding: 1.45rem 1.4rem 1.5rem;
+  border: 1px solid rgba(45, 35, 35, 0.08);
+  border-radius: 1.35rem;
+  background: #fff;
+}
+
+.metaIndiaGrid article:nth-child(1) {
+  background: var(--meta-ink);
+  color: #fff;
+}
+
+.metaIndiaGrid article:nth-child(1) h3,
+.metaIndiaGrid article:nth-child(1) p {
+  color: #fff;
+}
+
+.metaIndiaGrid article:nth-child(1) p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.metaIndiaGrid article:nth-child(2) {
+  background: var(--meta-yellow);
+}
+
+.metaIndiaGrid article:nth-child(3) {
+  background: #fff;
+}
+
+.metaIndiaGrid article:nth-child(4) {
+  background: #f3e9ff;
+}
+
+.metaIndiaGrid h3,
+.metaOwnershipGrid h3,
+.metaCategoryGrid h3 {
+  margin-bottom: 0.55rem;
+}
+
+.metaIndiaGrid .metaAdsInlineLink {
+  margin-top: 1rem;
+  color: var(--meta-ink);
+}
+
+.metaOwnershipGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metaOwnershipGrid article:nth-child(2) {
+  background: var(--meta-peach);
+}
+
+.metaOwnershipGrid article:nth-child(3) {
+  background: var(--meta-purple);
+  color: #fff;
+}
+
+.metaOwnershipGrid article:nth-child(3) h3,
+.metaOwnershipGrid article:nth-child(3) p,
+.metaOwnershipGrid article:nth-child(3) .metaPlanMark {
+  color: #fff;
+}
+
+.metaOwnershipGrid article:nth-child(3) p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.metaOwnershipGrid article:nth-child(3) .metaPlanMark {
+  background: var(--meta-yellow);
+  color: var(--meta-ink);
+}
+
+.metaAuditSection {
+  padding: 4.4rem 0;
+  background:
+    radial-gradient(circle at 12% 80%, rgba(255, 215, 3, 0.16), transparent 24%),
+    linear-gradient(135deg, #22181c 0%, #2d2323 52%, #3a2468 100%);
+  color: #fff;
+}
+
+.metaAuditInner {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metaAuditInner > div {
+  max-width: 44rem;
+}
+
+.metaAuditInner p {
+  margin-top: 0.95rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.metaAuditInner .metaAdsButton {
+  flex: 0 0 auto;
+}
+
+.metaCategoryGrid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.metaCategoryGrid article {
+  grid-column: span 2;
+}
+
+.metaCategoryGrid article:nth-child(4),
+.metaCategoryGrid article:nth-child(5) {
+  grid-column: span 3;
+}
+
+.metaCategoryGrid article:nth-child(2),
+.metaCategoryGrid article:nth-child(5) {
+  background: #fff;
+}
+
+.metaCategoryGrid article:nth-child(3) {
+  background: #f3e9ff;
+}
+
+.metaAdsPage .d2cStories {
+  padding-top: 4.6rem;
+  padding-bottom: 4.6rem;
+}
+
+.metaAdsPage .d2cStories h2,
+.metaAdsPage .d2cStories h2 * {
+  width: min(46rem, 100%);
+  font-family: "Signate", "Poppins", sans-serif;
+  font-size: clamp(2rem, 3.3vw, 3.35rem);
+  line-height: 1.1;
+  text-align: center;
+}
+
 .metaAdsPage.metaRevealReady [data-meta-reveal] {
   opacity: 0;
   transform: translateY(1.1rem);
@@ -17047,8 +17289,23 @@ html body .googleAdsPage .homeFAQ {
   .metaTrackingLayout,
   .metaTargetingHead,
   .metaTargetingItem,
-  .metaTargetingItem.isReverse {
+  .metaTargetingItem.isReverse,
+  .metaIndiaGrid,
+  .metaOwnershipGrid,
+  .metaCategoryGrid {
     grid-template-columns: 1fr;
+  }
+
+  .metaCategoryGrid article,
+  .metaCategoryGrid article:nth-child(4),
+  .metaCategoryGrid article:nth-child(5) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .metaAuditInner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .metaTargetingItem.isReverse .metaTargetingMedia {
@@ -17097,7 +17354,12 @@ html body .googleAdsPage .homeFAQ {
   .metaServicesLayout,
   .metaAgencyLayout,
   .metaCreativeSection .container,
-  .metaTrackingLayout {
+  .metaTrackingLayout,
+  .metaIndiaSection .container,
+  .metaOwnershipSection .container,
+  .metaAuditInner,
+  .metaCategorySection .container,
+  .metaAdsPage .d2cStories {
     padding-right: 1.2rem;
     padding-left: 1.2rem;
   }
@@ -17111,7 +17373,12 @@ html body .googleAdsPage .homeFAQ {
   .metaServicesSection,
   .metaAgencySection,
   .metaCreativeSection,
-  .metaTrackingSection {
+  .metaTrackingSection,
+  .metaIndiaSection,
+  .metaOwnershipSection,
+  .metaCategorySection,
+  .metaAuditSection,
+  .metaAdsPage .d2cStories {
     padding: 3.2rem 0;
   }
 
@@ -17122,11 +17389,7 @@ html body .googleAdsPage .homeFAQ {
   }
 
   .metaServicesVisual {
-    max-width: 13.5rem;
-  }
-
-  .metaServicesVisual img {
-    height: 18rem;
+    display: none;
   }
 
   .metaCreativeShowcase {
@@ -17185,6 +17448,9 @@ html body .googleAdsPage .homeFAQ {
   .metaPhone,
   .metaAdsButton,
   .metaServicesList article,
+  .metaIndiaGrid article,
+  .metaOwnershipGrid article,
+  .metaCategoryGrid article,
   .metaAdsPage.metaRevealReady [data-meta-reveal],
   .metaAdsPage.metaRevealReady [data-meta-reveal].isVisible {
     animation: none;

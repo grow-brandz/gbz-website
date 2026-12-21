@@ -218,14 +218,14 @@ export function StoryShowcase() {
   );
 }
 
-function GrowthStories() {
+function GrowthStories({
+  title = "Explore our D2C growth stories",
+  lead = "A closer look at how we help D2C brands turn performance marketing into measurable business outcomes.",
+}) {
   return (
     <section className="container d2cStories" id="growth-stories">
-      <h2>Explore our D2C growth stories</h2>
-      <p className="d2cLead">
-        A closer look at how we help D2C brands turn performance marketing
-        into measurable business outcomes.
-      </p>
+      <h2>{title}</h2>
+      {lead ? <p className="d2cLead">{lead}</p> : null}
       <StoryShowcase />
     </section>
   );

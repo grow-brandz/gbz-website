@@ -2,7 +2,13 @@ import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import ContactFormModal from "../components/contactFormModal";
+import Divider from "../components/divider";
+import GrowthStories from "../components/GrowthStories";
+import JaferSection from "../components/JaferSection";
 import { PageSeo } from "../components/PageSeo";
+import ServiceFaq from "../components/ServiceFaq";
+import { useSsrPageData } from "../hooks/useSsrPageData";
+import { getHomeData } from "../services/api";
 import facebookJewellery from "../assets/img/meta/bangles-display.jpg";
 import reelsShopping from "../assets/img/meta/online-bags.jpg";
 import storiesLifestyle from "../assets/img/meta/stories-phone.jpg";
@@ -93,6 +99,105 @@ function ServiceIcon({ name }) {
       <path d="M10 19V5.5" />
       <path d="M16 19v-6.5" />
       <path d="M3 19h18" />
+    </MetaIcon>
+  );
+}
+
+function PlanIcon({ name }) {
+  if (name === "whatsapp") {
+    return (
+      <MetaIcon>
+        <path d="M5.2 18.4 4 20.6l2.4-.8A8 8 0 1 0 5.2 18.4z" />
+        <path d="M9 10.2c.4 1.6 2.2 3.4 3.8 3.8" />
+      </MetaIcon>
+    );
+  }
+  if (name === "regional") {
+    return (
+      <MetaIcon>
+        <circle cx="12" cy="12" r="8" />
+        <path d="M4 12h16" />
+        <path d="M12 4c2.2 2.4 3.3 5.1 3.3 8s-1.1 5.6-3.3 8c-2.2-2.4-3.3-5.1-3.3-8S9.8 6.4 12 4z" />
+      </MetaIcon>
+    );
+  }
+  if (name === "festive") {
+    return (
+      <MetaIcon>
+        <rect x="4" y="5.2" width="16" height="14.4" rx="2" />
+        <path d="M4 9.4h16" />
+        <path d="M8.2 3.6v3.2M15.8 3.6v3.2" />
+      </MetaIcon>
+    );
+  }
+  if (name === "owner") {
+    return (
+      <MetaIcon>
+        <circle cx="12" cy="8" r="3.1" />
+        <path d="M5.4 19c.7-3.2 3.1-4.8 6.6-4.8s5.9 1.6 6.6 4.8" />
+      </MetaIcon>
+    );
+  }
+  if (name === "data") {
+    return (
+      <MetaIcon>
+        <path d="M12 3.6 19 6.4v5.4c0 4.1-2.8 6.8-7 8.4-4.2-1.6-7-4.3-7-8.4V6.4L12 3.6z" />
+        <path d="M9.2 12.1 11.2 14l3.8-4" />
+      </MetaIcon>
+    );
+  }
+  if (name === "view") {
+    return (
+      <MetaIcon>
+        <path d="M3.4 12s3.2-5.4 8.6-5.4S20.6 12 20.6 12s-3.2 5.4-8.6 5.4S3.4 12 3.4 12z" />
+        <circle cx="12" cy="12" r="2.3" />
+      </MetaIcon>
+    );
+  }
+  if (name === "fmcg") {
+    return (
+      <MetaIcon>
+        <path d="M4.4 8.2 12 4.4l7.6 3.8v7.6L12 19.6 4.4 15.8V8.2z" />
+        <path d="M12 12.2V19.6M4.4 8.2 12 12.2l7.6-4" />
+      </MetaIcon>
+    );
+  }
+  if (name === "food") {
+    return (
+      <MetaIcon>
+        <path d="M7 4.2v7.2c0 1.4 1.1 2.4 2.4 2.4V20" />
+        <path d="M9.4 4.2v5.2" />
+        <path d="M16.6 4.2c1.8 1.8 1.8 5.4 0 7.2V20" />
+      </MetaIcon>
+    );
+  }
+  if (name === "health") {
+    return (
+      <MetaIcon>
+        <path d="M12 19.4S5 14.8 5 10.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.2c0 4.6-7 9.2-7 9.2z" />
+      </MetaIcon>
+    );
+  }
+  if (name === "fashion") {
+    return (
+      <MetaIcon>
+        <path d="M8.2 5.2 12 7.4l3.8-2.2 3.4 2.4-2 2.2v9.4H6.8V9.8L4.8 7.6z" />
+      </MetaIcon>
+    );
+  }
+  if (name === "lifestyle") {
+    return (
+      <MetaIcon>
+        <path d="M5 10.2h14v8.4H5z" />
+        <path d="M8.2 10.2V8.4A3.8 3.8 0 0 1 12 4.6a3.8 3.8 0 0 1 3.8 3.8v1.8" />
+        <path d="M12 10.2v8.4" />
+      </MetaIcon>
+    );
+  }
+  return (
+    <MetaIcon>
+      <rect x="7" y="3" width="10" height="18" rx="2.4" />
+      <path d="M10.6 9.8 15.2 12.6 10.6 15.4z" />
     </MetaIcon>
   );
 }
@@ -243,6 +348,175 @@ const trackingSteps = [
   },
 ];
 
+const indiaPlans = [
+  {
+    icon: "reels",
+    title: "Reels and Stories first",
+    text: "Ads are made in vertical video for Reels and Stories, so they fit the way people scroll on a phone.",
+  },
+  {
+    icon: "whatsapp",
+    title: "Click-to-WhatsApp for quick questions",
+    text: "Shoppers can tap an ad and start a WhatsApp chat to ask about size, price, or delivery. This connects to our D2C WhatsApp marketing.",
+    link: {
+      to: "/d2c-whatsapp-marketing",
+      label: "Explore WhatsApp marketing",
+    },
+  },
+  {
+    icon: "regional",
+    title: "Regional language ads",
+    text: "Ads in Hindi, Tamil, and other regional languages reach shoppers in Tier 2 and Tier 3 cities, where much of D2C growth is coming from.",
+  },
+  {
+    icon: "festive",
+    title: "Festive peaks planned early",
+    text: "Diwali and big sale days bring more competition for the same shoppers, so ads, offers, and budgets are prepared well before the rush.",
+  },
+];
+
+const ownershipPoints = [
+  {
+    icon: "owner",
+    title: "Your business portfolio is in your name",
+    text: "Your Meta Business portfolio, ad account, and Pixel are set up under your business. GrowBrandz is added as a partner with your approval, so you stay the owner.",
+  },
+  {
+    icon: "data",
+    title: "Your audiences and data stay with you",
+    text: "Customer lists, custom audiences, and ad history belong to you, so you could hand the account to anyone and lose nothing.",
+  },
+  {
+    icon: "view",
+    title: "You see every ad and every rupee",
+    text: "You get view access to Ads Manager and a clear report, so you can check what is running and what it costs at any time.",
+  },
+];
+
+const d2cCategories = [
+  {
+    icon: "fmcg",
+    title: "FMCG & Consumer Brands",
+    text: "Bundles and refill reminders work well in catalogue ads and retargeting for products that people buy again and again.",
+  },
+  {
+    icon: "food",
+    title: "Food & Beverage",
+    text: "Short taste, recipe, and unboxing videos show the product in use, and festive offers are planned early.",
+  },
+  {
+    icon: "health",
+    title: "Health & Wellness",
+    text: "Meta has strict rules on health claims and before-and-after images, so ads are written to follow them.",
+  },
+  {
+    icon: "fashion",
+    title: "Fashion & Apparel",
+    text: "Try-on videos, styling Reels, and catalogue ads by size and colour help shoppers picture the product.",
+  },
+  {
+    icon: "lifestyle",
+    title: "Lifestyle & Consumer Products",
+    text: "Gifting and everyday-use creative, with collection ads that let shoppers browse several products at once.",
+  },
+];
+
+const faqItems = [
+  {
+    question: "Is a Facebook ads agency the same as a Meta ads agency?",
+    answer:
+      "Yes, they do the same job. Meta is the company that owns Facebook and Instagram, and its ads run on both from one platform. A Meta advertising agency, a Facebook ads agency, and Facebook advertising agencies or companies all describe the same work, and Instagram ads sit in the same account.",
+  },
+  {
+    question: "How much should D2C brands spend on Meta ads?",
+    answer:
+      "Spend enough to get steady purchases, because Meta's system learns best with around 50 orders a week. Multiply the orders you want by what you can pay for one order. For example, if you can pay ₹300 per order and want 200 orders a month, a budget near ₹60,000 a month is a sensible start.",
+  },
+  {
+    question: "Why does my Meta ROAS not match my store sales?",
+    answer:
+      "Meta's ROAS only counts what Meta can see and credits to its own ads, so it often differs from your store's real sales. The gap comes from attribution windows, missing tracking, and sales that came through other channels. We compare both sets of numbers and decide using your store's own sales.",
+  },
+  {
+    question: "How many different ads does my store need each month?",
+    answer:
+      "Aim for different ideas, not more copies of one idea. Meta groups near-identical ads together, so a new crop or headline counts as the same ad. A handful of fresh concepts each month, each aimed at a different type of buyer, works better than many small variations.",
+  },
+  {
+    question: "How long do Meta ads take to work?",
+    answer:
+      "Most D2C accounts need a few weeks of testing before results settle, because Meta needs time and orders to learn. Early signs often show in the first couple of weeks, and steady results usually follow after one to two months.",
+  },
+  {
+    question: "Who owns my Meta ad account?",
+    answer:
+      "You own it, because your Meta Business portfolio, ad account, and Pixel are set up under your business. GrowBrandz is added as a partner with your approval, and you can remove access at any time and keep your data.",
+  },
+  {
+    question: "How do I choose the best Facebook ads agency for D2C?",
+    answer:
+      "Look for a Facebook ads agency that works with D2C brands, makes its own creative, shows real results from stores like yours, and lets you own your ad account. The best Facebook ads agency for you is one that explains how it uses Advantage+ and creative testing in plain words.",
+  },
+  {
+    question: "Can you run Meta ads and Google Ads together for my store?",
+    answer:
+      "Yes, they work well together, because Meta ads find new buyers by showing them your product, while Google ads catch people who are already searching for it. Running both from one plan lets your budget move to whichever is paying back.",
+  },
+];
+
+const META_IMAGE_HOSTS =
+  ".metaFeedCard, .metaPhone, .metaStoryPhone, .metaStoryStill, .metaTargetingMedia, .metaServicesVisual, .metaAgencyVisual, .metaCreativeFrame, .metaTrackingVisual";
+
+function useMetaImageSizes() {
+  useEffect(() => {
+    const page = document.querySelector(".metaAdsPage");
+    if (!page) return undefined;
+
+    const images = Array.from(
+      page.querySelectorAll(
+        ".metaAdsHero img, .metaTargetingMedia img, .metaServicesVisual img, .metaAgencyVisual img, .metaCreativeFrame img, .metaTrackingVisual img"
+      )
+    );
+
+    const place = (img) => {
+      if (!img.naturalWidth) return;
+      const host = img.closest(META_IMAGE_HOSTS) || img.parentElement;
+      if (!host) return;
+      if (getComputedStyle(host).position === "static") {
+        host.style.position = "relative";
+      }
+
+      let label = host.querySelector(
+        `:scope > .metaImageSize[data-for="${img.alt}"]`
+      );
+      if (!label) {
+        label = document.createElement("span");
+        label.className = "metaImageSize";
+        label.dataset.for = img.alt;
+        host.appendChild(label);
+      }
+
+      label.textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
+      if (host.classList.contains("metaTrackingVisual")) {
+        label.style.top = `${img.offsetTop + 8}px`;
+        label.style.left = `${img.offsetLeft + 8}px`;
+        label.style.right = "auto";
+      }
+    };
+
+    const onLoad = (event) => place(event.currentTarget);
+    images.forEach((img) => {
+      if (img.complete) place(img);
+      else img.addEventListener("load", onLoad);
+    });
+
+    return () => {
+      images.forEach((img) => img.removeEventListener("load", onLoad));
+      page.querySelectorAll(".metaImageSize").forEach((node) => node.remove());
+    };
+  }, []);
+}
+
 function useMetaReveal() {
   useEffect(() => {
     const nodes = Array.from(
@@ -280,7 +554,10 @@ function useMetaReveal() {
 
 function MetaAdsAgency() {
   const [formOpen, setFormOpen] = useState(false);
+  const homeData = useSsrPageData("/", getHomeData);
+  const story = homeData?.our_story;
   useMetaReveal();
+  useMetaImageSizes();
 
   return (
     <>
@@ -311,6 +588,20 @@ function MetaAdsAgency() {
               "https://growbrandz.com/",
               "https://www.instagram.com/grow_brandz/",
             ],
+          })}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqItems.map((item) => ({
+              "@type": "Question",
+              name: item.question,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: item.answer,
+              },
+            })),
           })}
         </script>
       </Helmet>
@@ -616,6 +907,124 @@ function MetaAdsAgency() {
             </ol>
           </div>
         </section>
+
+        <section className="metaIndiaSection" data-meta-reveal>
+          <div className="container">
+            <div className="metaSectionIntro">
+              <h2>Meta ads that fit how India shops</h2>
+              <p>
+                Meta ads work differently for Indian D2C brands, so the plan is
+                built around how your buyers actually shop.
+              </p>
+            </div>
+            <div className="metaIndiaGrid">
+              {indiaPlans.map((item) => (
+                <article key={item.title}>
+                  <span className="metaPlanMark">
+                    <PlanIcon name={item.icon} />
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  {item.link ? (
+                    <Link className="metaAdsInlineLink" to={item.link.to}>
+                      {item.link.label} <span aria-hidden="true">↗</span>
+                    </Link>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="metaOwnershipSection" data-meta-reveal>
+          <div className="container">
+            <div className="metaSectionIntro">
+              <h2>Your ad account stays yours, always</h2>
+              <p>
+                Some agencies run ads from their own accounts, which can leave
+                you with no history when you part ways. Here is how it works at
+                GrowBrandz.
+              </p>
+            </div>
+            <div className="metaOwnershipGrid">
+              {ownershipPoints.map((item) => (
+                <article key={item.title}>
+                  <span className="metaPlanMark">
+                    <PlanIcon name={item.icon} />
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="metaAuditSection" data-meta-reveal>
+          <div className="container metaAuditInner">
+            <div>
+              <h2>See what is holding your Meta ads back</h2>
+              <p>
+                Share your store link and a screenshot of your last month in
+                Ads Manager. We will check your tracking, creative mix, and
+                account setup, and tell you the first three things to fix.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="metaAdsButton"
+              onClick={() => setFormOpen(true)}
+            >
+              Get my free audit <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <section className="metaCategorySection" data-meta-reveal>
+          <div className="container">
+            <div className="metaSectionIntro">
+              <h2>How Meta ads change for each D2C category</h2>
+              <p>
+                Buyers in each category respond to different ads, so creative
+                and campaigns are planned around yours.
+              </p>
+            </div>
+            <div className="metaCategoryGrid">
+              {d2cCategories.map((category) => (
+                <article key={category.title}>
+                  <span className="metaPlanMark">
+                    <PlanIcon name={category.icon} />
+                  </span>
+                  <h3>{category.title}</h3>
+                  <p>{category.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <GrowthStories title="Explore our growth stories" lead="" />
+
+        <Divider
+          bgColor="#FFD703"
+          fillColor="#FFF2EC"
+          boxStroke="#000000"
+          gridStroke="#FFFFFF"
+        />
+
+        <JaferSection story={story} onBook={() => setFormOpen(true)} />
+
+        <Divider
+          bgColor="#EC4899"
+          fillColor="#FFD703"
+          boxStroke="#000000"
+          gridStroke="#000000"
+        />
+
+        <ServiceFaq
+          title="Meta ads questions D2C founders ask"
+          items={faqItems}
+        />
       </main>
 
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
