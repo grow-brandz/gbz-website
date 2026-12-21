@@ -18,10 +18,18 @@ const app = (
   </HelmetProvider>
 );
 
-await preloadRoute(window.location.pathname);
-
-if (container.hasChildNodes()) {
-  hydrateRoot(container, app);
-} else {
-  createRoot(container).render(app);
+function mountApp() {
+  if (container.hasChildNodes()) {
+    hydrateRoot(container, app);
+  } else {
+    createRoot(container).render(app);
+  }
 }
+
+// Promise chain avoids a production circular deadlock: the entry chunk exports
+// shared bindings that route chunks import, so top-level await never finishes.
+preloadRoute(window.location.pathname)
+  .catch((error) => {
+    console.error(error);
+  })
+  .then(mountApp);
