@@ -1,11 +1,6 @@
 import { Link } from "react-router-dom";
 import LottieLoop from "../components/lottiecomp";
 import Divider from "../components/divider";
-import Hero from "../assets/lotties/processHero.json";
-import PContent1 from "../assets/lotties/processcontentfloat1.json";
-import PContent2 from "../assets/lotties/processcontentfloat2.json";
-import Content1 from "../assets/lotties/sadprocess.json";
-import Content2 from "../assets/lotties/happyprocess.json";
 import { getOurProcessData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
 import { PageSeo } from "../components/PageSeo";
@@ -89,7 +84,10 @@ const remainingText =
             {pageData?.banner?.paragraph ||
               "We combine a proven ecommerce strategy framework, a practical growth marketing framework, and a structured D2C scaling process designed for long term results."}
           </p>
-          <LottieLoop animationData={Hero} className="commonHeroFloat processHeroFloat" />
+          <LottieLoop
+            src={() => import("../assets/lotties/process-hero.json")}
+            className="commonHeroFloat processHeroFloat"
+          />
         </section>
         <Divider
           bgColor="#6842EF"
@@ -124,7 +122,7 @@ const remainingText =
             <div className="line">
               {pageData?.our_process?.paragraph?.[1]?.paragraph}
               <LottieLoop
-                animationData={PContent1}
+                src={() => import("../assets/lotties/process-content-float-1.json")}
                 className="processContent1"
               />
             </div>
@@ -132,7 +130,7 @@ const remainingText =
             <div className="line">
               {pageData?.our_process?.paragraph?.[2]?.paragraph}
               <LottieLoop
-                animationData={PContent2}
+                src={() => import("../assets/lotties/process-content-float-2.json")}
                 className="processContent2"
               />
             </div>
@@ -258,7 +256,7 @@ const remainingText =
         </svg>
 
         <LottieLoop
-          animationData={Content1}
+          src={() => import("../assets/lotties/sad-process.json")}
           className="theyVSusLottie LottieThey"
         />
       </div>
@@ -303,7 +301,7 @@ const remainingText =
         </svg>
 
         <LottieLoop
-          animationData={Content2}
+          src={() => import("../assets/lotties/happy-process.json")}
           className="theyVSusLottie LottieUs"
         />
       </div>

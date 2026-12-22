@@ -2,7 +2,6 @@ import { useState } from "react";
 import { getBookACallData } from "../services/api";
 import LottieLoop from "../components/lottiecomp";
 import ContactFormModal from "../components/contactFormModal";
-import Hero from "../assets/lotties/contactHero.json";
 import { useSsrPageData } from "../hooks/useSsrPageData";
 import { PageSeo } from "../components/PageSeo";
 
@@ -59,7 +58,7 @@ function Contact() {
           </button>
 
           <LottieLoop
-            animationData={Hero}
+            src={() => import("../assets/lotties/contact-hero.json")}
             className="commonHeroFloat contactHeroFloat"
           />
         </section>

@@ -60,7 +60,7 @@ async function createDevServer() {
         await vite.ssrLoadModule("/src/entry-server.jsx");
 
       const initialData = await getServerData(url);
-      const { html, helmet } = await render(url, initialData);
+      const { html, helmet, status } = await render(url, initialData);
 
       const documentHtml = injectDocument(template, {
         html,
@@ -70,7 +70,7 @@ async function createDevServer() {
       });
 
       res
-        .status(200)
+        .status(status || 200)
         .set({ "Content-Type": "text/html" })
         .end(documentHtml);
     } catch (error) {
@@ -108,7 +108,7 @@ async function createProdServer() {
     try {
       const url = req.originalUrl;
       const initialData = await getServerData(url);
-      const { html, helmet } = await render(url, initialData);
+      const { html, helmet, status } = await render(url, initialData);
 
       const documentHtml = injectDocument(template, {
         html,
@@ -118,7 +118,7 @@ async function createProdServer() {
       });
 
       res
-        .status(200)
+        .status(status || 200)
         .set({ "Content-Type": "text/html" })
         .end(documentHtml);
     } catch (error) {

@@ -3,27 +3,6 @@ import { useState, useEffect, useRef } from "react";
 import { Helmet } from "react-helmet-async";
 import useCardStack from "../components/cardstack";
 import Divider from "../components/divider";
-import herofloat1 from "../assets/lotties/homehero1.json";
-import herofloat2 from "../assets/lotties/homehero2.json";
-import about1 from "../assets/lotties/homeabout2.json";
-import MI1 from "../assets/lotties/mi1.json";
-import MI2 from "../assets/lotties/mi2.json";
-import SD1 from "../assets/lotties/sd1.json";
-import SD2 from "../assets/lotties/sd2.json";
-import SEO1 from "../assets/lotties/seo1.json";
-import SEO2 from "../assets/lotties/seo2.json";
-import PM1 from "../assets/lotties/pm1.json";
-import PM2 from "../assets/lotties/pm2.json";
-import SMM1 from "../assets/lotties/smm1.json";
-import SMM2 from "../assets/lotties/smm2.json";
-import EWC1 from "../assets/lotties/ewc1.json";
-import EWC2 from "../assets/lotties/ewc2.json";
-import HF1 from "../assets/lotties/homeframework1.json";
-import HFM1 from "../assets/lotties/homeframeworkmain1.json";
-import HFM2 from "../assets/lotties/homeframework2.json";
-import HFM3 from "../assets/lotties/homeframework3.json";
-import HWHY1 from "../assets/lotties/homewhy1.json";
-import Arrow from "../assets/lotties/right-arrow.json";
 import LottieLoop from "../components/lottiecomp";
 import Loader from "../components/loader";
 import { getHomeData } from "../services/api";
@@ -587,11 +566,11 @@ function Home() {
           </Link>
 
           <LottieLoop
-            animationData={herofloat1}
+            src={() => import("../assets/lotties/home-hero-1.json")}
             className="heroFloat heroFloat1"
           />
           <LottieLoop
-            animationData={herofloat2}
+            src={() => import("../assets/lotties/home-hero-2.json")}
             className="heroFloat heroFloat2"
           />
           <img
@@ -645,7 +624,7 @@ function Home() {
           />
 
           <LottieLoop
-            animationData={about1}
+            src={() => import("../assets/lotties/home-about-2.json")}
             className="homeAboutMain"
           />
 
@@ -694,12 +673,36 @@ function Home() {
 
             {homeData?.services_list?.services_list?.map((service, index) => {
               const animations = [
-                { one: MI1, two: MI2, className: "listOne" },
-                { one: SD1, two: SD2, className: "listTwo" },
-                { one: SEO1, two: SEO2, className: "listThree" },
-                { one: PM1, two: PM2, className: "listFour" },
-                { one: SMM1, two: SMM2, className: "listFive" },
-                { one: EWC1, two: EWC2, className: "listSix" },
+                {
+                  one: () => import("../assets/lotties/mi-1.json"),
+                  two: () => import("../assets/lotties/mi-2.json"),
+                  className: "listOne",
+                },
+                {
+                  one: () => import("../assets/lotties/sd-1.json"),
+                  two: () => import("../assets/lotties/sd-2.json"),
+                  className: "listTwo",
+                },
+                {
+                  one: () => import("../assets/lotties/seo-1.json"),
+                  two: () => import("../assets/lotties/seo-2.json"),
+                  className: "listThree",
+                },
+                {
+                  one: () => import("../assets/lotties/pm-1.json"),
+                  two: () => import("../assets/lotties/pm-2.json"),
+                  className: "listFour",
+                },
+                {
+                  one: () => import("../assets/lotties/smm-1.json"),
+                  two: () => import("../assets/lotties/smm-2.json"),
+                  className: "listFive",
+                },
+                {
+                  one: () => import("../assets/lotties/ewc-1.json"),
+                  two: () => import("../assets/lotties/ewc-2.json"),
+                  className: "listSix",
+                },
               ];
 
               const animation = animations[index];
@@ -710,7 +713,7 @@ function Home() {
                   className={`list ${animation?.className}`}
                 >
                   <LottieLoop
-                    animationData={animation?.one}
+                    src={animation?.one}
                     className="listLottie One"
                   />
 
@@ -719,7 +722,7 @@ function Home() {
                   </Link>
 
                   <LottieLoop
-                    animationData={animation?.two}
+                    src={animation?.two}
                     className="listLottie Two"
                   />
                 </h3>
@@ -745,7 +748,10 @@ function Home() {
         <section className="container homeFrameWork" ref={frameworkRef}>
           <h2>
             Frameworks <br /> powering
-            <LottieLoop animationData={HF1} className="headingDec" />
+            <LottieLoop
+              src={() => import("../assets/lotties/home-framework-1.json")}
+              className="headingDec"
+            />
             our
             <div className="word">
               <span className="word-text">approach:</span>
@@ -775,8 +781,12 @@ function Home() {
                   }`}
               >
                 <LottieLoop
-                  animationData={
-                    index === 0 ? HFM1 : index === 1 ? HFM2 : HFM3
+                  src={
+                    index === 0
+                      ? () => import("../assets/lotties/home-framework-main-1.json")
+                      : index === 1
+                        ? () => import("../assets/lotties/home-framework-2.json")
+                        : () => import("../assets/lotties/home-framework-3.json")
                   }
                   className="folderCardLottie"
                 />
@@ -799,7 +809,11 @@ function Home() {
         {/* Why Us */}
         <section className="container homeWhy" ref={whyRef}>
           <h2>
-            Why <LottieLoop animationData={HWHY1} className="headingDec" />
+            Why{" "}
+            <LottieLoop
+              src={() => import("../assets/lotties/home-why-1.json")}
+              className="headingDec"
+            />
             Choose
             <div className="word">
               <span className="word-text">Growbrandz</span>
@@ -947,7 +961,10 @@ function Home() {
                 />
               </a>
 
-              <LottieLoop animationData={Arrow} className="homeceoFloat2" />
+              <LottieLoop
+                src={() => import("../assets/lotties/right-arrow.json")}
+                className="homeceoFloat2"
+              />
             </div>
 
             <div className="contentSide">

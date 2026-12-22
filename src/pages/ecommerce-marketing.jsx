@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import LottieLoop from "../components/lottiecomp";
 import ContactFormModal from "../components/contactFormModal";
 import { PageSeo } from "../components/PageSeo";
+import GrowthStories from "../components/GrowthStories";
+import JaferSection from "../components/JaferSection";
+import ServiceFaq from "../components/ServiceFaq";
 import { getHomeData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
-import Arrow from "../assets/lotties/right-arrow.json";
-import { StoryShowcase } from "./d2c-performance-marketing.jsx";
 import Divider from "../components/divider";
 import ecomHero from "../assets/img/ecom-hero.png";
 import ecomWhyTeam from "../assets/img/ecom-why-team.png";
@@ -21,12 +21,11 @@ import nykaaLogo from "../assets/img/nykaa.png";
 import jiomartLogo from "../assets/img/jiomart.png";
 import snapdealLogo from "../assets/img/snapdeal.png";
 import ecomCall from "../assets/img/ecom-call.jpg";
-import zamZamLogo from "../assets/brands/ZAM_ZAM.png";
-import rioGrandeLogo from "../assets/brands/Rio grande.png";
-import earsLogoImage from "../assets/brands/Ears Lovingly.png";
-import dripLogo from "../assets/brands/Drip.png";
-import veeVeeLogo from "../assets/brands/Vee Vee.png";
-import "./ecommerce-marketing.css";
+import zamZamLogo from "../assets/brands/zam-zam.png";
+import rioGrandeLogo from "../assets/brands/rio-grande.png";
+import earsLogoImage from "../assets/brands/ears-lovingly.png";
+import dripLogo from "../assets/brands/drip.png";
+import veeVeeLogo from "../assets/brands/vee-vee.png";
 
 const clientBrands = [
   { name: "Zam Zam", logo: zamZamLogo },
@@ -319,20 +318,6 @@ const checks = [
   },
 ];
 
-const inactiveFaqIcon = `
-  <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="44" height="44" rx="22" fill="#EFECFD"/>
-  <path d="M16 19L22 25L28 19" stroke="#EC4899" strokeWidth="2" strokeLinecap="round" stroke-linejoin="round"/>
-  </svg>
-`;
-
-const activeFaqIcon = `
-  <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="44" height="44" rx="22" fill="#6842EF"/>
-  <path d="M16 19L22 25L28 19" stroke="#EFECFD" strokeWidth="2" strokeLinecap="round" stroke-linejoin="round"/>
-  </svg>
-`;
-
 const faqs = [
   {
     question: "How much does an ecommerce marketing company charge in India?",
@@ -441,7 +426,6 @@ function EcomAction({ label, to, tone = "button1", onBook }) {
 }
 
 function EcommerceMarketing() {
-  const [activeIndex, setActiveIndex] = useState(null);
   const [formOpen, setFormOpen] = useState(false);
   const homeData = useSsrPageData("/", getHomeData);
   const story = homeData?.our_story;
@@ -469,7 +453,7 @@ function EcommerceMarketing() {
               mainEntity: faqs.map((item) => ({
                 "@type": "Question",
                 name: item.question,
-                acceptedAnswer: { "@type": "Answer", text: item.answer },
+                acceptedAnswer: { "@type": "Answer", text: Array.isArray(item.answer) ? item.answer.join(" ") : item.answer },
               })),
             }),
           }}
@@ -1110,80 +1094,16 @@ function EcommerceMarketing() {
           </div>
         </section>
 
-        <section className="container ecomStories" id="growth-stories">
-          <h2>Explore our growth stories</h2>
-          <StoryShowcase />
-        </section>
+        <GrowthStories />
 
-        <section className="ceoSection">
-          <div className="container row">
-            <div className="imageSide">
-              <img
-                className="homeceoFloat1"
-                src="https://ik.imagekit.io/growbrandz/homeabout1.png"
-                alt="Creative elements representing ecommerce brand building"
-              />
-              {story?.linkedin_id?.url ? (
-                <a
-                  href={story.linkedin_id.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    className="homeceoImage"
-                    src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceoImage.png"
-                    alt={story?.team_member_name || "Jafer, Chief executive officer"}
-                  />
-                </a>
-              ) : (
-                <img
-                  className="homeceoImage"
-                  src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceoImage.png"
-                  alt={story?.team_member_name || "Jafer, Chief executive officer"}
-                />
-              )}
-              <LottieLoop animationData={Arrow} className="homeceoFloat2" />
-            </div>
-            <div className="contentSide">
-              <div className="ceoHeading">
-                {story?.heading ||
-                  "We are passionate about creative ideas that actually make sense."}
-              </div>
-              <p>
-                {story?.paragraph ||
-                  "Growbrandz was built with one clear belief. Creativity should solve real business problems. After working closely with founders and fast growing D2C brands, we saw a gap between beautiful work and work that truly drives digital sales growth. So we built a team that thinks in strategy, performance, and long term ecommerce revenue growth, not just visuals. We partner closely with brands, understand their goals deeply, and work as an extension of their team to help them scale with clarity and confidence."}
-              </p>
-              <button type="button" className="button2" onClick={openForm}>
-                Let's talk
-              </button>
-            </div>
-          </div>
-          <img
-            className="homeceoExtra1"
-            src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceo1.png"
-            alt="Ecommerce marketing and store growth visual element"
-          />
-          <img
-            className="homeceoExtra2"
-            src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceo2.png"
-            alt="Brand growth illustration for online stores"
-          />
-          <img
-            className="homeceoExtra3"
-            src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceo3.png"
-            alt="Creative process behind ecommerce campaigns"
-          />
-          <img
-            className="homeceoExtra4"
-            src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceo4.png"
-            alt="Design and strategy supporting online store sales"
-          />
-          <img
-            className="homeceoExtra5"
-            src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceo5.png"
-            alt="Team collaboration for ecommerce marketing"
-          />
-        </section>
+        <Divider
+          bgColor="#FFD703"
+          fillColor="#FFF2EC"
+          boxStroke="#000000"
+          gridStroke="#FFFFFF"
+        />
+
+        <JaferSection story={story} onBook={openForm} />
 
         <Divider
           bgColor="#EC4899"
@@ -1192,34 +1112,10 @@ function EcommerceMarketing() {
           gridStroke="#000000"
         />
 
-        <section className="homeFAQ">
-          <h2>Ecommerce marketing questions founders ask</h2>
-          <div className="FAQ">
-            {faqs.map((item, index) => (
-              <div
-                key={item.question}
-                className={`faqItem ${activeIndex === index ? "open" : ""}`}
-                onClick={() =>
-                  setActiveIndex(activeIndex === index ? null : index)
-                }
-              >
-                <div className="faqQuestion">
-                  {item.question}
-                  <div
-                    className={`faqIcon ${activeIndex === index ? "rotate" : ""}`}
-                    dangerouslySetInnerHTML={{
-                      __html:
-                        activeIndex === index ? activeFaqIcon : inactiveFaqIcon,
-                    }}
-                  />
-                </div>
-                {activeIndex === index && (
-                  <p className="faqAnswer">{item.answer}</p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
+        <ServiceFaq
+          title="Ecommerce marketing questions founders ask"
+          items={faqs}
+        />
       </main>
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
     </>

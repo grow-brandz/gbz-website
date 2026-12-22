@@ -1,24 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Divider from "../components/divider";
 import LottieLoop from "../components/lottiecomp";
 import ContactFormModal from "../components/contactFormModal";
 import { PageSeo } from "../components/PageSeo";
+import GrowthStories from "../components/GrowthStories";
+import JaferSection from "../components/JaferSection";
+import ServiceFaq from "../components/ServiceFaq";
 import { getHomeData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
-import Hero from "../assets/lotties/servicesHero.json";
-import Arrow from "../assets/lotties/right-arrow.json";
-import zamZamVideo from "../assets/videos/Zam Zam.mp4";
-import rioGrandeVideo from "../assets/videos/Rio Grande .mp4";
-import earsVideo from "../assets/videos/Earslovingly.mp4";
-import dripVideo from "../assets/videos/Drip Dessert Lab.mp4";
-import veeVeeVideo from "../assets/videos/Vee Vee - House Of Cashews.mp4";
-import zamZamLogo from "../assets/brands/ZAM_ZAM.png";
-import rioGrandeLogo from "../assets/brands/Rio grande.png";
-import earsLogoImage from "../assets/brands/Ears Lovingly.png";
-import dripLogo from "../assets/brands/Drip.png";
-import veeVeeLogo from "../assets/brands/Vee Vee.png";
+import zamZamLogo from "../assets/brands/zam-zam.png";
+import rioGrandeLogo from "../assets/brands/rio-grande.png";
+import earsLogoImage from "../assets/brands/ears-lovingly.png";
+import dripLogo from "../assets/brands/drip.png";
+import veeVeeLogo from "../assets/brands/vee-vee.png";
 
 const PAGE_PATH = "/d2c-performance-marketing";
 
@@ -66,6 +62,7 @@ const services = [
       "Test audiences, creatives, and placements to improve results",
     ],
     button: "Explore Meta ads",
+    to: "/meta-ads-agency",
   },
   {
     title: "Google ads",
@@ -235,287 +232,6 @@ const brands = [
   { name: "Vee Vee", logo: veeVeeLogo },
 ];
 
-const stories = [
-  {
-    brand: "Zam Zam",
-    logo: zamZamLogo,
-    industry: "Food & Beverages",
-    headline: "Turning store growth into stronger sales.",
-    text: "We helped Zamzam strengthen its online presence and drive business growth through a focused digital marketing strategy.",
-    stats: [
-      { figure: "10–15%", label: "Increase in store sales" },
-      { figure: "12.5K", label: "Followers, up from 9.8K" },
-    ],
-    video: zamZamVideo,
-  },
-  {
-    brand: "Rio Grande",
-    logo: rioGrandeLogo,
-    industry: "Real Estate",
-    headline: "Turning ad spend into a steady flow of leads.",
-    text: "We ran targeted Meta Ads campaigns to help Rio reach potential customers and generate daily leads while managing advertising spend.",
-    stats: [
-      { figure: "15–20", label: "Potential leads generated per day" },
-      { figure: "₹1,000–₹1,200", label: "Average daily ad spend" },
-    ],
-    video: rioGrandeVideo,
-  },
-  {
-    brand: "Earslovingly",
-    logo: earsLogoImage,
-    industry: "Healthcare",
-    headline: "Building visibility for a new brand.",
-    text: "We focused on growing brand awareness through social media content, helping a new brand reach a wider audience and gain organic attention.",
-    stats: [
-      { figure: "40K", label: "Organic views on one video" },
-      { figure: "New brand", label: "Building awareness and visibility" },
-    ],
-    video: earsVideo,
-  },
-  {
-    brand: "Drip Dessert Lab",
-    logo: dripLogo,
-    industry: "Food & Beverages",
-    headline: "Turning local visibility into more store visits.",
-    text: "We helped Drip Dessert Lab improve its local brand visibility and attract more customers to its physical store.",
-    stats: [
-      { figure: "5–10%", label: "Increase in store footfall" },
-      { figure: "Local visibility", label: "Greater awareness among potential customers" },
-    ],
-    video: dripVideo,
-  },
-  {
-    brand: "Vee Vee - House Of Cashews",
-    logo: veeVeeLogo,
-    industry: "Food & Beverages",
-    headline: "Growing brand visibility and organic enquiries.",
-    text: "We helped Vee Vee House of Cashews strengthen brand and founder visibility across Tamil Nadu, creating more opportunities to attract organic enquiries.",
-    stats: [
-      { figure: "Tamil Nadu", label: "Increased regional brand visibility" },
-      { figure: "Organic enquiries", label: "More opportunities to connect with potential customers" },
-    ],
-    video: veeVeeVideo,
-  },
-];
-
-function StorySoundIcon({ muted }) {
-  if (muted) {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M4 9h3.2L12 5.2v13.6L7.2 15H4V9zm12.1 3 2.4-2.4 1.1 1.1L17.2 13.1l2.4 2.4-1.1 1.1-2.4-2.4-2.4 2.4-1.1-1.1 2.4-2.4-2.4-2.4 1.1-1.1 2.4 2.4z"
-          fill="currentColor"
-        />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path
-        d="M4 9h3.2L12 5.2v13.6L7.2 15H4V9zm9.5-1.6 1.6 1.3c.8.9 1.3 2.1 1.3 3.3s-.5 2.4-1.3 3.3l-1.6 1.3V7.4zm3.2-2.5 1.4 1.5c1.4 1.5 2.2 3.4 2.2 5.6s-.8 4.1-2.2 5.6l-1.4 1.5V4.9z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-function StoryPlayIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M9.2 7.2v9.6L17.4 12 9.2 7.2z" fill="currentColor" />
-    </svg>
-  );
-}
-
-export function StoryShowcase() {
-  const [active, setActive] = useState(0);
-  const [soundOn, setSoundOn] = useState(false);
-  const featureRef = useRef(null);
-  const story = stories[active];
-
-  useEffect(() => {
-    const video = featureRef.current;
-    if (!video) return;
-    video.muted = !soundOn;
-    const play = video.play();
-    if (play) play.catch(() => {});
-  }, [soundOn, active]);
-
-  const selectStory = (index) => {
-    setActive(index);
-    setSoundOn(false);
-  };
-
-  return (
-    <div className="d2cStoryStage">
-      <div className="d2cStoryLayout">
-        <div className="d2cStoryList" role="tablist" aria-label="Growth stories">
-          {stories.map((item, index) => (
-            <button
-              key={item.brand}
-              type="button"
-              role="tab"
-              aria-selected={index === active}
-              className={index === active ? "isActive" : ""}
-              onClick={() => selectStory(index)}
-            >
-              <span className="d2cStoryBrand">
-                <img src={item.logo} alt={`${item.brand} logo`} />
-                <span>
-                  <strong>{item.brand}</strong>
-                  <small>{item.industry}</small>
-                </span>
-              </span>
-              <span className="d2cStoryPlay">
-                <StoryPlayIcon />
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <article className="d2cStoryFeature">
-          <div className="d2cStoryVisual">
-            <p className="d2cFeaturedBadge">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  d="M12 3.4 14.2 9l5.8.5-4.5 3.8 1.4 5.8L12 16.2 7.1 19.1l1.4-5.8L4 9.5 9.8 9 12 3.4z"
-                  fill="currentColor"
-                />
-              </svg>
-              Featured story
-            </p>
-            <video
-              ref={featureRef}
-              key={story.brand}
-              src={story.video}
-              autoPlay
-              muted={!soundOn}
-              loop
-              playsInline
-              preload="metadata"
-              aria-label={`${story.brand} growth story video`}
-            />
-            <button
-              type="button"
-              className="d2cStoryMute"
-              aria-pressed={soundOn}
-              aria-label={soundOn ? `Mute ${story.brand}` : `Unmute ${story.brand}`}
-              onClick={() => setSoundOn((current) => !current)}
-            >
-              <StorySoundIcon muted={!soundOn} />
-            </button>
-            <div className="d2cStoryDots">
-              {stories.map((item, index) => (
-                <button
-                  key={item.brand}
-                  type="button"
-                  className={index === active ? "isActive" : ""}
-                  aria-label={`Show ${item.brand}`}
-                  onClick={() => selectStory(index)}
-                />
-              ))}
-            </div>
-          </div>
-          <div className="d2cStoryCopy">
-            <div className="d2cStoryIdentity">
-              <img src={story.logo} alt={`${story.brand} logo`} />
-              <strong>{story.brand}</strong>
-            </div>
-            <div className="d2cStoryBody">
-            <p className="d2cStoryIndustry">{story.industry}</p>
-            <p className="d2cStoryHeadline">{story.headline}</p>
-            <p>{story.text}</p>
-            <div className="d2cStoryStats">
-              {story.stats.map((stat) => (
-                <div key={stat.label}>
-                  <p className="d2cStoryFigure">{stat.figure}</p>
-                  <p>{stat.label}</p>
-                </div>
-              ))}
-            </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  );
-}
-
-export function JaferSection({ story, onBook }) {
-  return (
-    <section className="ceoSection">
-      <div className="container row">
-        <div className="imageSide">
-          <img
-            className="homeceoFloat1"
-            src="https://ik.imagekit.io/growbrandz/homeabout1.png"
-            alt="Creative elements representing D2C brand building"
-          />
-          {story?.linkedin_id?.url ? (
-            <a
-              href={story.linkedin_id.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                className="homeceoImage"
-                src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceoImage.png"
-                alt={story?.team_member_name || "Jafer, Chief executive officer"}
-              />
-            </a>
-          ) : (
-            <img
-              className="homeceoImage"
-              src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceoImage.png"
-              alt={story?.team_member_name || "Jafer, Chief executive officer"}
-            />
-          )}
-          <LottieLoop animationData={Arrow} className="homeceoFloat2" />
-        </div>
-        <div className="contentSide">
-          <div className="ceoHeading">
-            {story?.heading ||
-              "We are passionate about creative ideas that actually make sense."}
-          </div>
-          <p>
-            {story?.paragraph ||
-              "Growbrandz was built with one clear belief. Creativity should solve real business problems. After working closely with founders and fast growing D2C brands, we saw a gap between beautiful work and work that truly drives digital sales growth. So we built a team that thinks in strategy, performance, and long term ecommerce revenue growth, not just visuals. We partner closely with brands, understand their goals deeply, and work as an extension of their team to help them scale with clarity and confidence."}
-          </p>
-          <button type="button" className="button2" onClick={onBook}>
-            Let&apos;s talk
-          </button>
-        </div>
-      </div>
-      <img
-        className="homeceoExtra1"
-        src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceo1.png"
-        alt="D2C marketing and ecommerce strategy visual element"
-      />
-      <img
-        className="homeceoExtra2"
-        src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceo2.png"
-        alt="Brand growth and performance marketing illustration"
-      />
-      <img
-        className="homeceoExtra3"
-        src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceo3.png"
-        alt="Creative process behind ecommerce marketing campaigns"
-      />
-      <img
-        className="homeceoExtra4"
-        src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceo4.png"
-        alt="Design and strategy supporting online store growth"
-      />
-      <img
-        className="homeceoExtra5"
-        src="https://ik.imagekit.io/growbrandz/tr:f-auto/ceo5.png"
-        alt="Team collaboration for D2C performance marketing"
-      />
-    </section>
-  );
-}
-
 const faqs = [
   {
     question: "What does GrowBrandz will do for D2C Brands??",
@@ -566,22 +282,7 @@ const organizationSchema = {
   ],
 };
 
-const inactiveFaqIcon = `
-  <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="44" height="44" rx="22" fill="#EFECFD"/>
-  <path d="M16 19L22 25L28 19" stroke="#EC4899" strokeWidth="2" strokeLinecap="round" stroke-linejoin="round"/>
-  </svg>
-`;
-
-const activeFaqIcon = `
-  <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="44" height="44" rx="22" fill="#6842EF"/>
-  <path d="M16 19L22 25L28 19" stroke="#EFECFD" strokeWidth="2" strokeLinecap="round" stroke-linejoin="round"/>
-  </svg>
-`;
-
 function D2cPerformance() {
-  const [activeIndex, setActiveIndex] = useState(null);
   const [formOpen, setFormOpen] = useState(false);
   const homeData = useSsrPageData("/", getHomeData);
   const story = homeData?.our_story;
@@ -608,7 +309,7 @@ function D2cPerformance() {
               mainEntity: faqs.map((item) => ({
                 "@type": "Question",
                 name: item.question,
-                acceptedAnswer: { "@type": "Answer", text: item.answer },
+                acceptedAnswer: { "@type": "Answer", text: Array.isArray(item.answer) ? item.answer.join(" ") : item.answer },
               })),
             }),
           }}
@@ -671,7 +372,7 @@ function D2cPerformance() {
             </div>
           </div>
           <LottieLoop
-            animationData={Hero}
+            src={() => import("../assets/lotties/services-hero.json")}
             className="commonHeroFloat servicesHeroFloat"
           />
         </section>
@@ -826,14 +527,7 @@ function D2cPerformance() {
           </div>
         </section>
 
-        <section className="container d2cStories" id="growth-stories">
-          <h2>Explore our D2C growth stories</h2>
-          <p className="d2cLead">
-            A closer look at how we help D2C brands turn performance marketing
-            into measurable business outcomes.
-          </p>
-          <StoryShowcase />
-        </section>
+        <GrowthStories />
 
         <Divider
           bgColor="#FFD703"
@@ -851,34 +545,7 @@ function D2cPerformance() {
           gridStroke="#000000"
         />
 
-        <section className="homeFAQ">
-          <h2>Questions D2C founders ask us</h2>
-          <div className="FAQ">
-            {faqs.map((item, index) => (
-              <div
-                key={item.question}
-                className={`faqItem ${activeIndex === index ? "open" : ""}`}
-                onClick={() =>
-                  setActiveIndex(activeIndex === index ? null : index)
-                }
-              >
-                <div className="faqQuestion">
-                  {item.question}
-                  <div
-                    className={`faqIcon ${activeIndex === index ? "rotate" : ""}`}
-                    dangerouslySetInnerHTML={{
-                      __html:
-                        activeIndex === index ? activeFaqIcon : inactiveFaqIcon,
-                    }}
-                  />
-                </div>
-                {activeIndex === index && (
-                  <p className="faqAnswer">{item.answer}</p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
+        <ServiceFaq title="Questions D2C founders ask us" items={faqs} />
       </main>
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
     </>

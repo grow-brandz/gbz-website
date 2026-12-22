@@ -5,8 +5,11 @@ import { HelmetProvider } from "react-helmet-async";
 
 import AppContent from "./AppContent.jsx";
 import { InitialDataProvider } from "./ssr/InitialDataContext.jsx";
+import { isNotFoundRoute, preloadRoute } from "./routeModules.js";
 
 export async function render(url, initialData = null) {
+  await preloadRoute(url);
+
   const helmetContext = {};
 
   const html = renderToString(
@@ -22,6 +25,7 @@ export async function render(url, initialData = null) {
   return {
     html,
     helmet: helmetContext.helmet,
+    status: isNotFoundRoute(url) ? 404 : 200,
   };
 }
 

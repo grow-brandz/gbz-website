@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import LottieLoop from "./lottiecomp";
 import ContactFormModal from "./contactFormModal";
-import MobileOne from "../assets/lotties/headermobile.json";
 
 export const serviceMenu = [
   {
@@ -34,7 +33,7 @@ export const serviceMenu = [
     items: [
       { label: "Google Ads", to: "/google-ads-agency" },
       { label: "PPC Advertising" },
-      { label: "Meta Ads (Facebook & Instagram)" },
+      { label: "Meta Ads (Facebook & Instagram)", to: "/meta-ads-agency" },
     ],
   },
 ];
@@ -239,7 +238,10 @@ function Header() {
             <Link onClick={() => setMenuOpen(false)} className="lblog" to="/blog">Blog</Link>
             <Link onClick={() => setMenuOpen(false)} className="lcontact" to="/contact">Contact Us</Link>
 
-            <LottieLoop animationData={MobileOne} className="headerDec" />
+            <LottieLoop
+              src={() => import("../assets/lotties/header-mobile.json")}
+              className="headerDec"
+            />
           </div>
         </div>
       </div>
