@@ -8,9 +8,9 @@ import JaferSection from "../components/JaferSection";
 import ServiceFaq from "../components/ServiceFaq";
 import { getHomeData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
-import googleAdsEvolutionImage from "../assets/img/ecom-hero.png";
-import googleAdsFeedImage from "../assets/img/ecommerce/beauty-products.jpg";
-import googleAdsReportImage from "../assets/img/ecom-report.jpg";
+import googleAdsEvolutionImage from "../assets/img/google/ai-max-product-feed.png";
+import googleAdsFeedImage from "../assets/img/google/ads-inside-ai-answers.png";
+import googleAdsReportImage from "../assets/img/google/performance-max-channel-report.png";
 
 const PAGE_PATH = "/google-ads-agency";
 
@@ -413,7 +413,7 @@ function GoogleAdsAgency() {
               <div className="googleChangeCardImage">
                 <img
                   src={googleAdsEvolutionImage}
-                  alt="Google search and product advertising displayed on digital screens"
+                  alt="Google Shopping ads and sponsored search results built from a product feed"
                   loading="lazy"
                   decoding="async"
                 />
@@ -432,7 +432,7 @@ function GoogleAdsAgency() {
               <div className="googleChangeCardImage">
                 <img
                   src={googleAdsFeedImage}
-                  alt="Beauty products arranged for online shopping"
+                  alt="Google AI Overview showing sponsored product ads inside the answer"
                   loading="lazy"
                   decoding="async"
                 />
@@ -451,7 +451,7 @@ function GoogleAdsAgency() {
               <div className="googleChangeCardImage">
                 <img
                   src={googleAdsReportImage}
-                  alt="An ecommerce marketer reviewing campaign reports and charts"
+                  alt="Google Ads Performance Max report showing channel spend and search terms"
                   loading="lazy"
                   decoding="async"
                 />

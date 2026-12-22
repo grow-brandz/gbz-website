@@ -16,16 +16,6 @@ import storiesBeauty from "../assets/img/meta/cream-jars.jpg";
 import fashionCampaign from "../assets/img/meta/fashion-dress.jpg";
 import electronicsProduct from "../assets/img/meta/headphones-dark.jpg";
 import advantageStore from "../assets/img/meta/shop-screen.jpg";
-import mobileCheckout from "../assets/img/meta/hands-phone-card.jpg";
-import agencyTeam from "../assets/img/meta/team-office.jpg";
-import productShoot from "../assets/img/meta/studio-setup.jpg";
-import creatorFilm from "../assets/img/meta/ugc-unbox.jpg";
-import productIdeas from "../assets/img/meta/skincare-flatlay.jpg";
-import phoneHook from "../assets/img/meta/cafe-phone-card.jpg";
-import humanReview from "../assets/img/meta/team-analytics.jpg";
-import freshStudio from "../assets/img/meta/studio-creator.jpg";
-import trackingStore from "../assets/img/meta/boutique-laptop.jpg";
-import trackingReport from "../assets/img/meta/pie-analytics.jpg";
 
 const PAGE_PATH = "/meta-ads-agency";
 const ORG_LOGO = "https://ik.imagekit.io/growbrandz/GROW%E2%80%A8BRANDZ.svg";
@@ -292,40 +282,26 @@ const creativeFrames = [
   {
     title: "Product photos and short videos",
     text: "Clean product shots and short clips made for phones, including model shoots when the product needs them.",
-    image: productShoot,
-    alt: "Product photography setup used for Meta ad creative",
   },
   {
     title: "Creator and UGC-style ads",
     text: "Real-looking videos from creators and customers, which often feel more trustworthy than polished studio ads.",
-    image: creatorFilm,
-    alt: "Creator filming a product video for Instagram and Facebook ads",
   },
   {
     title: "Different ideas, not small tweaks",
     text: "Each batch covers different problems, benefits, and buyer types, because changing only a colour or a headline counts as the same ad.",
-    image: productIdeas,
-    alt: "Skincare product set used to plan different Meta ad ideas",
   },
   {
     title: "A hook for each type of buyer",
     text: "The first few seconds are written for one specific person, so Meta can match the ad to the right audience.",
-    image: phoneHook,
-    alt: "Shopper checking a phone and card for a phone-first shopping journey",
-    position: "center 30%",
   },
   {
     title: "AI tools with a human check",
     text: "AI helps us make variations faster, and a person checks every claim, price, and offer before an ad goes live.",
-    image: humanReview,
-    alt: "Team reviewing campaign ads on a laptop before publishing",
   },
   {
     title: "Fresh ads before old ones tire",
     text: "New ads are added on a regular schedule, so results do not drop when people have seen the same ad too often.",
-    image: freshStudio,
-    alt: "Creator filming new campaign creative in a studio",
-    position: "left center",
   },
 ];
 
@@ -465,7 +441,7 @@ const faqItems = [
 ];
 
 const META_IMAGE_HOSTS =
-  ".metaFeedCard, .metaPhone, .metaStoryPhone, .metaStoryStill, .metaTargetingMedia, .metaServicesVisual, .metaAgencyVisual, .metaCreativeFrame, .metaTrackingVisual";
+  ".metaFeedCard, .metaPhone, .metaStoryPhone, .metaStoryStill, .metaTargetingMedia";
 
 function useMetaImageSizes() {
   useEffect(() => {
@@ -473,9 +449,7 @@ function useMetaImageSizes() {
     if (!page) return undefined;
 
     const images = Array.from(
-      page.querySelectorAll(
-        ".metaAdsHero img, .metaTargetingMedia img, .metaServicesVisual img, .metaAgencyVisual img, .metaCreativeFrame img, .metaTrackingVisual img"
-      )
+      page.querySelectorAll(".metaAdsHero img, .metaTargetingMedia img")
     );
 
     const place = (img) => {
@@ -497,11 +471,6 @@ function useMetaImageSizes() {
       }
 
       label.textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
-      if (host.classList.contains("metaTrackingVisual")) {
-        label.style.top = `${img.offsetTop + 8}px`;
-        label.style.left = `${img.offsetLeft + 8}px`;
-        label.style.right = "auto";
-      }
     };
 
     const onLoad = (event) => place(event.currentTarget);
@@ -731,89 +700,82 @@ function MetaAdsAgency() {
         </section>
 
         <section className="metaServicesSection" data-meta-reveal>
-          <div className="container metaServicesLayout">
-            <div className="metaServicesIntro">
-              <h2>Our Meta ads management services for D2C brands</h2>
+          <div className="container">
+            <div className="metaServicesMast">
+              <h2>
+                Our Meta ads management services for{" "}
+                <span>D2C brands</span>
+              </h2>
               <p>
                 Our Meta ads management covers Facebook, Instagram, and Reels
                 from one account, so your budget moves to whatever is working.
                 As a Facebook ads agency for D2C brands, we also connect each ad
                 to your store and your tracking.
               </p>
-              <div className="metaServicesVisual">
-                <img
-                  src={mobileCheckout}
-                  alt="Mobile shopping checkout connected to Meta catalogue ads"
-                  loading="lazy"
-                />
-              </div>
             </div>
-            <div>
-              <div className="metaServicesList">
-                {managementServices.map((service) => (
-                  <article key={service.title}>
-                    <span className="metaServiceMark">
-                      <ServiceIcon name={service.icon} />
-                    </span>
-                    <div>
-                      <h3>{service.title}</h3>
-                      <p>{service.text}</p>
-                      {service.link ? (
-                        <Link className="metaAdsInlineLink" to={service.link.to}>
-                          {service.link.label} <span aria-hidden="true">↗</span>
-                        </Link>
-                      ) : null}
-                    </div>
-                  </article>
-                ))}
-              </div>
-              <button
-                type="button"
-                className="metaAdsButton metaServicesCta"
-                onClick={() => setFormOpen(true)}
-              >
-                Book a call <span aria-hidden="true">↗</span>
-              </button>
+            <div className="metaServicesIndex">
+              {managementServices.map((service) => (
+                <article key={service.title}>
+                  <span className="metaServiceMark">
+                    <ServiceIcon name={service.icon} />
+                  </span>
+                  <div>
+                    <h3>{service.title}</h3>
+                    <p>{service.text}</p>
+                    {service.link ? (
+                      <Link className="metaAdsInlineLink" to={service.link.to}>
+                        {service.link.label} <span aria-hidden="true">↗</span>
+                      </Link>
+                    ) : null}
+                  </div>
+                </article>
+              ))}
             </div>
+            <button
+              type="button"
+              className="metaAdsButton metaServicesCta"
+              onClick={() => setFormOpen(true)}
+            >
+              Book a call <span aria-hidden="true">↗</span>
+            </button>
           </div>
         </section>
 
         <section className="metaAgencySection" data-meta-reveal>
-          <div className="container metaAgencyLayout">
-            <div className="metaAgencyVisual">
-              <img
-                src={agencyTeam}
-                alt="GrowBrandz team reviewing Meta ads goals, creative, and results"
-                loading="lazy"
-              />
+          <div className="container metaAgencySplit">
+            <div className="metaAgencyIntro">
+              <h2>
+                If Meta's AI runs the ads,{" "}
+                <span>what does an agency do?</span>
+              </h2>
+              <p>
+                Advantage+ handles a lot of the delivery, but it still needs
+                people to give it the right goal, creative, and data. That is
+                where a Meta ads agency like GrowBrandz earns its place.
+              </p>
+              <div className="metaAgencyOrnament" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </div>
             </div>
-            <div>
-              <div className="metaSectionIntro metaAgencyIntro">
-                <h2>If Meta's AI runs the ads, what does an agency do?</h2>
-                <p>
-                  Advantage+ handles a lot of the delivery, but it still needs
-                  people to give it the right goal, creative, and data. That is
-                  where a Meta ads agency like GrowBrandz earns its place.
-                </p>
-              </div>
-              <div className="metaAgencyRail">
-                {agencyRoles.map((role) => (
-                  <article key={role.title}>
-                    <span className="metaAgencyMark">{role.mark}</span>
-                    <div>
-                      <h3>{role.title}</h3>
-                      <p>{role.text}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+            <div className="metaAgencyRail">
+              {agencyRoles.map((role) => (
+                <article key={role.title}>
+                  <span className="metaAgencyMark">{role.mark}</span>
+                  <div>
+                    <h3>{role.title}</h3>
+                    <p>{role.text}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
         <section className="metaCreativeSection" data-meta-reveal>
           <div className="container">
-            <div className="metaSectionIntro">
+            <div className="metaCreativeIntro">
               <h2>How we make and test your ad creative</h2>
               <p>
                 Because creative now does the targeting, GrowBrandz makes the
@@ -821,73 +783,58 @@ function MetaAdsAgency() {
                 ads built around what the data says.
               </p>
             </div>
-            <div className="metaCreativeShowcase">
-              <article className="metaCreativeLead">
-                <div className="metaCreativeFrame">
-                  <img
-                    src={creativeFrames[0].image}
-                    alt={creativeFrames[0].alt}
-                    loading="lazy"
-                  />
-                </div>
-                <h3>{creativeFrames[0].title}</h3>
-                <p>{creativeFrames[0].text}</p>
-              </article>
-              <article className="metaCreativePortrait">
-                <div className="metaCreativeFrame">
-                  <img
-                    src={creativeFrames[1].image}
-                    alt={creativeFrames[1].alt}
-                    loading="lazy"
-                  />
-                </div>
-                <h3>{creativeFrames[1].title}</h3>
-                <p>{creativeFrames[1].text}</p>
-              </article>
-              <div className="metaCreativeRail">
-                {creativeFrames.slice(2).map((frame) => (
-                  <article className="metaCreativeTile" key={frame.title}>
-                    <div className="metaCreativeFrame">
-                      <img
-                        src={frame.image}
-                        alt={frame.alt}
-                        loading="lazy"
-                        style={frame.position ? { objectPosition: frame.position } : undefined}
-                      />
-                    </div>
-                    <div>
-                      <h3>{frame.title}</h3>
-                      <p>{frame.text}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
+            <ol className="metaCreativeProcess">
+              {creativeFrames.map((frame, index) => (
+                <li key={frame.title}>
+                  <div className="metaCreativeNode" aria-hidden="true">
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <i className={`metaCreativeMotif is${index + 1}`} />
+                  </div>
+                  <div>
+                    <h3>{frame.title}</h3>
+                    <p>{frame.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
         <section className="metaTrackingSection" data-meta-reveal>
           <div className="container metaTrackingLayout">
             <div className="metaTrackingIntro">
-              <h2>Meta ads for ecommerce: tracking Meta can trust</h2>
+              <h2>
+                Meta ads for ecommerce:{" "}
+                <span>tracking Meta can trust</span>
+              </h2>
               <p>
                 Meta's AI learns from the orders it can see, so missing data
                 leads to poor decisions. Strong tracking is the base of every
                 successful ecommerce Meta ads account.
               </p>
-              <div className="metaTrackingVisual">
-                <img
-                  className="metaTrackingDesktop"
-                  src={trackingStore}
-                  alt="Online shopper checking a store, used to match Meta ads with real orders"
-                  loading="lazy"
-                />
-                <img
-                  className="metaTrackingReport"
-                  src={trackingReport}
-                  alt="Campaign charts used to check Meta ads against store sales"
-                  loading="lazy"
-                />
+              <div className="metaTrackingViz" aria-hidden="true">
+                <div className="metaTrackLanes">
+                  <span className="metaTrackLane isPixel">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="metaTrackLane isCapi">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </div>
+                <div className="metaTrackMerge">
+                  <i />
+                </div>
+                <div className="metaTrackBars">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </div>
               </div>
             </div>
             <ol className="metaTrackingFlow">
