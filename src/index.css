@@ -16457,6 +16457,11 @@ html body .metaAdsPage .homeFAQ {
   object-fit: cover;
 }
 
+.metaTargetingMedia img {
+  object-fit: contain;
+  object-position: center;
+}
+
 .metaFeedCard img {
   height: 12.2rem;
 }
@@ -16673,8 +16678,9 @@ html body .metaAdsPage .homeFAQ {
 
 .metaTargetingMedia {
   position: relative;
-  height: 16.5rem;
+  height: 22rem;
   border-radius: 1.6rem 0.5rem 1.6rem 1.6rem;
+  background: #e8eef3;
 }
 
 .metaTargetingItem.isReverse .metaTargetingMedia {
@@ -16699,27 +16705,6 @@ html body .metaAdsPage .homeFAQ {
 
 .metaTargetingCopy h3 {
   margin-bottom: 0.55rem;
-}
-
-.metaImageSize {
-  position: absolute;
-  top: 0.45rem;
-  right: 0.45rem;
-  z-index: 6;
-  padding: 0.16rem 0.42rem;
-  border-radius: 999px;
-  background: rgba(18, 14, 14, 0.8);
-  color: #fff;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.25;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.metaFeedCard .metaImageSize {
-  top: 4.35rem;
 }
 
 .metaServicesSection {
@@ -17493,6 +17478,24 @@ html body .metaAdsPage .homeFAQ {
   }
 }
 
+@media (min-width: 1101px) {
+  .metaFeedCard {
+    left: 3.4rem;
+  }
+
+  .metaPhone {
+    right: 4.2rem;
+  }
+
+  .metaStoryPhone {
+    right: 2.8rem;
+  }
+
+  .metaStoryStill {
+    left: 5.4rem;
+  }
+}
+
 @media (max-width: 1100px) {
   .metaAdsHeroInner,
   .metaServicesMast,
@@ -17600,7 +17603,7 @@ html body .metaAdsPage .homeFAQ {
   }
 
   .metaTargetingMedia {
-    height: 13.5rem;
+    height: 18.5rem;
   }
 
   .metaServicesIndex article {

@@ -8,13 +8,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const isProd = process.env.NODE_ENV === "production";
 const PORT = Number(process.env.PORT) || 5173;
 
-function injectDocument(template, { html, helmet, initialData, serializeState }) {
-  const head = `
-          ${helmet?.title?.toString() || ""}
-          ${helmet?.meta?.toString() || ""}
-          ${helmet?.link?.toString() || ""}
-          ${helmet?.script?.toString() || ""}
-        `;
+function injectDocument(
+  template,
+  { html, helmet, initialData, serializeState, collectHeadTags }
+) {
+  const collected = collectHeadTags
+    ? collectHeadTags(html, helmet)
+    : { head: "", html };
+  const head = collected.head;
+  const bodyHtml = collected.html;
 
   const stateScript = `<script>window.__INITIAL_DATA__=${serializeState(
     initialData
@@ -22,7 +24,7 @@ function injectDocument(template, { html, helmet, initialData, serializeState })
 
   return template
     .replace("<!--app-head-->", head)
-    .replace("<!--app-html-->", html)
+    .replace("<!--app-html-->", bodyHtml)
     .replace("</body>", `${stateScript}</body>`);
 }
 
@@ -56,7 +58,7 @@ async function createDevServer() {
 
       template = await vite.transformIndexHtml(url, template);
 
-      const { render, getServerData, serializeState } =
+      const { render, getServerData, serializeState, collectHeadTags } =
         await vite.ssrLoadModule("/src/entry-server.jsx");
 
       const initialData = await getServerData(url);
@@ -67,6 +69,7 @@ async function createDevServer() {
         helmet,
         initialData,
         serializeState,
+        collectHeadTags,
       });
 
       res
@@ -92,7 +95,7 @@ async function createProdServer() {
   const serverEntry = path.resolve(__dirname, "dist/server/entry-server.js");
 
   const template = fs.readFileSync(templatePath, "utf-8");
-  const { render, getServerData, serializeState } = await import(
+  const { render, getServerData, serializeState, collectHeadTags } = await import(
     pathToFileURL(serverEntry).href
   );
 
@@ -115,6 +118,7 @@ async function createProdServer() {
         helmet,
         initialData,
         serializeState,
+        collectHeadTags,
       });
 
       res

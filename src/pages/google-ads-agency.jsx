@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import ContactFormModal from "../components/contactFormModal";
 import Divider from "../components/divider";
-import { PageSeo } from "../components/PageSeo";
 import GrowthStories from "../components/GrowthStories";
 import JaferSection from "../components/JaferSection";
 import ServiceFaq from "../components/ServiceFaq";
@@ -11,206 +9,21 @@ import { useSsrPageData } from "../hooks/useSsrPageData";
 import googleAdsEvolutionImage from "../assets/img/google/ai-max-product-feed.png";
 import googleAdsFeedImage from "../assets/img/google/ads-inside-ai-answers.png";
 import googleAdsReportImage from "../assets/img/google/performance-max-channel-report.png";
+import { getServicePageContent } from "../content/servicePageContent";
+import { ServicePageContent } from "../components/ServicePageContent";
 
-const PAGE_PATH = "/google-ads-agency";
-
-const campaignServices = [
-  {
-    title: "Google Search ads",
-    text: "Show your D2C brand when shoppers search for your products, your brand name, or a problem you solve. Search ads work well for people who are ready to buy.",
-  },
-  {
-    title: "Google Shopping ads",
-    text: "Google product ads show your photo, price, and reviews right in the search results. As a Google Shopping ads agency for D2C brands, we build them on a feed that is checked and approved.",
-  },
-  {
-    title: "Performance Max campaigns",
-    text: "One campaign that runs across Search, Shopping, YouTube, Display, and more, using your products and creatives. It is a good fit once you have steady orders and a healthy feed.",
-  },
-  {
-    title: "YouTube and Demand Gen ads",
-    text: "Video and image ads for people who have not heard of your brand yet. They help a new D2C brand build demand beyond search.",
-  },
-  {
-    title: "Retargeting for visitors who left",
-    text: "Google retargeting ads remind visitors about the product they viewed or the cart they left, with a message that matches where they stopped.",
-  },
-  {
-    title: "Conversion tracking and reporting",
-    text: "Your store sales, Google Ads, and Google Analytics are connected, so every order is traced back to the campaign that earned it.",
-  },
-];
-
-const campaignFits = [
-  {
-    number: "A",
-    title: "Shopping with AI Max: more control",
-    text: "Standard Shopping campaigns keep your Shopping data separate, and AI Max adds wider matching and better ad text on top. This suits stores with a focused catalogue that want clear reporting.",
-  },
-  {
-    number: "B",
-    title: "Performance Max: more reach",
-    text: "Performance Max shows your products across all Google from one campaign. It suits stores with a larger catalogue and steady orders, because the AI needs enough sales data to learn.",
-  },
-  {
-    number: "C",
-    title: "Both together: how stores scale",
-    text: "Many growing D2C stores run both, with Shopping covering their best sellers and Performance Max reaching new buyers. We decide the split based on your margins and results.",
-  },
-];
-
-const feedServices = [
-  {
-    title: "Product titles that match how shoppers search",
-    text: "Titles include the words buyers type, such as the product type, size, and main benefit.",
-  },
-  {
-    title: "Details Google's AI can read and trust",
-    text: "Complete descriptions and attributes such as colour, material, and size help the AI match your products to the right searches.",
-  },
-  {
-    title: "Disapproved products found and fixed",
-    text: "Products that Google rejects for missing details or policy issues are found and fixed, so they can show again.",
-  },
-  {
-    title: "Prices and stock that match your store",
-    text: "Your feed stays in sync with your store, so shoppers never click an ad for a price or an item that has changed.",
-  },
-  {
-    title: "Images that win the click",
-    text: "Clear, bright product images that stand out in a row of similar results.",
-  },
-  {
-    title: "Merchant Center checked every week",
-    text: "Warnings and drops in approved products are reviewed weekly, before they cost you sales.",
-  },
-];
-
-const profitMetrics = [
-  {
-    title: "Margins by product",
-    text: "Your best sellers and your low-margin products need different ROAS targets, so campaigns are set up around each group.",
-  },
-  {
-    title: "New customers and repeat buyers",
-    text: "Reports show how many orders came from new customers, since a new buyer is worth more than a repeat order that would have happened anyway.",
-  },
-  {
-    title: "One report that matches your store",
-    text: "Numbers from Google Ads are checked against your store's real orders, so your report has no gaps.",
-  },
-  {
-    title: "Delivered orders, not just placed ones",
-    text: "Where possible, orders that come back undelivered are removed from your results, so you see the sales you actually kept.",
-  },
-];
-
-const budgetSteps = [
-  {
-    title: "Step 1: Fix tracking and your feed",
-    text: "Spending stays low while we connect your tracking, clean your product feed, and set your profit targets. This stage protects you from paying for clicks that cannot be measured.",
-  },
-  {
-    title: "Step 2: Test with small budgets",
-    text: "Run a few campaigns side by side with modest budgets, each testing a different audience, product group, or ad. You see which ones bring orders at a cost you can afford.",
-  },
-  {
-    title: "Step 3: Scale only what pays back",
-    text: "Budget moves to the campaigns that earn more than they cost, and the weak ones are paused. From here, spending grows in steady steps instead of sudden jumps.",
-  },
-];
-
-const ownershipPoints = [
-  {
-    title: "The Google Ads account is in your name",
-    text: "Your Google Ads account, Merchant Center, and Analytics are opened under your business. GrowBrandz is added as a manager, so you stay the owner.",
-  },
-  {
-    title: "You see every number, live",
-    text: "You get access to a live report and to Google Ads itself, so you can check spend and results at any time.",
-  },
-  {
-    title: "No lock-in contract",
-    text: "Our work runs on contract terms, so you can stop if it is not right for you.",
-  },
-];
-
-const agencyOptions = [
-  {
-    title: "A freelancer",
-    text: "Freelancers cost less and work well for a single task, such as setting up Search ads. The risk is that one person handles strategy, creative, tracking, and the feed, so gaps appear when they are busy or away.",
-  },
-  {
-    title: "An in-house hire",
-    text: "A full-time person knows your brand deeply and works only for you. It takes time to hire, and one person rarely covers feeds, creative, tracking, and strategy.",
-  },
-  {
-    title: "A Google Ads company like GrowBrandz",
-    text: "A team covers the whole setup, from the feed and tracking to ads and reporting, so work continues when one person is away. It suits D2C brands that want a full set of skills without hiring for each one.",
-  },
-];
-
-const d2cCategories = [
-  {
-    title: "FMCG & Consumer Brands",
-    text: "Bundles and pack sizes go into the feed, so shoppers can compare options and buy more per order.",
-  },
-  {
-    title: "Food & Beverage",
-    text: "Searches spike around festivals and seasons, so campaigns and budgets are planned before each peak.",
-  },
-  {
-    title: "Health & Wellness",
-    text: "Google has strict rules on health claims, so ad wording and landing pages are written to follow them.",
-  },
-  {
-    title: "Fashion & Apparel",
-    text: "Size, colour, and gender details in the feed decide whether your products show for the right searches.",
-  },
-  {
-    title: "Lifestyle & Consumer Products",
-    text: "Higher-priced items need more convincing, so YouTube and retargeting support your Shopping ads.",
-  },
-];
-
-const faqItems = [
-  {
-    question: "What does a Google Ads agency do for a D2C brand?",
-    answer: "A Google Ads agency for D2C brands plans, runs, and improves the Google campaigns that bring buyers to your store. This includes Search, Shopping, and Performance Max ads, your product feed, tracking, and monthly reports on the orders each campaign earns.",
-  },
-  {
-    question: "How much does a Google Ads agency charge in India?",
-    answer: "You pay two things: the ad spend that goes to Google, and the agency's fee. Fees are usually a fixed monthly amount, a share of your ad spend, or a mix of both, and they depend on how many campaigns and how much reporting you need. We give you a written quote after a short call.",
-  },
-  {
-    question: "How much should D2C brands spend on Google Ads?",
-    answer: "Spend enough to get steady orders, which is the number of orders you want multiplied by what you can pay for one order. For example, if you can pay Rs 400 per order and want 100 orders, a budget near Rs 40,000 is a sensible start. We work out your own numbers from your margins.",
-  },
-  {
-    question: "Is a Google PPC agency the same as a Google Ads agency?",
-    answer: "Yes, they do the same job. PPC means pay-per-click advertising, and Google Ads is Google's PPC platform, which many people still call Google AdWords. A general PPC agency may also run ads on other platforms, while GrowBrandz focuses on Google for this service.",
-  },
-  {
-    question: "What is a good ROAS for a D2C brand?",
-    answer: "A good ROAS is one above your break-even point, which is 1 divided by your profit margin. For a product with a 50% margin, break-even is 2, so anything above 2 earns a profit before costs such as shipping, returns, and fees. Your target should be set for each product, not as one number for the whole store.",
-  },
-  {
-    question: "How long does Google Ads take to work?",
-    answer: "Search and Shopping ads can bring first orders within a few weeks, while campaigns usually need one to two months of testing before results are steady. Smart bidding needs enough orders to learn, so brands with fewer orders may take longer.",
-  },
-  {
-    question: "Who owns my Google Ads account?",
-    answer: "You own it, because your Google Ads account is opened in your business name. With your approval, GrowBrandz is added as a manager, and you can remove access at any time while keeping all your data.",
-  },
-  {
-    question: "Can you run Google Ads for my Shopify store?",
-    answer: "Yes, Google Ads for Shopify stores connects your products to Merchant Center, so your Shopping and Performance Max campaigns use your live catalogue. GrowBrandz also builds Shopify stores, so feed and tracking problems can be fixed at the source.",
-  },
-  {
-    question: "How do I choose the best Google Ads agency for D2C?",
-    answer: "Look for a Google Ads marketing agency that works with D2C brands, shows real results from stores like yours, gives you your own account, and reports on orders, not just clicks. The best Google Ads agency for you is one that explains its plan in plain words and lets you check every number.",
-  },
-];
+const {
+  campaignServices,
+  campaignFits,
+  feedServices,
+  profitMetrics,
+  budgetSteps,
+  ownershipPoints,
+  agencyOptions,
+  d2cCategories,
+  faqs,
+  faqTitle,
+} = getServicePageContent("googleAds");
 
 function ProductFeedIllustration() {
   return (
@@ -296,35 +109,7 @@ function GoogleAdsAgency() {
 
   return (
     <>
-      <PageSeo
-        title="Google Ads Agency for D2C Brands | GrowBrandz"
-        description="GrowBrandz is a Google Ads agency for D2C brands in India. We manage Search, Shopping, and Performance Max ads, starting with your product feed."
-        path={PAGE_PATH}
-      />
-      <Helmet>
-        <meta name="robots" content="index, follow" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "GrowBrandz",
-            alternateName: "GrowBrandz D2C & Ecommerce Marketing Agency",
-            url: "https://growbrandz.com/",
-            contactPoint: {
-              "@type": "ContactPoint",
-              telephone: "+91-8012005000",
-              contactType: "customer service",
-              areaServed: "IN",
-              availableLanguage: ["en", "Hindi", "Tamil"],
-            },
-            sameAs: [
-              "https://www.linkedin.com/company/growbrandz/",
-              "https://growbrandz.com/",
-              "https://www.instagram.com/grow_brandz/",
-            ],
-          })}
-        </script>
-      </Helmet>
+      <ServicePageContent page="googleAds" />
       <main className="googleAdsPage">
         <section className="googleAdsHero container">
           <div className="googleAdsHeroCopy">
@@ -729,10 +514,7 @@ function GoogleAdsAgency() {
           gridStroke="#000000"
         />
 
-        <ServiceFaq
-          title="Google Ads questions D2C founders ask"
-          items={faqItems}
-        />
+        <ServiceFaq title={faqTitle} items={faqs} />
       </main>
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
     </>

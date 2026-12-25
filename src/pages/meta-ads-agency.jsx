@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import ContactFormModal from "../components/contactFormModal";
 import Divider from "../components/divider";
 import GrowthStories from "../components/GrowthStories";
 import JaferSection from "../components/JaferSection";
-import { PageSeo } from "../components/PageSeo";
 import ServiceFaq from "../components/ServiceFaq";
 import { useSsrPageData } from "../hooks/useSsrPageData";
 import { getHomeData } from "../services/api";
@@ -13,12 +11,21 @@ import facebookJewellery from "../assets/img/meta/bangles-display.jpg";
 import reelsShopping from "../assets/img/meta/online-bags.jpg";
 import storiesLifestyle from "../assets/img/meta/stories-phone.jpg";
 import storiesBeauty from "../assets/img/meta/cream-jars.jpg";
-import fashionCampaign from "../assets/img/meta/fashion-dress.jpg";
-import electronicsProduct from "../assets/img/meta/headphones-dark.jpg";
-import advantageStore from "../assets/img/meta/shop-screen.jpg";
+import { getServicePageContent } from "../content/servicePageContent";
+import { ServicePageContent } from "../components/ServicePageContent";
 
-const PAGE_PATH = "/meta-ads-agency";
-const ORG_LOGO = "https://ik.imagekit.io/growbrandz/GROW%E2%80%A8BRANDZ.svg";
+const {
+  targetingChanges,
+  managementServices,
+  agencyRoles,
+  creativeFrames,
+  trackingSteps,
+  indiaPlans,
+  ownershipPoints,
+  d2cCategories,
+  faqs,
+  faqTitle,
+} = getServicePageContent("metaAds");
 
 function MetaIcon({ children }) {
   return (
@@ -192,300 +199,6 @@ function PlanIcon({ name }) {
   );
 }
 
-const targetingChanges = [
-  {
-    label: "Reads the ad",
-    title: "Meta now finds buyers by reading your ads",
-    text: "Meta's delivery system looks at your images, videos, and words to decide who is likely to buy. An ad that speaks clearly to one type of buyer reaches that buyer, so every ad needs a clear message.",
-    image: fashionCampaign,
-    alt: "Fashion campaign creative used for Meta ads targeting",
-    position: "center 18%",
-  },
-  {
-    label: "Needs variety",
-    title: "Fewer ad sets, more different ads",
-    text: "Detailed audience stacks matter less now, so accounts run fewer and broader ad sets. What matters is having ads with different ideas, because Meta treats near-identical ads as one.",
-    image: electronicsProduct,
-    alt: "Distinct electronics product shot representing different Meta ad ideas",
-  },
-  {
-    label: "Advantage+",
-    title: "Advantage+ is now the default setup",
-    text: "New sales campaigns start with Advantage+ switched on, and the old Advantage+ Shopping campaigns are now part of Advantage+ Sales. It works well when tracking and creative are strong, so those two decide your results.",
-    image: advantageStore,
-    alt: "Ecommerce storefront prepared for Advantage+ sales campaigns",
-    position: "center 12%",
-  },
-];
-
-const managementServices = [
-  {
-    icon: "prospect",
-    title: "Prospecting for new customers",
-    text: "Reach people who have not bought from you yet, using ads that give them a clear reason to try your product.",
-  },
-  {
-    icon: "catalogue",
-    title: "Catalogue ads for every product",
-    text: "Dynamic ads pull products from your catalogue and show each shopper the items they are most likely to want.",
-  },
-  {
-    icon: "retarget",
-    title: "Retargeting visitors and buyers",
-    text: "Bring back people who viewed a product, added it to their cart, or bought before, with a message that fits where they are.",
-  },
-  {
-    icon: "reels",
-    title: "Reels and video ads",
-    text: "Short vertical videos made for the way people scroll on Instagram and Facebook, with the product shown in the first few seconds.",
-  },
-  {
-    icon: "creator",
-    title: "Creator and partnership ads",
-    text: "Run ads through a creator's own account so the ad looks like a recommendation. This works together with our D2C influencer marketing.",
-    link: {
-      to: "/d2c-influencer-marketing",
-      label: "Explore influencer marketing",
-    },
-  },
-  {
-    icon: "tracking",
-    title: "Conversion tracking and reporting",
-    text: "Pixel and Conversions API events are checked so every order is counted once and traced to the ad that brought it.",
-  },
-];
-
-const agencyRoles = [
-  {
-    mark: "Goal",
-    title: "We set the goal and budget",
-    text: "Meta works toward the goal you give it. We choose one that matches your profit, such as purchases or purchase value, and set a budget the system can learn from.",
-  },
-  {
-    mark: "Ads",
-    title: "We supply ads worth showing",
-    text: "The AI can only pick from the ads you provide, so we bring different ideas, formats, and hooks for each type of buyer.",
-  },
-  {
-    mark: "Data",
-    title: "We fix the data it learns from",
-    text: "Meta learns from the orders you report, so we check that your tracking is complete and accurate.",
-  },
-  {
-    mark: "Profit",
-    title: "We judge results on profit",
-    text: "Meta's own numbers show Meta's view of your sales, so we compare them with your margins and your store's sales before deciding where money goes.",
-  },
-];
-
-const creativeFrames = [
-  {
-    title: "Product photos and short videos",
-    text: "Clean product shots and short clips made for phones, including model shoots when the product needs them.",
-  },
-  {
-    title: "Creator and UGC-style ads",
-    text: "Real-looking videos from creators and customers, which often feel more trustworthy than polished studio ads.",
-  },
-  {
-    title: "Different ideas, not small tweaks",
-    text: "Each batch covers different problems, benefits, and buyer types, because changing only a colour or a headline counts as the same ad.",
-  },
-  {
-    title: "A hook for each type of buyer",
-    text: "The first few seconds are written for one specific person, so Meta can match the ad to the right audience.",
-  },
-  {
-    title: "AI tools with a human check",
-    text: "AI helps us make variations faster, and a person checks every claim, price, and offer before an ad goes live.",
-  },
-  {
-    title: "Fresh ads before old ones tire",
-    text: "New ads are added on a regular schedule, so results do not drop when people have seen the same ad too often.",
-  },
-];
-
-const trackingSteps = [
-  {
-    title: "Conversions API set up properly",
-    text: "Orders are sent from your store's server to Meta, so ad blockers and browser settings do not hide your sales.",
-  },
-  {
-    title: "Pixel and server events matched",
-    text: "Browser and server events are matched, so Meta can connect each order to the right person.",
-  },
-  {
-    title: "Each order counted once",
-    text: "Duplicate events are removed, so one purchase is never counted twice, which would make results look better than they are.",
-  },
-  {
-    title: "Profit checked beyond Meta's ROAS",
-    text: "Your margins and your store's own sales are the final check, not only the numbers inside Ads Manager.",
-  },
-];
-
-const indiaPlans = [
-  {
-    icon: "reels",
-    title: "Reels and Stories first",
-    text: "Ads are made in vertical video for Reels and Stories, so they fit the way people scroll on a phone.",
-  },
-  {
-    icon: "whatsapp",
-    title: "Click-to-WhatsApp for quick questions",
-    text: "Shoppers can tap an ad and start a WhatsApp chat to ask about size, price, or delivery. This connects to our D2C WhatsApp marketing.",
-    link: {
-      to: "/d2c-whatsapp-marketing",
-      label: "Explore WhatsApp marketing",
-    },
-  },
-  {
-    icon: "regional",
-    title: "Regional language ads",
-    text: "Ads in Hindi, Tamil, and other regional languages reach shoppers in Tier 2 and Tier 3 cities, where much of D2C growth is coming from.",
-  },
-  {
-    icon: "festive",
-    title: "Festive peaks planned early",
-    text: "Diwali and big sale days bring more competition for the same shoppers, so ads, offers, and budgets are prepared well before the rush.",
-  },
-];
-
-const ownershipPoints = [
-  {
-    icon: "owner",
-    title: "Your business portfolio is in your name",
-    text: "Your Meta Business portfolio, ad account, and Pixel are set up under your business. GrowBrandz is added as a partner with your approval, so you stay the owner.",
-  },
-  {
-    icon: "data",
-    title: "Your audiences and data stay with you",
-    text: "Customer lists, custom audiences, and ad history belong to you, so you could hand the account to anyone and lose nothing.",
-  },
-  {
-    icon: "view",
-    title: "You see every ad and every rupee",
-    text: "You get view access to Ads Manager and a clear report, so you can check what is running and what it costs at any time.",
-  },
-];
-
-const d2cCategories = [
-  {
-    icon: "fmcg",
-    title: "FMCG & Consumer Brands",
-    text: "Bundles and refill reminders work well in catalogue ads and retargeting for products that people buy again and again.",
-  },
-  {
-    icon: "food",
-    title: "Food & Beverage",
-    text: "Short taste, recipe, and unboxing videos show the product in use, and festive offers are planned early.",
-  },
-  {
-    icon: "health",
-    title: "Health & Wellness",
-    text: "Meta has strict rules on health claims and before-and-after images, so ads are written to follow them.",
-  },
-  {
-    icon: "fashion",
-    title: "Fashion & Apparel",
-    text: "Try-on videos, styling Reels, and catalogue ads by size and colour help shoppers picture the product.",
-  },
-  {
-    icon: "lifestyle",
-    title: "Lifestyle & Consumer Products",
-    text: "Gifting and everyday-use creative, with collection ads that let shoppers browse several products at once.",
-  },
-];
-
-const faqItems = [
-  {
-    question: "Is a Facebook ads agency the same as a Meta ads agency?",
-    answer:
-      "Yes, they do the same job. Meta is the company that owns Facebook and Instagram, and its ads run on both from one platform. A Meta advertising agency, a Facebook ads agency, and Facebook advertising agencies or companies all describe the same work, and Instagram ads sit in the same account.",
-  },
-  {
-    question: "How much should D2C brands spend on Meta ads?",
-    answer:
-      "Spend enough to get steady purchases, because Meta's system learns best with around 50 orders a week. Multiply the orders you want by what you can pay for one order. For example, if you can pay ₹300 per order and want 200 orders a month, a budget near ₹60,000 a month is a sensible start.",
-  },
-  {
-    question: "Why does my Meta ROAS not match my store sales?",
-    answer:
-      "Meta's ROAS only counts what Meta can see and credits to its own ads, so it often differs from your store's real sales. The gap comes from attribution windows, missing tracking, and sales that came through other channels. We compare both sets of numbers and decide using your store's own sales.",
-  },
-  {
-    question: "How many different ads does my store need each month?",
-    answer:
-      "Aim for different ideas, not more copies of one idea. Meta groups near-identical ads together, so a new crop or headline counts as the same ad. A handful of fresh concepts each month, each aimed at a different type of buyer, works better than many small variations.",
-  },
-  {
-    question: "How long do Meta ads take to work?",
-    answer:
-      "Most D2C accounts need a few weeks of testing before results settle, because Meta needs time and orders to learn. Early signs often show in the first couple of weeks, and steady results usually follow after one to two months.",
-  },
-  {
-    question: "Who owns my Meta ad account?",
-    answer:
-      "You own it, because your Meta Business portfolio, ad account, and Pixel are set up under your business. GrowBrandz is added as a partner with your approval, and you can remove access at any time and keep your data.",
-  },
-  {
-    question: "How do I choose the best Facebook ads agency for D2C?",
-    answer:
-      "Look for a Facebook ads agency that works with D2C brands, makes its own creative, shows real results from stores like yours, and lets you own your ad account. The best Facebook ads agency for you is one that explains how it uses Advantage+ and creative testing in plain words.",
-  },
-  {
-    question: "Can you run Meta ads and Google Ads together for my store?",
-    answer:
-      "Yes, they work well together, because Meta ads find new buyers by showing them your product, while Google ads catch people who are already searching for it. Running both from one plan lets your budget move to whichever is paying back.",
-  },
-];
-
-const META_IMAGE_HOSTS =
-  ".metaFeedCard, .metaPhone, .metaStoryPhone, .metaStoryStill, .metaTargetingMedia";
-
-function useMetaImageSizes() {
-  useEffect(() => {
-    const page = document.querySelector(".metaAdsPage");
-    if (!page) return undefined;
-
-    const images = Array.from(
-      page.querySelectorAll(".metaAdsHero img, .metaTargetingMedia img")
-    );
-
-    const place = (img) => {
-      if (!img.naturalWidth) return;
-      const host = img.closest(META_IMAGE_HOSTS) || img.parentElement;
-      if (!host) return;
-      if (getComputedStyle(host).position === "static") {
-        host.style.position = "relative";
-      }
-
-      let label = host.querySelector(
-        `:scope > .metaImageSize[data-for="${img.alt}"]`
-      );
-      if (!label) {
-        label = document.createElement("span");
-        label.className = "metaImageSize";
-        label.dataset.for = img.alt;
-        host.appendChild(label);
-      }
-
-      label.textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
-    };
-
-    const onLoad = (event) => place(event.currentTarget);
-    images.forEach((img) => {
-      if (img.complete) place(img);
-      else img.addEventListener("load", onLoad);
-    });
-
-    return () => {
-      images.forEach((img) => img.removeEventListener("load", onLoad));
-      page.querySelectorAll(".metaImageSize").forEach((node) => node.remove());
-    };
-  }, []);
-}
-
 function useMetaReveal() {
   useEffect(() => {
     const nodes = Array.from(
@@ -526,54 +239,10 @@ function MetaAdsAgency() {
   const homeData = useSsrPageData("/", getHomeData);
   const story = homeData?.our_story;
   useMetaReveal();
-  useMetaImageSizes();
 
   return (
     <>
-      <PageSeo
-        title="Meta Ads Agency for D2C Brands | GrowBrandz"
-        description="GrowBrandz is a Meta ads agency for D2C brands in India. We make the creative, run Facebook and Instagram ads, and track every order."
-        path={PAGE_PATH}
-      />
-      <Helmet>
-        <meta name="robots" content="index, follow" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "GrowBrandz",
-            alternateName: "GrowBrandz D2C & Ecommerce Marketing Agency",
-            url: "https://growbrandz.com/",
-            logo: ORG_LOGO,
-            contactPoint: {
-              "@type": "ContactPoint",
-              telephone: "+91-8012005000",
-              contactType: "customer service",
-              areaServed: "IN",
-              availableLanguage: ["en", "Hindi", "Tamil"],
-            },
-            sameAs: [
-              "https://www.linkedin.com/company/growbrandz/",
-              "https://growbrandz.com/",
-              "https://www.instagram.com/grow_brandz/",
-            ],
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqItems.map((item) => ({
-              "@type": "Question",
-              name: item.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: item.answer,
-              },
-            })),
-          })}
-        </script>
-      </Helmet>
+      <ServicePageContent page="metaAds" />
 
       <main className="metaAdsPage">
         <section className="metaAdsHero">
@@ -685,7 +354,6 @@ function MetaAdsAgency() {
                       src={item.image}
                       alt={item.alt}
                       loading="lazy"
-                      style={item.position ? { objectPosition: item.position } : undefined}
                     />
                     <span className="metaTargetingTag">{item.label}</span>
                   </div>
@@ -968,10 +636,7 @@ function MetaAdsAgency() {
           gridStroke="#000000"
         />
 
-        <ServiceFaq
-          title="Meta ads questions D2C founders ask"
-          items={faqItems}
-        />
+        <ServiceFaq title={faqTitle} items={faqs} />
       </main>
 
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
