@@ -13,6 +13,7 @@ import {
   EcommerceWebsite,
   GoogleAdsAgency,
   MetaAdsAgency,
+  SocialMediaMarketing,
   Home,
   NotFound,
   OurApproach,
@@ -57,6 +58,10 @@ function AppRoutes() {
         />
         <Route path="/google-ads-agency" element={<GoogleAdsAgency />} />
         <Route path="/meta-ads-agency" element={<MetaAdsAgency />} />
+        <Route
+          path="/social-media-marketing-agency"
+          element={<SocialMediaMarketing />}
+        />
         <Route path="/contact" element={<Contact />} />
 
         <Route path="/thankyou" element={<Thanks />} />

@@ -837,6 +837,7 @@ const services = [
     title: "Social media that builds trust",
     text: "A steady social presence that shows real people using your product, so new visitors feel safe buying.",
     button: "Explore social media marketing",
+    to: "/social-media-marketing-agency",
   },
   {
     title: "A store that is easy to buy from",
@@ -2140,6 +2141,203 @@ const metaAdsAgencyContent = {
   return metaAdsAgencyContent;
 }
 
+function loadSocialMedia() {
+const reasons = [
+  {
+    title: "Posts that look good but give no reason to buy",
+    text: "A nice photo does not tell a shopper why your product is better or what to do next. Every post we plan has one clear message and one clear next step.",
+  },
+  {
+    title: "No link between the post and the store",
+    text: "If a viewer has to search for your product, most will give up. We add product tags, links, and clear calls to action so a post leads straight to the right page.",
+  },
+  {
+    title: "Content made for the brand, not the buyer",
+    text: "Posts about your team and your logo rarely help a shopper decide. We build content around the questions, doubts, and wishes your buyers actually have.",
+  },
+];
+
+const services = [
+  {
+    title: "Content strategy built on your buyers",
+    text: "We study your customers, your competitors, and your best products, then plan the topics and formats that suit them.",
+  },
+  {
+    title: "Reels and short video",
+    text: "Short videos that show your product in use, answer common questions, and keep people watching to the end.",
+  },
+  {
+    title: "Creator and customer content",
+    text: "Posts from creators and real customers show your product in real life, which builds trust faster than brand posts alone.",
+  },
+  {
+    title: "Community and replies",
+    text: "Comments and messages are answered quickly and in your brand's voice, because a fast reply often decides whether someone buys.",
+  },
+  {
+    title: "Instagram and Facebook shops",
+    text: "Your products are tagged in posts and set up in your shop, so shoppers can go from a post to checkout in a few taps.",
+  },
+  {
+    title: "Reporting that links posts to orders",
+    text: "You see which posts bring visitors and orders to your store, not just which ones got likes.",
+  },
+];
+
+const contentMix = [
+  {
+    title: "Discover: content that reaches new people",
+    text: "Reels, trends, and useful tips that introduce your brand to people who do not know you yet.",
+  },
+  {
+    title: "Trust: proof that your product works",
+    text: "Reviews, creator posts, results, and behind-the-scenes stories that remove doubt.",
+  },
+  {
+    title: "Decide: content that helps them choose",
+    text: "Product demos, comparisons, and answers to common questions that help a shopper pick with confidence.",
+  },
+  {
+    title: "Return: reasons to come back",
+    text: "Offers, restock alerts, and new launches that bring past buyers back for another order.",
+  },
+];
+
+const sellPoints = [
+  {
+    title: "People search on Instagram now",
+    text: "Shoppers type what they need into Instagram's search, so captions, profile names, and on-screen text use the words your buyers look for.",
+  },
+  {
+    title: "The first three seconds decide everything",
+    text: "Short videos win or lose attention almost immediately, so every Reel opens with the product, a question, or a result.",
+  },
+  {
+    title: "Shopping tags shorten the path to buy",
+    text: "Tagged products let a shopper go from a post to your product page in one tap, which means fewer steps and fewer drop-offs.",
+  },
+];
+
+const metrics = [
+  {
+    title: "Reach that matches your buyers",
+    text: "Whether your posts reach the kind of people who buy from you, not just a large number of people.",
+  },
+  {
+    title: "Saves and shares, not just likes",
+    text: "Saves and shares show that people found a post useful enough to keep or pass on.",
+  },
+  {
+    title: "Visits and orders from social",
+    text: "How many people click through to your store and how many of them order, tracked by link.",
+  },
+  {
+    title: "Which content earns the most",
+    text: "The topics and formats that bring the best results, so next month's plan leans on them.",
+  },
+];
+
+const categories = [
+  {
+    title: "FMCG & Consumer Brands",
+    text: "Everyday-use videos, simple recipes, and bundle offers that fit into daily life.",
+  },
+  {
+    title: "Food & Beverage",
+    text: "Close-up food videos, recipes, and festive content that make people hungry and ready to order.",
+  },
+  {
+    title: "Health & Wellness",
+    text: "Educational posts and honest stories, written carefully to follow platform rules on health claims.",
+  },
+  {
+    title: "Fashion & Apparel",
+    text: "Styling Reels, try-ons, and lookbooks that show how clothes look and fit on real people.",
+  },
+  {
+    title: "Lifestyle & Consumer Products",
+    text: "Gifting ideas, home setups, and everyday-use content that shows the product in a real setting.",
+  },
+];
+
+const faqs = [
+  {
+    question: "Which platforms should a D2C brand focus on?",
+    answer:
+      "Most D2C brands start with Instagram, because it combines short video, shopping tags, and creators, and then add Facebook and YouTube Shorts as they grow. The right mix depends on where your buyers spend their time.",
+  },
+  {
+    question: "How long does social media marketing take to show results?",
+    answer:
+      "Reach and engagement often improve in the first one to two months, while steady orders usually take three months or more, because trust builds slowly. Results depend on your product, your price, and how consistently you post.",
+  },
+  {
+    question: "Do you run ecommerce social media marketing ads as well?",
+    answer:
+      "Yes. Organic posts build trust, and paid ads on Meta help you reach more people, so we plan both together.",
+  },
+  {
+    question: "Who owns my social media accounts and content?",
+    answer:
+      "You do. Your accounts stay in your name, and GrowBrandz works through admin or partner access that you can remove at any time. The photos and videos made for your brand belong to your brand.",
+  },
+  {
+    question: "How do I choose the best social media agency for my D2C brand?",
+    answer:
+      "Look for a social media agency that works with D2C brands, shows posts and results from stores like yours, and connects content to orders. The best agency explains its plan in plain words and gives you a clear monthly report.",
+  },
+];
+
+const socialMediaContent = {
+  path: "/social-media-marketing-agency",
+  seo: {
+    title: "Social Media Marketing Agency for D2C Brands",
+    description:
+      "GrowBrandz is a social media marketing agency for D2C brands in India. We plan, create, and post content that brings buyers to your store.",
+  },
+  faqTitle: "Social media marketing questions D2C founders ask",
+  faqs,
+  heroTitle: (
+    <>
+      Social media marketing agency
+      <br />
+      for D2C brands, built to sell
+    </>
+  ),
+  heroLead:
+    "GrowBrandz is a social media marketing agency for D2C brands in India. We plan your content, make it, post it, and connect it to your store, so your social media brings orders and not only likes. Good D2C social media marketing gives people a reason to follow, trust, and buy, and that is how we build every plan.",
+  reasonsTitle: "Why most D2C social media pages do not sell",
+  reasonsLead:
+    "Most D2C brands post often but see few orders, and the cause is usually one of three problems. Here is what we see most.",
+  reasons,
+  servicesTitle: "Our social media marketing services for D2C brands",
+  servicesLead:
+    "Our social media marketing services cover everything a D2C brand needs to be found, trusted, and bought from on Instagram and Facebook. As a social media marketing company for ecommerce brands, we run them as one plan.",
+  services,
+  mixTitle: "A content mix that moves buyers from interest to order",
+  mixLead:
+    "Not every post should sell directly. A healthy D2C feed has four kinds of content, and each one has its own job.",
+  contentMix,
+  sellTitle: "How social media sells for your store in 2027",
+  sellLead:
+    "Social media is where many shoppers now find products, so how your content is found and shared matters more than ever.",
+  sellPoints,
+  metricsTitle: "How we measure social media results for D2C brands",
+  metricsLead:
+    "Likes are easy to count, but they do not show whether your social media marketing is working. We track four things instead.",
+  metrics,
+  auditTitle: "See what your social media could be selling",
+  auditLead:
+    "Share your Instagram handle and store link. We will review your recent posts and tell you the first three changes we would make to bring in more orders.",
+  categoriesTitle: "How social media works for each D2C category",
+  categoriesLead:
+    "Buyers in each category follow and trust different kinds of content, so the plan is built around yours.",
+  categories,
+};
+
+  return socialMediaContent;
+}
+
 const servicePageContent = {
   d2cPerformance: loadD2cPerformance(),
   d2cWhatsapp: loadD2cWhatsapp(),
@@ -2149,6 +2347,7 @@ const servicePageContent = {
   shopifyWebsite: loadShopifyWebsite(),
   googleAds: loadGoogleAds(),
   metaAds: loadMetaAds(),
+  socialMedia: loadSocialMedia(),
 };
 
 export function getServicePageContent(page) {

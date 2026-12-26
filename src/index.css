@@ -3037,6 +3037,7 @@ html.form-modal-open body {
   font-size: 0.9vw;
   font-weight: 400;
   line-height: 140%;
+  justify-content: flex-start;
 }
 
 .footerSiteMap .leftColumn .footerSoonItem {
@@ -16106,7 +16107,9 @@ html body .ewdPage .d2cStories h2 *,
 html body .shopPage .d2cStories h2,
 html body .shopPage .d2cStories h2 *,
 html body .googleAdsPage .d2cStories h2,
-html body .googleAdsPage .d2cStories h2 * {
+html body .googleAdsPage .d2cStories h2 *,
+html body .socialPage .d2cStories h2,
+html body .socialPage .d2cStories h2 * {
   font-family: "Signate", sans-serif;
   font-size: 5.694vw !important;
   line-height: normal !important;
@@ -16126,7 +16129,9 @@ html body .ewdPage .d2cStories > p,
 html body .shopPage .d2cStories > .d2cLead,
 html body .shopPage .d2cStories > p,
 html body .googleAdsPage .d2cStories > .d2cLead,
-html body .googleAdsPage .d2cStories > p {
+html body .googleAdsPage .d2cStories > p,
+html body .socialPage .d2cStories > .d2cLead,
+html body .socialPage .d2cStories > p {
   width: min(46vw, 680px);
   max-width: none;
   text-align: center;
@@ -16143,7 +16148,9 @@ html body .shopPage .homeFAQ h2 *,
 html body .googleAdsPage .homeFAQ h2,
 html body .googleAdsPage .homeFAQ h2 *,
 html body .metaAdsPage .homeFAQ h2,
-html body .metaAdsPage .homeFAQ h2 * {
+html body .metaAdsPage .homeFAQ h2 *,
+html body .socialPage .homeFAQ h2,
+html body .socialPage .homeFAQ h2 * {
   font-family: "Signate", sans-serif;
   font-size: clamp(28px, 2.4vw, 36px) !important;
   line-height: 110% !important;
@@ -16167,7 +16174,9 @@ html body .shopPage .homeFAQ .faqQuestion *,
 html body .googleAdsPage .homeFAQ .faqQuestion,
 html body .googleAdsPage .homeFAQ .faqQuestion *,
 html body .metaAdsPage .homeFAQ .faqQuestion,
-html body .metaAdsPage .homeFAQ .faqQuestion * {
+html body .metaAdsPage .homeFAQ .faqQuestion *,
+html body .socialPage .homeFAQ .faqQuestion,
+html body .socialPage .homeFAQ .faqQuestion * {
   font-family: "Signate", sans-serif;
   font-size: 2.014vw !important;
 }
@@ -16177,7 +16186,8 @@ html body .ecomPage .homeFAQ,
 html body .ewdPage .homeFAQ,
 html body .shopPage .homeFAQ,
 html body .googleAdsPage .homeFAQ,
-html body .metaAdsPage .homeFAQ {
+html body .metaAdsPage .homeFAQ,
+html body .socialPage .homeFAQ {
   padding: 4.5vw 4vw 6vw;
 }
 
@@ -16191,7 +16201,9 @@ html body .metaAdsPage .homeFAQ {
   html body .shopPage .d2cStories h2,
   html body .shopPage .d2cStories h2 *,
   html body .googleAdsPage .d2cStories h2,
-  html body .googleAdsPage .d2cStories h2 * {
+  html body .googleAdsPage .d2cStories h2 *,
+  html body .socialPage .d2cStories h2,
+  html body .socialPage .d2cStories h2 * {
     font-size: 41px !important;
     line-height: 110% !important;
     width: 100%;
@@ -16208,7 +16220,9 @@ html body .metaAdsPage .homeFAQ {
   html body .googleAdsPage .homeFAQ h2,
   html body .googleAdsPage .homeFAQ h2 *,
   html body .metaAdsPage .homeFAQ h2,
-  html body .metaAdsPage .homeFAQ h2 * {
+  html body .metaAdsPage .homeFAQ h2 *,
+  html body .socialPage .homeFAQ h2,
+  html body .socialPage .homeFAQ h2 * {
     font-size: 26px !important;
     line-height: 110% !important;
     width: 100% !important;
@@ -16224,7 +16238,9 @@ html body .metaAdsPage .homeFAQ {
   html body .shopPage .d2cStories > .d2cLead,
   html body .shopPage .d2cStories > p,
   html body .googleAdsPage .d2cStories > .d2cLead,
-  html body .googleAdsPage .d2cStories > p {
+  html body .googleAdsPage .d2cStories > p,
+  html body .socialPage .d2cStories > .d2cLead,
+  html body .socialPage .d2cStories > p {
     width: 100%;
     font-size: 16px;
   }
@@ -16240,7 +16256,9 @@ html body .metaAdsPage .homeFAQ {
   html body .googleAdsPage .homeFAQ .faqQuestion,
   html body .googleAdsPage .homeFAQ .faqQuestion *,
   html body .metaAdsPage .homeFAQ .faqQuestion,
-  html body .metaAdsPage .homeFAQ .faqQuestion * {
+  html body .metaAdsPage .homeFAQ .faqQuestion *,
+  html body .socialPage .homeFAQ .faqQuestion,
+  html body .socialPage .homeFAQ .faqQuestion * {
     font-size: 22px !important;
   }
 
@@ -16249,7 +16267,8 @@ html body .metaAdsPage .homeFAQ {
   html body .ewdPage .homeFAQ,
   html body .shopPage .homeFAQ,
   html body .googleAdsPage .homeFAQ,
-  html body .metaAdsPage .homeFAQ {
+  html body .metaAdsPage .homeFAQ,
+  html body .socialPage .homeFAQ {
     padding: 48px 20px 64px;
   }
 }
@@ -17708,5 +17727,762 @@ html body .metaAdsPage .homeFAQ {
     transition: none;
     transform: none;
     opacity: 1;
+  }
+}
+
+/* src/pages/social-media-marketing.css */
+.socialPage {
+  --social-ink: #2d2323;
+  --social-purple: #6842ef;
+  --social-yellow: #ffd703;
+  --social-pink: #ec4899;
+  --social-peach: #fff2ec;
+  color: var(--social-ink);
+  background: #fff;
+}
+
+.socialPage .socialHero h1,
+.socialPage .socialRecall h2,
+.socialPage .socialRecall h3,
+.socialPage .socialRecall p,
+.socialPage .socialWork h2,
+.socialPage .socialWork h3,
+.socialPage .socialWork p,
+.socialPage .socialCampaign h2,
+.socialPage .socialCampaign h3,
+.socialPage .socialCampaign p,
+.socialPage .socialSell h2,
+.socialPage .socialSell h3,
+.socialPage .socialSell p,
+.socialPage .socialStrategy h2,
+.socialPage .socialStrategy h3,
+.socialPage .socialStrategy p,
+.socialPage .socialAudit h2,
+.socialPage .socialAudit p,
+.socialPage .socialCategories h2,
+.socialPage .socialCategories h3,
+.socialPage .socialCategories p,
+.socialPage .socialLead {
+  width: auto;
+}
+
+.socialPage .socialHero h1,
+.socialPage .socialRecall h2,
+.socialPage .socialWork h2,
+.socialPage .socialCampaign h2,
+.socialPage .socialSell h2,
+.socialPage .socialStrategy h2,
+.socialPage .socialAudit h2,
+.socialPage .socialCategories h2 {
+  font-family: "Signate", "Poppins", sans-serif;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.socialHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(14rem, 0.62fr);
+  gap: 3.5rem;
+  align-items: center;
+  padding-top: 8.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.socialHero h1 {
+  max-width: none;
+  font-size: clamp(2.4rem, 4.1vw, 3.75rem);
+  line-height: 0.98;
+}
+
+.socialLead,
+.socialSectionHead p,
+.socialStrategyCopy p,
+.socialRecallBoards p,
+.socialWorkGrid p,
+.socialMixList p,
+.socialSellList p,
+.socialMetricList p,
+.socialAudit p,
+.socialCategoryList p {
+  color: #474747;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.socialLead {
+  max-width: 38rem;
+  margin-top: 1.25rem;
+}
+
+.socialActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.4rem;
+  align-items: center;
+  margin-top: 1.8rem;
+}
+
+.socialButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.35rem;
+  background: var(--social-yellow);
+  color: var(--social-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.socialTextLink {
+  color: var(--social-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.socialHeroVisual {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 22rem);
+  margin: 0;
+}
+
+.socialHeroVisual::before {
+  content: "";
+  position: absolute;
+  inset: 1.4rem -1.1rem -1.1rem 1.6rem;
+  border-radius: 2.2rem;
+  background: var(--social-yellow);
+}
+
+.socialHeroVisual img,
+.socialCampaignVisual img,
+.socialStrategyVisual img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.socialHeroVisual img {
+  width: 100%;
+  height: auto;
+  max-height: 26rem;
+  aspect-ratio: 4 / 5;
+  border-radius: 2rem;
+}
+
+.socialRecall {
+  padding: 3.6rem 0 3.8rem;
+  background: var(--social-peach);
+}
+
+.socialSectionHead {
+  max-width: 46rem;
+  margin-bottom: 1.6rem;
+}
+
+.socialRecall .socialSectionHead,
+.socialWork .socialSectionHead,
+.socialCampaign .socialSectionHead,
+.socialSell .socialSectionHead,
+.socialCategories .socialSectionHead {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.socialSectionHead h2,
+.socialStrategyCopy h2,
+.socialAudit h2 {
+  font-size: clamp(2rem, 3.4vw, 3.3rem);
+  line-height: 1.05;
+}
+
+.socialSectionHead p {
+  margin-top: 0.75rem;
+}
+
+.socialRecallBoards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+}
+
+.socialRecallBoards article {
+  position: relative;
+  overflow: hidden;
+  min-height: 16.5rem;
+  padding: 1.5rem 1.4rem 1.5rem;
+  border-radius: 1.8rem 1.8rem 1.8rem 0.4rem;
+  background: #fff;
+}
+
+.socialRecallBoards article:nth-child(2) {
+  background: var(--social-yellow);
+  border-radius: 1.8rem;
+  transform: translateY(1.1rem);
+}
+
+.socialRecallBoards article:nth-child(3) {
+  background: var(--social-ink);
+  color: #fff;
+  border-radius: 0.4rem 1.8rem 1.8rem 1.8rem;
+}
+
+.socialRecallBoards span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-bottom: 1.15rem;
+  border-radius: 1rem;
+  background: #efe9ff;
+  color: var(--social-purple);
+}
+
+.socialRecallBoards span svg,
+.socialWorkGrid span svg,
+.socialMixList span svg,
+.socialCategoryList span svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.socialRecallBoards article:nth-child(2) span {
+  background: #fff;
+  color: var(--social-ink);
+}
+
+.socialRecallBoards article:nth-child(3) span {
+  background: rgba(255, 215, 3, 0.16);
+  color: var(--social-yellow);
+}
+
+.socialRecallBoards article:nth-child(3) p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.socialWorkGrid span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  flex: 0 0 auto;
+  border-radius: 0.7rem;
+  background: var(--social-yellow);
+  color: var(--social-ink);
+}
+
+.socialSellList span {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: var(--social-purple);
+  font-family: "Signate", "Poppins", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+.socialRecallBoards h3,
+.socialWorkGrid h3,
+.socialMixList h3,
+.socialSellList h3,
+.socialMetricList h3,
+.socialCategoryList h3 {
+  margin-bottom: 0.55rem;
+  font-family: "Signate", "Poppins", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.socialWork {
+  padding-top: 4.4rem;
+  padding-bottom: 4.2rem;
+}
+
+.socialWorkGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.socialWorkGrid li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  padding: 1.15rem 1.15rem 1.2rem;
+  border: 1.5px solid rgba(45, 35, 35, 0.1);
+  border-radius: 1.2rem;
+  background: #fff;
+}
+
+.socialWorkGrid li:nth-child(odd) {
+  background: var(--social-peach);
+}
+
+.socialWorkGrid h3 {
+  font-size: 1.35rem;
+}
+
+.socialWorkAction {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.4rem;
+}
+
+.socialCampaign {
+  padding: 4.4rem 0 5rem;
+  background: #fff;
+}
+
+.socialCampaignInner {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.socialCampaignVisual,
+.socialStrategyVisual {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 2rem;
+}
+
+.socialCampaignVisual {
+  position: relative;
+  overflow: visible;
+  padding: 0 0.7rem 0.7rem 0;
+}
+
+.socialCampaignVisual::before {
+  content: "";
+  position: absolute;
+  inset: 1rem 0 0 1.1rem;
+  border-radius: 2.2rem;
+  background: var(--social-yellow);
+}
+
+.socialCampaignVisual img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: 20.5rem;
+  aspect-ratio: 16 / 6.4;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: 2rem;
+}
+
+.socialMixList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0 0 0.7rem;
+  list-style: none;
+}
+
+.socialMixList li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  min-height: 0;
+  padding: 1.2rem 1.15rem 1.3rem;
+  border-radius: 1.6rem 1.6rem 1.6rem 0.45rem;
+  background: var(--social-peach);
+}
+
+.socialMixList li:nth-child(2) {
+  background: var(--social-yellow);
+  border-radius: 1.6rem;
+  transform: translateY(0.7rem);
+}
+
+.socialMixList li:nth-child(3) {
+  background: #fff;
+  border: 1.5px solid rgba(45, 35, 35, 0.1);
+}
+
+.socialMixList li:nth-child(4) {
+  background: var(--social-ink);
+  color: #fff;
+  border-radius: 0.45rem 1.6rem 1.6rem 1.6rem;
+}
+
+.socialMixList span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 0.85rem;
+  background: #fff;
+  color: var(--social-ink);
+}
+
+.socialMixList li:nth-child(1) span {
+  background: #efe9ff;
+  color: var(--social-purple);
+}
+
+.socialMixList li:nth-child(2) span {
+  background: #fff;
+}
+
+.socialMixList li:nth-child(4) span {
+  background: rgba(255, 215, 3, 0.16);
+  color: var(--social-yellow);
+}
+
+.socialMixList li:nth-child(4) p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.socialMetricList {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.socialMetricList article {
+  padding-top: 0.95rem;
+  border-top: 2px solid rgba(45, 35, 35, 0.16);
+}
+
+.socialMixList h3,
+.socialMetricList h3 {
+  font-size: 1.35rem;
+}
+
+.socialMixList h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.28rem;
+}
+
+.socialMixList p {
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.socialSell {
+  padding: 4.5rem 0;
+  background: var(--social-peach);
+}
+
+.socialSellList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+  align-items: stretch;
+}
+
+.socialSellList article {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  height: 100%;
+  padding-top: 1.1rem;
+  border-top: 3px solid var(--social-ink);
+}
+
+.socialSellList h3 {
+  min-height: 2.2em;
+}
+
+.socialStrategy {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.9fr) minmax(0, 1.05fr);
+  gap: 2.8rem;
+  align-items: stretch;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.socialStrategyCopy p {
+  margin: 1rem 0 1.6rem;
+}
+
+.socialStrategyVisual {
+  height: 100%;
+  min-height: 32rem;
+}
+
+.socialStrategyVisual img {
+  width: 100%;
+  height: 100%;
+  min-height: 32rem;
+  object-fit: cover;
+  border-radius: 2rem 5rem 2rem 2rem;
+}
+
+.socialAudit {
+  padding: 4.2rem 0;
+  background: var(--social-yellow);
+}
+
+.socialAuditInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto;
+  gap: 2rem;
+  align-items: end;
+}
+
+.socialAudit p {
+  max-width: 40rem;
+  margin-top: 0.9rem;
+}
+
+.socialAudit .socialButton {
+  background: var(--social-ink);
+  color: #fff;
+}
+
+.socialCategories {
+  padding-top: 4.6rem;
+  padding-bottom: 5rem;
+}
+
+.socialCategoryList {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.socialCategoryList article {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  padding: 1.3rem 1.25rem 1.35rem;
+  border-radius: 1.6rem;
+  background: #fff;
+}
+
+.socialCategoryList article:nth-child(1),
+.socialCategoryList article:nth-child(2) {
+  grid-column: span 3;
+}
+
+.socialCategoryList article:nth-child(3),
+.socialCategoryList article:nth-child(4),
+.socialCategoryList article:nth-child(5) {
+  grid-column: span 2;
+}
+
+.socialCategoryList article:nth-child(1) {
+  background: var(--social-peach);
+}
+
+.socialCategoryList article:nth-child(2) {
+  background: var(--social-yellow);
+}
+
+.socialCategoryList article:nth-child(3) {
+  background: #fff;
+  border: 1.5px solid rgba(45, 35, 35, 0.1);
+}
+
+.socialCategoryList article:nth-child(4) {
+  background: var(--social-ink);
+  color: #fff;
+}
+
+.socialCategoryList article:nth-child(5) {
+  background: #efe9ff;
+}
+
+.socialCategoryList span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 0.85rem;
+  background: #fff;
+  color: var(--social-ink);
+}
+
+.socialCategoryList article:nth-child(1) span {
+  background: #efe9ff;
+  color: var(--social-purple);
+}
+
+.socialCategoryList article:nth-child(3) span,
+.socialCategoryList article:nth-child(5) span {
+  background: #fff;
+  color: var(--social-purple);
+}
+
+.socialCategoryList article:nth-child(4) span {
+  background: rgba(255, 215, 3, 0.16);
+  color: var(--social-yellow);
+}
+
+.socialCategoryList article:nth-child(4) p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.socialCategoryList h3 {
+  margin-bottom: 0;
+  font-size: 1.45rem;
+}
+
+.socialCategoryList p {
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 980px) {
+  .socialHero,
+  .socialStrategy,
+  .socialRecallBoards,
+  .socialWorkGrid,
+  .socialSellList,
+  .socialAuditInner {
+    grid-template-columns: 1fr;
+  }
+
+  .socialSellList h3 {
+    min-height: 0;
+  }
+
+  .socialCategoryList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .socialCategoryList article:nth-child(1),
+  .socialCategoryList article:nth-child(2),
+  .socialCategoryList article:nth-child(3),
+  .socialCategoryList article:nth-child(4),
+  .socialCategoryList article:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .socialCategoryList article:nth-child(5) {
+    grid-column: span 2;
+  }
+
+  .socialRecallBoards article:nth-child(2),
+  .socialMixList li:nth-child(2) {
+    transform: none;
+  }
+
+  .socialMixList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .socialHero {
+    padding-top: 7.2rem;
+    gap: 2.2rem;
+  }
+
+  .socialHero h1 {
+    max-width: none;
+    font-size: clamp(1.9rem, 4.8vw, 2.6rem);
+  }
+
+  .socialHeroVisual {
+    justify-self: start;
+    width: min(100%, 20rem);
+  }
+
+  .socialHeroVisual img {
+    max-height: 24rem;
+  }
+
+  .socialCampaignVisual img {
+    max-height: 16.5rem;
+    aspect-ratio: 16 / 9;
+  }
+
+  .socialStrategyVisual,
+  .socialStrategyVisual img {
+    min-height: 26rem;
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .socialHero h1 {
+    font-size: clamp(1.45rem, 6.2vw, 1.75rem);
+  }
+
+  .socialHero,
+  .socialRecall,
+  .socialWork,
+  .socialCampaign,
+  .socialSell,
+  .socialStrategy,
+  .socialAudit,
+  .socialCategories {
+    padding-bottom: 3.2rem;
+  }
+
+  .socialHero,
+  .socialStrategy {
+    gap: 0;
+  }
+
+  .socialHeroVisual,
+  .socialStrategyVisual {
+    display: none;
+  }
+
+  .socialCampaignVisual {
+    padding: 0 0.45rem 0.5rem 0;
+  }
+
+  .socialCampaignVisual::before {
+    inset: 0.65rem 0 0 0.7rem;
+    border-radius: 1.5rem;
+  }
+
+  .socialCampaignVisual img {
+    border-radius: 1.4rem;
+  }
+
+  .socialMixList,
+  .socialCategoryList {
+    grid-template-columns: 1fr;
+  }
+
+  .socialCategoryList article:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .socialMixList li {
+    min-height: 0;
+    padding: 1.05rem 1rem 1.1rem;
+  }
+
+  .socialCampaignVisual img {
+    min-height: 0;
+    max-height: 14.5rem;
+  }
+
+  .socialRecallBoards article {
+    min-height: 0;
+  }
+
+  .socialRecallBoards h3,
+  .socialWorkGrid h3,
+  .socialSellList h3,
+  .socialCategoryList h3 {
+    font-size: 1.4rem;
+  }
+
+  .socialMixList h3,
+  .socialMetricList h3 {
+    font-size: 1.2rem;
   }
 }
