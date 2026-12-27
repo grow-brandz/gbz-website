@@ -31,3 +31,4 @@ export async function render(url, initialData = null) {
 
 export { getServerData } from "./ssr/getServerData.js";
 export { serializeState } from "./ssr/serialize.js";
+export { collectHeadTags } from "./ssr/collectHeadTags.js";

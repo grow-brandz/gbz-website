@@ -1,6 +1,9 @@
 node_modules/
 dist/
 
+# Local Cursor agent instructions (not committed)
+AGENTS.md
+
 .env
 .env.*
 !.env.example

@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import ContactFormModal from "../components/contactFormModal";
-import { PageSeo } from "../components/PageSeo";
 import GrowthStories from "../components/GrowthStories";
 import JaferSection from "../components/JaferSection";
 import ServiceFaq from "../components/ServiceFaq";
@@ -13,30 +11,23 @@ import ewdHeroDesktop from "../assets/img/ecommerce/ewd-hero-desktop.jpg";
 import ewdHeroPhone from "../assets/img/ecommerce/ewd-hero-phone.jpg";
 import beautyProducts from "../assets/img/ecommerce/beauty-products.jpg";
 import fashionRack from "../assets/img/ecommerce/fashion-rack.jpg";
-import fashionHero from "../assets/img/ecommerce/fashion-hero.jpg";
-import productListing from "../assets/img/ecommerce/product-listing.jpg";
-import checkoutMobile from "../assets/img/ecommerce/checkout-mobile.jpg";
 import electronics from "../assets/img/ecommerce/electronics.jpg";
 import platformChoice from "../assets/img/ecommerce/ewd-platform-choice.jpg";
-import razorpayLogo from "../assets/img/razorpay.png";
-import paytmLogo from "../assets/img/paytm.png";
-import cashfreeLogo from "../assets/img/cashfree.png";
-import shiprocketLogo from "../assets/img/shiprocket.png";
-import googlepayLogo from "../assets/img/googlepay.png";
-import payuLogo from "../assets/img/payu.png";
-import zamZamLogo from "../assets/brands/zam-zam.png";
-import rioGrandeLogo from "../assets/brands/rio-grande.png";
-import earsLogoImage from "../assets/brands/ears-lovingly.png";
-import dripLogo from "../assets/brands/drip.png";
-import veeVeeLogo from "../assets/brands/vee-vee.png";
+import { getServicePageContent } from "../content/servicePageContent";
+import { ServicePageContent } from "../components/ServicePageContent";
 
-const clientBrands = [
-  { name: "Zam Zam", logo: zamZamLogo },
-  { name: "Rio Grande", logo: rioGrandeLogo },
-  { name: "Ears Lovingly", logo: earsLogoImage },
-  { name: "Drip", logo: dripLogo },
-  { name: "Vee Vee", logo: veeVeeLogo },
-];
+const {
+  clientBrands,
+  includes,
+  services,
+  reasons,
+  platforms,
+  phases,
+  categories,
+  faqs,
+  integrationPartners,
+  faqTitle,
+} = getServicePageContent("ecommerceWebsite");
 
 function Icon({ children }) {
   return (
@@ -53,279 +44,6 @@ function Icon({ children }) {
     </svg>
   );
 }
-
-const PAGE_PATH = "/ecommerce-website-development";
-
-const includes = [
-  {
-    title: "Store design and user experience",
-    text: "How your store looks and feels, from the home page to the product pages and the cart. Good ecommerce web design services make products easy to find and the next step obvious, especially on a mobile device.",
-    tone: "tall",
-    image: fashionHero,
-    icon: (
-      <Icon>
-        <rect x="4" y="5" width="16" height="14" rx="2" />
-        <path d="M4 9h16M8 13h4" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Store development and admin",
-    text: "The code and tools behind the design. This covers your product catalogue, search and filters, discount codes, order management and a simple admin panel you can run yourself.",
-    tone: "yellow",
-    image: productListing,
-    icon: (
-      <Icon>
-        <path d="M8 8l-4 4 4 4M16 8l4 4-4 4" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Payments, shipping and integrations",
-    text: "UPI, cards and cash on delivery are connected, along with your courier partners, GST invoices and the tools you already use. Orders then move from checkout to doorstep without manual work.",
-    tone: "pink",
-    image: checkoutMobile,
-    icon: (
-      <Icon>
-        <rect x="3" y="6" width="18" height="12" rx="2" />
-        <path d="M3 10h18M7 15h4" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Testing, launch and support",
-    text: "Every page, payment, and device is checked before launch. After that, the store is handed over, and we stay available if something needs fixing.",
-    tone: "span2",
-    icon: (
-      <Icon>
-        <path d="M8 12l2.5 2.5L16 9" />
-        <circle cx="12" cy="12" r="8" />
-      </Icon>
-    ),
-  },
-];
-
-const services = [
-  {
-    title: "New store development",
-    text: "Build a new online store from scratch, from the first design to the day it goes live.",
-    icon: (
-      <Icon>
-        <path d="M6 9h12l-1 10H7L6 9z" />
-        <path d="M9 9V7a3 3 0 0 1 6 0v2" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Store redesign",
-    text: "Give an older store a cleaner look and an easier path to checkout, without losing what already works.",
-    icon: (
-      <Icon>
-        <path d="M4 12a8 8 0 0 1 13.5-5.8" />
-        <path d="M16 4v4h-4" />
-        <path d="M20 12a8 8 0 0 1-13.5 5.8" />
-        <path d="M8 20v-4h4" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Platform migration",
-    text: "Move your store to a better platform, with your products, customers, and Google rankings carried across with care.",
-    icon: (
-      <Icon>
-        <path d="M4 7h7v10H4z" />
-        <path d="M13 12h6" />
-        <path d="M16 9l3 3-3 3" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Custom features and integrations",
-    text: "Add what your store is missing, such as subscriptions, bundles, size guides, loyalty points, or links to your inventory and shipping tools.",
-    icon: (
-      <Icon>
-        <path d="M12 4v16M4 12h16" />
-        <circle cx="12" cy="12" r="8" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Speed and conversion fixes",
-    text: "Find what slows your store down or makes shoppers leave, then fix the pages and steps that matter most.",
-    icon: (
-      <Icon>
-        <path d="M5 16a7 7 0 1 1 14 0" />
-        <path d="M12 13l3-3" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Store care and support",
-    text: "Monthly help to keep your store updated, secure, and running smoothly, so a small issue never costs you a sale.",
-    icon: (
-      <Icon>
-        <path d="M12 4l7 3v5c0 4.2-2.8 6.8-7 8-4.2-1.2-7-3.8-7-8V7l7-3z" />
-      </Icon>
-    ),
-  },
-];
-
-const reasons = [
-  {
-    title: "Built by a marketing team",
-    text: "GrowBrandz also runs ads, search, and messages for top ecommerce brands in India. Your store is built by people who know how visitors arrive and what makes them buy, and pages are planned around what shoppers click, not just how they look.",
-  },
-  {
-    title: "Product pages ready for Google and AI search",
-    text: "Clean page structure, complete product details, and the right markup help your products show up in Google and in AI search like ChatGPT, Claude, Perplexity and more. This is set up while the store is built, not added later.",
-  },
-  {
-    title: "Fast and smooth on every device",
-    text: "Most shoppers browse on a mobile device, so every page is built mobile first and tested on different screens and slower networks. A fast store also keeps visitors from leaving before they see your product.",
-  },
-  {
-    title: "A checkout made for Indian shoppers",
-    text: "UPI, cards, wallets, and cash on delivery sit in a short checkout with PIN code checks, so shoppers do not give up halfway.",
-  },
-  {
-    title: "Tracking ready for marketing from day one",
-    text: "Your analytics and ad tracking are set up before launch, so from the first order you can see where your buyers came from.",
-  },
-  {
-    title: "You own your store and its code",
-    text: "The store, the domain, and the code all belong to you from the first day, so changing partners later never means starting over.",
-  },
-];
-
-const platforms = [
-  {
-    title: "Hosted store platforms",
-    text: "Platforms like Shopify look after the technical side for you. They suit most D2C brands that want to launch quickly and keep the store easy to manage.",
-  },
-  {
-    title: "WordPress with WooCommerce",
-    text: "A good fit if you already run a WordPress site or want full control over content and features. It needs more care with hosting, updates, and speed.",
-  },
-  {
-    title: "Custom-built stores",
-    text: "Best for stores with unusual needs, such as complex pricing, many product options, or links to your own systems. It takes longer to build and needs more upkeep.",
-  },
-];
-
-const phases = [
-  {
-    range: "1–2",
-    title: "Plan and design",
-    text: "We agree on what the store needs and map out the pages. Then you get design samples for the home page, a product page, and the checkout, and you approve a direction before any building starts.",
-  },
-  {
-    range: "3–5",
-    title: "Build and connect",
-    text: "The store is built on a private link that you can open at any time. Products, payments, shipping, and tracking are connected as we go, and you can review progress every week.",
-  },
-  {
-    range: "6",
-    title: "Test and go live",
-    text: "Every page, payment, and device is tested, and your team is shown how the admin works. The store then goes live on a day you choose, and you receive the logins and files on the same day.",
-  },
-];
-
-const categories = [
-  {
-    title: "FMCG & Consumer Brands",
-    text: "Bundles, pack sizes and easy reordering for products that customers buy again and again.",
-  },
-  {
-    title: "Food & Beverage",
-    text: "Pin code checks for delivery, subscriptions, and clear details on ingredients and shelf life.",
-  },
-  {
-    title: "Health & Wellness",
-    text: "Clear product information, trust signals and wording that stays within the advertising rules for health claims.",
-  },
-  {
-    title: "Fashion & Apparel",
-    text: "Size guides, clear returns information and image galleries that show fit and fabric.",
-  },
-  {
-    title: "Lifestyle & Consumer Products",
-    text: "Gift options, collections, and product pages that show the item in real use.",
-  },
-];
-
-const faqs = [
-  {
-    question: "What is ecommerce website development and what does it include?",
-    answer:
-      "Ecommerce website development, also called ecommerce web development, is the work of building an online store where customers can browse, pay, and place orders. Ecommerce web development services usually cover the design, the store's code and admin, payment and shipping connections, and testing before launch.",
-  },
-  {
-    question: "How much does ecommerce website development cost in India?",
-    answer:
-      "The cost depends on three things: the platform, how custom the design is, and how many features you need. GrowBrandz gives you a written scope and quote after a short call.",
-  },
-  {
-    question: "How long does it take to build an ecommerce website?",
-    answer:
-      "A typical store takes about six weeks from the first call to launch. A larger catalogue, custom features or a platform move can add time, and a clear plan with dates is agreed at the start.",
-  },
-  {
-    question: "Which platform is best for an Indian online store?",
-    answer:
-      "For most D2C brands, a hosted platform such as Shopify is the easiest way to launch and manage a store. WooCommerce suits brands that already use WordPress, and a custom build suits stores with unusual needs. The best choice depends on your products, your team and how fast you plan to grow.",
-  },
-  {
-    question: "Can you move my store without losing my Google rankings?",
-    answer:
-      "Yes, if the move is planned properly. Old page addresses are matched to the new ones, redirects are set up, and rankings are checked after the move. Some small movement is normal in the first few weeks.",
-  },
-  {
-    question: "Will my store work well on mobile?",
-    answer:
-      "Yes, stores are designed for phones first, then adapted for larger screens, and tested on different devices and networks before launch.",
-  },
-  {
-    question: "Are my customers' data and payments safe on my store?",
-    answer:
-      "Payments are handled by established payment gateways, so card details do not sit on your own server. Your store also gets an SSL certificate, regular backups, and security updates.",
-  },
-  {
-    question: "Do you offer support after launch?",
-    answer:
-      "Yes, after launch there is a support window for fixes, and you can continue with monthly care for updates, security, and improvements.",
-  },
-  {
-    question: "Do I need my own store if I sell on marketplaces?",
-    answer:
-      "Marketplaces bring buyers, but you do not own the customer or the data. Your own store lets you build your brand, keep customer details, and run your own offers, and many brands use both.",
-  },
-  {
-    question: "Can you add features to my existing store?",
-    answer:
-      "Yes, common additions include subscriptions, bundles, size guides, loyalty points, and links to inventory or shipping tools. We first check how your store was built, so new features do not slow it down.",
-  },
-];
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "GrowBrandz",
-  alternateName: "GrowBrandz D2C & Ecommerce Marketing Agency",
-  url: "https://growbrandz.com",
-  logo: "https://ik.imagekit.io/growbrandz/GROW%E2%80%A8BRANDZ.svg",
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+91-8012005000",
-    contactType: "customer service",
-    areaServed: "IN",
-    availableLanguage: ["en", "Hindi", "Tamil"],
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/growbrandz",
-    "https://growbrandz.com",
-    "https://www.instagram.com/grow_brandz",
-  ],
-};
 
 function useEwdReveal() {
   useEffect(() => {
@@ -354,15 +72,6 @@ function useEwdReveal() {
   }, []);
 }
 
-const integrationPartners = [
-  { name: "Razorpay", logo: razorpayLogo },
-  { name: "Paytm", logo: paytmLogo },
-  { name: "Cashfree", logo: cashfreeLogo },
-  { name: "Shiprocket", logo: shiprocketLogo },
-  { name: "Google Pay", logo: googlepayLogo },
-  { name: "PayU", logo: payuLogo },
-];
-
 function EcommerceWebsite() {
   const [formOpen, setFormOpen] = useState(false);
   const homeData = useSsrPageData("/", getHomeData);
@@ -372,32 +81,7 @@ function EcommerceWebsite() {
 
   return (
     <>
-      <PageSeo
-        title="Ecommerce Website Development Company in India | GrowBrandz"
-        description="GrowBrandz is an ecommerce website development company in India. We build fast online stores with UPI, COD, SEO, and tracking set up from day one."
-        path={PAGE_PATH}
-      />
-      <Helmet>
-        <meta name="robots" content="index, follow" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((item) => ({
-                "@type": "Question",
-                name: item.question,
-                acceptedAnswer: { "@type": "Answer", text: Array.isArray(item.answer) ? item.answer.join(" ") : item.answer },
-              })),
-            }),
-          }}
-        />
-      </Helmet>
+      <ServicePageContent page="ecommerceWebsite" />
 
       <main className="ewdPage">
         <section className="container ewdHero">
@@ -771,10 +455,7 @@ function EcommerceWebsite() {
           gridStroke="#000000"
         />
 
-        <ServiceFaq
-          title="Ecommerce website development questions founders ask"
-          items={faqs}
-        />
+        <ServiceFaq title={faqTitle} items={faqs} />
       </main>
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
     </>

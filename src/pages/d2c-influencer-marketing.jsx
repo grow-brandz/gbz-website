@@ -1,281 +1,28 @@
 import { useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Divider from "../components/divider";
 import LottieLoop from "../components/lottiecomp";
 import ContactFormModal from "../components/contactFormModal";
-import { PageSeo } from "../components/PageSeo";
 import GrowthStories from "../components/GrowthStories";
 import JaferSection from "../components/JaferSection";
 import ServiceFaq from "../components/ServiceFaq";
 import { getHomeData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
-import zamZamLogo from "../assets/brands/zam-zam.png";
-import rioGrandeLogo from "../assets/brands/rio-grande.png";
-import earsLogoImage from "../assets/brands/ears-lovingly.png";
-import dripLogo from "../assets/brands/drip.png";
-import veeVeeLogo from "../assets/brands/vee-vee.png";
 import { CategoryIcon } from "./d2c-performance-marketing.jsx";
+import { getServicePageContent } from "../content/servicePageContent";
+import { ServicePageContent } from "../components/ServicePageContent";
 
-const reel1 = "/media/video/brand-1.mp4";
-const reel2 = "/media/video/brand-2.mp4";
-const reel3 = "/media/video/brand-3.mp4";
-const reel4 = "/media/video/brand-4.mp4";
-const reel5 = "/media/video/brand-5.mp4";
-
-const PAGE_PATH = "/d2c-influencer-marketing";
-
-const brands = [
-  { name: "Zam Zam", logo: zamZamLogo },
-  { name: "Rio Grande", logo: rioGrandeLogo },
-  { name: "Ears Lovingly", logo: earsLogoImage },
-  { name: "Drip", logo: dripLogo },
-  { name: "Vee Vee", logo: veeVeeLogo },
-];
-
-const reels = [
-  {
-    src: reel1,
-    href: "https://www.instagram.com/reel/Deg_kEvCE56/?obrf=eDgxaTd1MnBsaWRp",
-    label: "Creator reel 1",
-  },
-  {
-    src: reel2,
-    href: "https://www.instagram.com/reel/DZrRMu-TNOR/?psln=MTJrdzB0cHBkNjJq",
-    label: "Creator reel 2",
-  },
-  {
-    src: reel3,
-    href: "https://www.instagram.com/reel/DW0kAaTznVc/?cplk=bjMyMXVuOWZqZTlo",
-    label: "Creator reel 3",
-  },
-  {
-    src: reel4,
-    href: "https://www.instagram.com/reel/DWs2qF8gHjc/?exln=bmU0ZjJ6dmI1bDZ4",
-    label: "Creator reel 4",
-  },
-  {
-    src: reel5,
-    href: "https://www.instagram.com/reel/DbfkUzQE5f8/?vrfl=dTJIOWVmc3F1dmJh",
-    label: "Creator reel 5",
-  },
-];
-
-const reasons = [
-  {
-    title: "We pick influencers your buyers already follow",
-    text: "We choose influencers by who follows them, not by how many follow them. If a creator's audience looks like your buyers, even a smaller account can bring you more orders than a famous one.",
-  },
-  {
-    title: "We brief creators so posts feel natural",
-    text: "We send each creator a short brief with your product details and the points that matter, then let them explain it their own way. People can tell when someone is reading a script, so we keep the brief light.",
-  },
-  {
-    title: "We follow every campaign through to sales",
-    text: "Likes are nice, but you are running a business. So we look at the orders each creator brings to your store, and that tells you who is worth working with again.",
-  },
-];
-
-const readiness = [
-  {
-    title: "Early customer reviews",
-    text: "Visitors from a creator's post will look for proof that other people like your product. Even a handful of honest reviews can help them decide.",
-  },
-  {
-    title: "A store page ready for traffic",
-    text: "If your pages load slowly or checkout takes too long, visitors leave quickly, and the creator's effort is wasted.",
-  },
-  {
-    title: "A test budget set aside",
-    text: "Keep a small amount for creator fees and free products, so you can try a few creators and see who works before you spend more.",
-  },
-];
-
-const services = [
-  {
-    title: "Finding the right influencer",
-    text: "Who you pick matters more than how much you pay. Micro influencers, with roughly 10,000 to 100,000 followers, are often a good place to start because their followers tend to trust their picks.",
-    points: [
-      "Creators of different sizes, matched to your goal and budget",
-      "Audience checks for real followers and real engagement",
-      "Past brand collaborations reviewed for fit",
-      "A shortlist with a reason for every choice",
-    ],
-  },
-  {
-    title: "Campaign plans and briefs",
-    text: "A good campaign starts with a plan you can read in two minutes. It covers what you want, how many creators you need, and what each one will make.",
-    points: [
-      "The goal and the number of creators needed",
-      "Content ideas for Reels, Stories, and videos",
-      "A posting calendar around your launches and festivals",
-      "Content formats matched to each creator's style",
-    ],
-  },
-  {
-    title: "Product seeding and gifting",
-    text: "Product seeding means sending your product free to creators and seeing who likes it enough to post. It is a gentle way to test creators before you pay them.",
-    points: [
-      "Gifting lists built around your product and audience",
-      "Product packs and delivery handled for you",
-      "Follow-ups so creators post on time",
-      "A record of which free products led to posts",
-    ],
-  },
-  {
-    title: "Paid creator collaborations",
-    text: "When you want more say over the message and the timing, paid posts are the better route. Everything is agreed in writing, so there are no surprises.",
-    points: [
-      "Fees and deliverables agreed before work begins",
-      "Reels, YouTube videos, and Stories planned together",
-      "Posting dates agreed in writing",
-      "Rights to reuse the content on your website and social pages",
-    ],
-  },
-  {
-    title: "Codes, links and reports",
-    text: "Every creator gets a tracked link and a code of their own. When someone orders with them, it shows up against that creator's name in your report.",
-    points: [
-      "A unique link and discount code for each creator",
-      "Orders matched to each code in your store",
-      "Reach, saves, and clicks shown next to sales",
-      "A simple report after every campaign",
-    ],
-  },
-  {
-    title: "Contracts and ad disclosures",
-    text: "Influencer posts count as advertising in India, and the rules apply to you as well as the creator. GrowBrandz makes sure every paid post is labelled, and every product claim can be backed up.",
-    points: [
-      "Written agreements covering fees, dates, and content",
-      "Clear paid partnership or ad labels on every paid post",
-      "Checks on product claims, especially for health and food products",
-      "A record of every collaboration, kept for you",
-    ],
-  },
-  {
-    title: "Long-term creator partnerships",
-    text: "A creator who brings you orders once will often do it again. This is how you build a small group of creators who really know your product.",
-    points: [
-      "Repeat collaborations with your best performers",
-      "Creator ambassadors for new launches",
-      "Early access to new products for loyal creators",
-      "Regular reviews to drop what is not working",
-    ],
-  },
-];
-
-const steps = [
-  {
-    title: "Set your goal and budget",
-    text: "We start with a simple chat about what you want, such as first orders for a new product or more attention for a launch. Then we decide how to split your budget between creator fees and free products.",
-  },
-  {
-    title: "Shortlist and check creators",
-    text: "GrowBrandz puts together a shortlist and looks closely at each creator's audience, past posts and engagement. You see the list and approve it before anyone is contacted.",
-  },
-  {
-    title: "Brief creators and approve content",
-    text: "Creators get the brief and send you their drafts. Nothing goes live until you are happy with it.",
-  },
-  {
-    title: "Go live and track every sale",
-    text: "Posts go live on the agreed dates and orders start appearing against each creator's name. We keep in touch with creators in the first few days, so you do not have to.",
-  },
-  {
-    title: "Review results and plan the next round",
-    text: "Once the campaign ends, you get a simple report on what worked and what did not. The best creators and ideas go straight into your next round.",
-  },
-];
-
-const categories = [
-  {
-    title: "FMCG & Consumer Brands",
-    text: "Everyday products work well with relatable creators, so expect simple reviews, unboxings, and daily-use videos.",
-    icon: "bag",
-  },
-  {
-    title: "Food & Beverage",
-    text: "Food sells when people see it being enjoyed, so recipe videos and taste tests from food creators work well, with free packs to start.",
-    icon: "cup",
-  },
-  {
-    title: "Health & Wellness",
-    text: "Trust matters most here, so creators need real expertise or real experience, and every claim is checked before the post goes live.",
-    icon: "heart",
-  },
-  {
-    title: "Fashion & Apparel",
-    text: "Shoppers want to see how clothes look and fit, so styling videos and try-on reels from creators who match your customers work best.",
-    icon: "hanger",
-  },
-  {
-    title: "Lifestyle & Consumer Products",
-    text: "Your product needs to be seen in a real home or a real day, so creators who show it in everyday settings do the most for you.",
-    icon: "spark",
-  },
-];
-
-const faqs = [
-  {
-    question: "What does a D2C influencer marketing agency do?",
-    answer: [
-      "It finds influencers your customers already follow, plans and manages the collaborations, and shows you the results.",
-    ],
-  },
-  {
-    question: "How much does influencer marketing cost in India?",
-    answer: [
-      "There are three costs: what you pay the influencer, the products you send them, and the agency fee. Creator fees depend on how big their audience is and what you ask them to make.",
-      "After your first call, GrowBrandz will send you a clear plan and quote.",
-    ],
-  },
-  {
-    question: "Should I hire an agency or work with creators directly?",
-    answer: [
-      "If you are just starting, working with one or two creators yourself can be a good way to learn.",
-      "An agency starts to make sense when you want many creators at once, need contracts and tracking handled, or do not have time to chase posts and payments. That is when influencer campaign management becomes a full-time job.",
-    ],
-  },
-  {
-    question: "How do you track sales from influencers?",
-    answer: [
-      "Each creator gets a personal link and code, and orders using them show up under their name in your store.",
-    ],
-  },
-  {
-    question: "Do creators have to say a post is an ad?",
-    answer: [
-      "Yes, and this includes gifted products as well as paid ones. A clear label such as #ad or the platform's paid partnership tag is needed, and brands share the responsibility.",
-    ],
-  },
-  {
-    question: "How long before a campaign shows results?",
-    answer: [
-      "You will often see the first orders within a few days of a post going live, while the full effect builds over the next few weeks.",
-    ],
-  },
-];
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "GrowBrandz",
-  alternateName: "GrowBrandz D2C & Ecommerce Marketing Agency.",
-  url: "https://growbrandz.com",
-  logo: "https://ik.imagekit.io/growbrandz/GROW%E2%80%A8BRANDZ.svg",
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+91-8012005000",
-    contactType: "customer service",
-    areaServed: "IN",
-    availableLanguage: ["en", "Hindi", "Tamil"],
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/growbrandz",
-    "https://growbrandz.com",
-    "https://www.instagram.com/grow_brandz",
-  ],
-};
+const {
+  brands,
+  reels,
+  reasons,
+  readiness,
+  services,
+  steps,
+  categories,
+  faqs,
+  faqTitle,
+} = getServicePageContent("d2cInfluencer");
 
 function Highlight({ children }) {
   return (
@@ -367,35 +114,7 @@ function D2cInfluencer() {
 
   return (
     <>
-      <PageSeo
-        title="D2C Influencer Marketing Agency | GrowBrandz"
-        description="GrowBrandz is a D2C influencer marketing agency in India. Find the right influencer, run the campaign, and see which posts bring sales to your store."
-        path={PAGE_PATH}
-      />
-      <Helmet>
-        <meta name="robots" content="index, follow" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((item) => ({
-                "@type": "Question",
-                name: item.question,
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: Array.isArray(item.answer) ? item.answer.join(" ") : item.answer,
-                },
-              })),
-            }),
-          }}
-        />
-      </Helmet>
+      <ServicePageContent page="d2cInfluencer" />
 
       <main className="d2cPage">
         <section className="container d2cHero servicesHero commonHero">
@@ -617,10 +336,7 @@ function D2cInfluencer() {
           gridStroke="#000000"
         />
 
-        <ServiceFaq
-          title="Influencer marketing questions D2C founders ask"
-          items={faqs}
-        />
+        <ServiceFaq title={faqTitle} items={faqs} />
       </main>
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
     </>

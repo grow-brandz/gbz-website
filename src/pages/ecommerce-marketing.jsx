@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import ContactFormModal from "../components/contactFormModal";
-import { PageSeo } from "../components/PageSeo";
 import GrowthStories from "../components/GrowthStories";
 import JaferSection from "../components/JaferSection";
 import ServiceFaq from "../components/ServiceFaq";
@@ -12,28 +10,24 @@ import Divider from "../components/divider";
 import ecomHero from "../assets/img/ecom-hero.png";
 import ecomWhyTeam from "../assets/img/ecom-why-team.png";
 import ecomFestive from "../assets/img/ecom-festive.jpg";
-import amazonLogo from "../assets/img/amazon.png";
-import flipkartLogo from "../assets/img/flipkart.png";
-import meeshoLogo from "../assets/img/meesho.png";
-import myntraLogo from "../assets/img/myntra.png";
-import ajioLogo from "../assets/img/ajio.png";
-import nykaaLogo from "../assets/img/nykaa.png";
-import jiomartLogo from "../assets/img/jiomart.png";
-import snapdealLogo from "../assets/img/snapdeal.png";
 import ecomCall from "../assets/img/ecom-call.jpg";
-import zamZamLogo from "../assets/brands/zam-zam.png";
-import rioGrandeLogo from "../assets/brands/rio-grande.png";
-import earsLogoImage from "../assets/brands/ears-lovingly.png";
-import dripLogo from "../assets/brands/drip.png";
-import veeVeeLogo from "../assets/brands/vee-vee.png";
+import { getServicePageContent } from "../content/servicePageContent";
+import { ServicePageContent } from "../components/ServicePageContent";
 
-const clientBrands = [
-  { name: "Zam Zam", logo: zamZamLogo },
-  { name: "Rio Grande", logo: rioGrandeLogo },
-  { name: "Ears Lovingly", logo: earsLogoImage },
-  { name: "Drip", logo: dripLogo },
-  { name: "Vee Vee", logo: veeVeeLogo },
-];
+const {
+  clientBrands,
+  marketplaces,
+  reasons,
+  stages,
+  services,
+  days,
+  seasons,
+  reportParts,
+  brands,
+  checks,
+  faqs,
+  faqTitle,
+} = getServicePageContent("ecommerceMarketing");
 
 function StageIcon({ index }) {
   const common = {
@@ -95,17 +89,6 @@ function ServiceIcon({ index }) {
   return <span className="ecomServiceIcon">{icons[index]}</span>;
 }
 
-const marketplaces = [
-  { name: "Amazon", src: amazonLogo },
-  { name: "Flipkart", src: flipkartLogo },
-  { name: "Meesho", src: meeshoLogo },
-  { name: "Myntra", src: myntraLogo },
-  { name: "Ajio", src: ajioLogo },
-  { name: "Nykaa", src: nykaaLogo },
-  { name: "JioMart", src: jiomartLogo },
-  { name: "Snapdeal", src: snapdealLogo },
-];
-
 function MarketCollage() {
   return (
     <div className="ecomMarketCollage">
@@ -134,258 +117,6 @@ function EcomPhoto({ src, alt, priority = false }) {
     </figure>
   );
 }
-
-const PAGE_PATH = "/ecommerce-marketing-agency";
-
-const reasons = [
-  {
-    title: "One team for every channel",
-    text: "Ads, search, messages and creators usually sit with different vendors who never talk to each other. At GrowBrandz they sit with one team, so a change in one place is planned with the rest in mind.",
-  },
-  {
-    title: "Your numbers on the table from day one",
-    text: "You see your orders, what each order costs and where it came from, in plain words, from the first month. If something is not working, we say so before you have to ask.",
-  },
-  {
-    title: "Your accounts and data stay yours",
-    text: "Your ad accounts, store data and customer lists are set up in your name. If you ever decide to part ways, you keep everything and nothing is held back.",
-  },
-];
-
-const stages = [
-  {
-    title: "Just launched",
-    text: "You have a product and a store but very few orders. We would start with who your first buyers are, what to say to them, and whether your store is ready for visitors.",
-  },
-  {
-    title: "Orders come in unevenly",
-    text: "Some weeks are great and others are quiet. We would look for what causes the swings, such as one ad carrying everything, and build a steadier base.",
-  },
-  {
-    title: "Growing steadily",
-    text: "Things are working and you want more without wasting money. GrowBrandz would find which channels deserve a bigger share of your budget and which have stopped paying back.",
-  },
-  {
-    title: "Ready for new markets",
-    text: "You sell well in your home region and want to reach the rest of India. The new cities and their buyers get studied first, and then you enter them one step at a time.",
-  },
-];
-
-const services = [
-  {
-    title: "Ads that find new buyers",
-    text: "Paid campaigns on Meta and Google that reach people likely to buy, with each rupee tracked back to an order.",
-    button: "Explore Meta ads",
-  },
-  {
-    title: "Search traffic that keeps coming",
-    text: "Product and category pages that show up when shoppers search on Google and in AI answers, so orders keep arriving even when ads are paused.",
-    button: "Book a call",
-  },
-  {
-    title: "Messages that bring buyers back",
-    text: "WhatsApp and email messages for left carts, order updates and reorders, so a first purchase has a reason to become a second.",
-    button: "Explore WhatsApp marketing",
-    to: "/d2c-whatsapp-marketing",
-  },
-  {
-    title: "Creators your customers trust",
-    text: "Creator campaigns that put your product in front of people who already follow and trust the person recommending it.",
-    button: "Find ideal influencers for your brand",
-    to: "/d2c-influencer-marketing",
-  },
-  {
-    title: "Photos and videos that sell",
-    text: "Product photos, model shoots and short videos made for your product pages and your ads.",
-    button: "Book a call",
-  },
-  {
-    title: "Social media that builds trust",
-    text: "A steady social presence that shows real people using your product, so new visitors feel safe buying.",
-    button: "Explore social media marketing",
-  },
-  {
-    title: "A store that is easy to buy from",
-    text: "Faster pages, clearer product details and a simpler checkout, so the visitors you pay for actually place an order.",
-    button: "Explore ecommerce website development",
-    to: "/ecommerce-website-development",
-  },
-];
-
-const days = [
-  {
-    range: "1–30",
-    title: "Get the basics right",
-    text: "We study your store, your buyers and your past results, and set up tracking so every order can be traced to where it came from. You receive a short plan that says what will happen first and why.",
-  },
-  {
-    range: "31–60",
-    title: "Test what sells",
-    text: "The first campaigns go live as small tests. GrowBrandz tries different offers, messages and channels, then keeps what brings orders and drops what does not.",
-  },
-  {
-    range: "61–90",
-    title: "Grow what works",
-    text: "Budget moves toward the channels that are paying back, and the next set of ideas goes into testing. By the end of month three you have a clear picture of what works for your store and a plan for the next quarter.",
-  },
-];
-
-const seasons = [
-  {
-    title: "Before the sale: get ready early",
-    text: "Planning starts weeks ahead and covers offers, stock levels, creatives, store speed and the messages you will send. This is also when your customer list is warmed up.",
-  },
-  {
-    title: "During the sale: stay on top of it",
-    text: "Budgets and ads are checked every day, so money moves quickly to what is selling and away from what is not.",
-  },
-  {
-    title: "After the sale: keep the new buyers",
-    text: "Festive shoppers are often one-time buyers. Follow-up messages and offers give them a reason to come back once the rush is over.",
-  },
-];
-
-const reportParts = [
-  {
-    title: "Orders and revenue",
-    text: "How many orders came in and how much they brought, compared with last month.",
-  },
-  {
-    title: "Cost per order",
-    text: "What you spent to win each order, split by channel.",
-  },
-  {
-    title: "Repeat buyers",
-    text: "How many customers came back to order again.",
-  },
-  {
-    title: "Best channel this month",
-    text: "Which channel brought the most orders for the money, and which one fell behind.",
-  },
-  {
-    title: "What we changed",
-    text: "The tests that were run, what was stopped and the reason why.",
-  },
-  {
-    title: "What happens next",
-    text: "The plan for the coming month, so there are no surprises.",
-  },
-];
-
-const brands = [
-  {
-    title: "New D2C brands",
-    text: "You are building your first online sales and want a plan that is not guesswork.",
-  },
-  {
-    title: "Regional brands going national",
-    text: "You are well known in your region and want buyers in new cities.",
-  },
-  {
-    title: "Product companies going direct",
-    text: "You already sell through shops or distributors and want your own direct channel, without upsetting the partners you have.",
-  },
-  {
-    title: "Stores selling on marketplaces too",
-    text: "You sell on marketplaces and want your own store to bring in customers that you keep.",
-  },
-];
-
-const checks = [
-  {
-    title: "Who will run my account?",
-    text: "A named person who works on your account every week and whom you can message directly. You are not handed to a junior after the sales call.",
-  },
-  {
-    title: "Will I own my ad accounts and data?",
-    text: "Yes. Your ad accounts, tracking and customer lists sit in your name, so you can leave at any time with everything.",
-  },
-  {
-    title: "What will you report each month?",
-    text: "Orders, cost per order, repeat buyers and what was changed. Clicks and likes only appear when they help explain an order.",
-  },
-  {
-    title: "How long is the contract?",
-    text: "Our terms are solid and defined, so you never feel stuck if the work is not right for you.",
-  },
-  {
-    title: "Have you worked with brands like mine?",
-    text: "Ask to see stories from brands of your size and category, with real numbers. The growth stories below are a good place to start.",
-  },
-  {
-    title: "What will you not do for me?",
-    text: "We will not promise a fixed number of orders, spend your budget without your approval, or hide a bad month from you.",
-  },
-];
-
-const faqs = [
-  {
-    question: "How much does an ecommerce marketing company charge in India?",
-    answer:
-      "Most stores pay for two things: the money spent on ads and the agency's own fee. The fee depends on how many channels you need and how much work each one takes, so a store that needs only ads pays less than one that needs the full plan. GrowBrandz puts the fee in writing after a short call, with nothing hidden.",
-  },
-  {
-    question: "Ecommerce marketing firm, freelancer or in-house team?",
-    answer:
-      "A freelancer works well for one task, such as running ads. An in-house team gives you full control but takes time and salary to build. An ecommerce marketing firm like GrowBrandz makes sense when you need several skills working together without hiring for each one.",
-  },
-  {
-    question: "Can you help if I sell on marketplaces too?",
-    answer:
-      "GrowBrandz focuses on growing your own store, because that is where you keep the customer and the data. If you also sell on marketplaces, we can plan your store marketing around that, and we will say which parts we can handle.",
-  },
-  {
-    question: "What do you need from me to start?",
-    answer:
-      "Access to your store, your ad accounts and any past reports, plus an hour of your time to explain your product and your buyers. If you do not have ad accounts yet, we can help you set them up in your name.",
-  },
-  {
-    question: "Do I have to sign a long contract?",
-    answer:
-      "No. GrowBrandz is flexible, so you can step away if it is not working for you.",
-  },
-  {
-    question: "How soon will I see more orders?",
-    answer:
-      "Early changes, such as better tracking or a faster store, can show up within weeks. New campaigns usually need one to two months of testing before the results are clear.",
-  },
-  {
-    question: "How is ecommerce marketing different from digital marketing?",
-    answer:
-      "Digital marketing covers any promotion online, including for services and offline shops. Ecommerce marketing has one goal, which is getting people to buy products from an online store, so every activity is judged by the orders it brings.",
-  },
-  {
-    question: "Is ecommerce marketing worth it for a small store?",
-    answer:
-      "It can be, if your product sells and your store is ready for visitors.",
-  },
-  {
-    question: "Which channels work best for an Indian online store?",
-    answer:
-      "Paid ads on Meta and Google bring new buyers quickly, search brings steady orders over time, and WhatsApp and email bring buyers back. The mix is chosen after studying your product and customers.",
-  },
-];
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "GrowBrandz",
-  alternateName: "GrowBrandz D2C & Ecommerce Marketing Agency.",
-  url: "https://growbrandz.com",
-  logo: "https://ik.imagekit.io/growbrandz/GROW%E2%80%A8BRANDZ.svg",
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+91-8012005000",
-    contactType: "customer service",
-    areaServed: "IN",
-    availableLanguage: ["en", "Hindi", "Tamil"],
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/growbrandz",
-    "https://growbrandz.com",
-    "https://www.instagram.com/grow_brandz",
-  ],
-};
 
 function Highlight({ children }) {
   return (
@@ -433,32 +164,7 @@ function EcommerceMarketing() {
 
   return (
     <>
-      <PageSeo
-        title="Ecommerce Marketing Agency in India | GrowBrandz"
-        description="GrowBrandz is an ecommerce marketing agency in India. One team plans your ads, search, messages and content so you can see what brings orders."
-        path={PAGE_PATH}
-      />
-      <Helmet>
-        <meta name="robots" content="index, follow" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((item) => ({
-                "@type": "Question",
-                name: item.question,
-                acceptedAnswer: { "@type": "Answer", text: Array.isArray(item.answer) ? item.answer.join(" ") : item.answer },
-              })),
-            }),
-          }}
-        />
-      </Helmet>
+      <ServicePageContent page="ecommerceMarketing" />
 
       <main className="ecomPage">
         <section className="container ecomHero">
@@ -1112,10 +818,7 @@ function EcommerceMarketing() {
           gridStroke="#000000"
         />
 
-        <ServiceFaq
-          title="Ecommerce marketing questions founders ask"
-          items={faqs}
-        />
+        <ServiceFaq title={faqTitle} items={faqs} />
       </main>
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
     </>

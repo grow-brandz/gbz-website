@@ -21,27 +21,20 @@ export async function handler(event) {
 
     const template = fs.readFileSync(templatePath, "utf-8");
 
-    const { render, getServerData, serializeState } = await import(
-      pathToFileURL(serverEntry).href
-    );
+    const { render, getServerData, serializeState, collectHeadTags } =
+      await import(pathToFileURL(serverEntry).href);
 
     const initialData = await getServerData(url);
     const { html, helmet, status } = await render(url, initialData);
-
-    const head = `
-      ${helmet?.title?.toString() || ""}
-      ${helmet?.meta?.toString() || ""}
-      ${helmet?.link?.toString() || ""}
-      ${helmet?.script?.toString() || ""}
-    `;
+    const collected = collectHeadTags(html, helmet);
 
     const stateScript = `<script>window.__INITIAL_DATA__=${serializeState(
       initialData
     )}</script>`;
 
     const documentHtml = template
-      .replace("<!--app-head-->", head)
-      .replace("<!--app-html-->", html)
+      .replace("<!--app-head-->", collected.head)
+      .replace("<!--app-html-->", collected.html)
       .replace("</body>", `${stateScript}</body>`);
 
     // CDN can reuse HTML briefly so repeat visits skip the slow Hostinger wait.

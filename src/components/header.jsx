@@ -39,7 +39,7 @@ export const serviceMenu = [
 ];
 
 export const serviceLinks = [
-  { label: "Social Media Marketing" },
+  { label: "Social Media Marketing", to: "/social-media-marketing-agency" },
   { label: "Personal Branding" },
 ];
 

@@ -1,270 +1,28 @@
 import { useEffect, useRef, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Divider from "../components/divider";
 import LottieLoop from "../components/lottiecomp";
 import ContactFormModal from "../components/contactFormModal";
-import { PageSeo } from "../components/PageSeo";
 import GrowthStories from "../components/GrowthStories";
 import JaferSection from "../components/JaferSection";
 import ServiceFaq from "../components/ServiceFaq";
 import { getHomeData } from "../services/api";
 import { useSsrPageData } from "../hooks/useSsrPageData";
-import zamZamLogo from "../assets/brands/zam-zam.png";
-import rioGrandeLogo from "../assets/brands/rio-grande.png";
-import earsLogoImage from "../assets/brands/ears-lovingly.png";
-import dripLogo from "../assets/brands/drip.png";
-import veeVeeLogo from "../assets/brands/vee-vee.png";
 import { CategoryIcon } from "./d2c-performance-marketing.jsx";
+import { getServicePageContent } from "../content/servicePageContent";
+import { ServicePageContent } from "../components/ServicePageContent";
 
-const PAGE_PATH = "/d2c-whatsapp-marketing";
-
-const brands = [
-  { name: "Zam Zam", logo: zamZamLogo },
-  { name: "Rio Grande", logo: rioGrandeLogo },
-  { name: "Ears Lovingly", logo: earsLogoImage },
-  { name: "Drip", logo: dripLogo },
-  { name: "Vee Vee", logo: veeVeeLogo },
-];
-
-const reasons = [
-  {
-    title: "We write messages your customers want to read",
-    text: "Each message is written in your brand's voice and asks for one clear action, such as finishing a purchase or reordering a favourite product. We keep the words simple, so customers understand your message at a glance.",
-  },
-  {
-    title: "We send the right message at the right time",
-    text: "We group your customers by what they have bought and how often they shop with you. A first-time buyer and a loyal customer then get different messages, each sent when it is most likely to be useful.",
-  },
-  {
-    title: "We keep your WhatsApp account safe",
-    text: "WhatsApp can limit accounts that send messages people do not want. We message only customers who have agreed to hear from you and keep the volume sensible, so your account stays in good standing.",
-  },
-];
-
-const examples = [
-  {
-    title: "Cart reminder",
-    chat: "Hi Priya, your Vitamin C Face Serum is still waiting in your cart. Complete your order whenever you're ready: https://glowcare.in/products/vitamin-c-face-serum",
-    result: "Brings back shoppers who got distracted before paying.",
-    text: "Your Vitamin C Face Serum is still waiting in your cart. Complete your order whenever you're ready.",
-    product: "Vitamin C Face Serum",
-    detail: "Still waiting in your cart",
-    action: "Go to Checkout",
-    note: "Your cart is waiting.",
-    time: "10:24 AM",
-    link: "glowcare.in/products/vitamin-c-face-serum",
-  },
-  {
-    title: "Order update",
-    chat: "Hi Priya, your order #GC10245 has been shipped. Your GlowCare Vitamin C Face Serum should reach you by November 8. Track it here: https://glowcare.in/track/GC10245",
-    result: "Keeps customers informed after they buy.",
-    text: "Your order #GC10245 has been shipped. Your GlowCare Vitamin C Face Serum should reach you by November 8.",
-    product: "Vitamin C Face Serum",
-    detail: "Order #GC10245",
-    action: "Track order",
-    note: "Should reach you by November 8.",
-    time: "4:12 PM",
-    link: "glowcare.in/track/GC10245",
-  },
-  {
-    title: "Reorder reminder",
-    chat: "Hi Priya, it's been a month since you ordered your GlowCare Vitamin C Face Serum. Running low? Get your next bottle here: https://glowcare.in/products/vitamin-c-face-serum",
-    result: "Reminds customers when it is time to buy again.",
-    text: "It's been a month since you ordered your GlowCare Vitamin C Face Serum. Running low?",
-    product: "Vitamin C Face Serum",
-    detail: "Time for the next bottle",
-    action: "Order again",
-    note: "Running low?",
-    time: "11:05 AM",
-    link: "glowcare.in/products/vitamin-c-face-serum",
-  },
-];
-
-const services = [
-  {
-    title: "WhatsApp Business API setup",
-    text: "Get an official WhatsApp account that can message many customers at once, instead of one chat at a time.",
-    points: [
-      "Business verification and account setup",
-      "Phone number and display name registration",
-      "Connecting your store to your messaging tool",
-      "Message template submission for approval",
-    ],
-  },
-  {
-    title: "Abandoned cart recovery",
-    text: "Remind shoppers who added products to their cart but left before paying.",
-    points: [
-      "Reminder messages with the product and a checkout link",
-      "A short series of messages sent at planned gaps",
-      "Optional offers for shoppers who need a small push",
-      "Tracking of the orders you win back",
-    ],
-  },
-  {
-    title: "Order updates and follow-ups",
-    text: "Set up WhatsApp automation that keeps customers informed after they buy and asks for feedback once the parcel arrives.",
-    points: [
-      "Order confirmation and shipping messages",
-      "Delivery updates with tracking links",
-      "Review and feedback requests",
-      "Usage tips for your product",
-    ],
-  },
-  {
-    title: "Offers and launch broadcasts",
-    text: "Plan WhatsApp broadcast campaigns that send one message to the right group of customers about a sale, a launch, or a restock.",
-    points: [
-      "Customer groups based on past orders",
-      "Message copy and images ready to send",
-      "A monthly calendar around your launches and festivals",
-      "A results report for every campaign",
-    ],
-  },
-  {
-    title: "Product catalog campaigns",
-    text: "Let customers browse your products inside the chat and go straight to your store.",
-    points: [
-      "Catalog setup with your products and prices",
-      "Collection messages for new arrivals and best sellers",
-      "Product suggestions based on past orders",
-      "Links that take customers to checkout",
-    ],
-  },
-  {
-    title: "Loyalty and repeat orders",
-    text: "Give customers a reason to buy from you again.",
-    points: [
-      "Reorder reminders timed to how fast your product gets used",
-      "Early access to new products for loyal customers",
-      "Rewards and offers for repeat buyers",
-      "Win-back messages for customers who stopped ordering",
-    ],
-  },
-  {
-    title: "Growing your WhatsApp list",
-    text: "Build a bigger audience for your messages over time, so every campaign reaches more people.",
-    points: [
-      "A sign-up box at checkout",
-      "A website pop-up and a WhatsApp chat button",
-      "QR codes on packaging and inserts",
-      "Click-to-WhatsApp buttons on your ads and social pages",
-    ],
-  },
-  {
-    title: "Chatbots for customer questions",
-    text: "Answer common questions at any hour and pass tricky ones to your team.",
-    points: [
-      "Replies about order status, delivery and returns",
-      "Answers to product and size questions",
-      "A smooth handover to a team member",
-      "A list of the questions customers ask most",
-    ],
-  },
-];
-
-const steps = [
-  {
-    title: "Check your store, list, and current setup",
-    text: "We look at your store, your customer list and any WhatsApp number you already use. Then we decide which messages will help you first.",
-  },
-  {
-    title: "Get your WhatsApp account approved",
-    text: "We register your business, set up the official account and submit the first message templates. Approval is handled by WhatsApp, so we start this step early.",
-  },
-  {
-    title: "Collect permission the right way",
-    text: "We add clear sign-up points to your store and keep a record of each customer's consent. This keeps your list clean from day one.",
-  },
-  {
-    title: "Write messages Meta approves, buyers read",
-    text: "We write each message in simple words, add your product details and links, and get it approved before it goes live.",
-  },
-  {
-    title: "Launch, measure and keep improving",
-    text: "We start with a small group of customers and check which messages bring replies and orders. Then we improve the wording, timing, and offers every month.",
-  },
-];
-
-const categories = [
-  {
-    title: "FMCG & Consumer Brands",
-    text: "Growing direct sales through video marketing, product offers, and customer retention.",
-    icon: "bag",
-  },
-  {
-    title: "Food & Beverage",
-    text: "Driving repeat orders through social media, subscriptions, and seasonal offers.",
-    icon: "cup",
-  },
-  {
-    title: "Health & Wellness",
-    text: "Building trust while driving customer acquisition and repeat purchases.",
-    icon: "heart",
-  },
-  {
-    title: "Fashion & Apparel",
-    text: "Creative-led campaigns that sell new collections and trends.",
-    icon: "hanger",
-  },
-  {
-    title: "Lifestyle & Consumer Products",
-    text: "Turning product discovery into purchases through compelling creatives and targeted campaigns.",
-    icon: "spark",
-  },
-];
-
-const faqs = [
-  {
-    question: "What does a D2C WhatsApp marketing agency do?",
-    answer:
-      "It sets up your WhatsApp Business account, writes your messages, and runs your campaigns. The messages cover things like cart reminders, order updates, and offers.",
-  },
-  {
-    question: "Do I need the WhatsApp Business API?",
-    answer:
-      "Yes, if you want to message many customers, send automatic messages, or connect your store. The free WhatsApp Business app works for small chats, but it has limits on how many people you can reach.",
-  },
-  {
-    question: "Can I message customers who did not opt in?",
-    answer:
-      "No. WhatsApp's rules say customers must agree before you send them marketing messages. We help you collect that agreement the right way.",
-  },
-  {
-    question: "Will it work with my Shopify or WooCommerce store?",
-    answer:
-      "Yes, in most cases, because we connect your store to the messaging tool so cart, order and delivery messages go out on their own. Tell us which platform you use and we will confirm the setup on our first call.",
-  },
-  {
-    question: "How soon will I see orders from WhatsApp?",
-    answer:
-      "Cart reminders and order updates can start working as soon as your account and message templates are approved. Campaign results build up over the first few weeks as we learn what your customers respond to.",
-  },
-];
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "GrowBrandz",
-  alternateName: "GrowBrandz D2C & Ecommerce Marketing Agency.",
-  url: "https://growbrandz.com",
-  logo: "https://ik.imagekit.io/growbrandz/GROW%E2%80%A8BRANDZ.svg",
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+91-8012005000",
-    contactType: "customer service",
-    areaServed: "IN",
-    availableLanguage: ["en", "Hindi", "Tamil"],
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/growbrandz",
-    "https://growbrandz.com",
-    "https://www.instagram.com/grow_brandz",
-  ],
-};
-
-const slideTones = ["purple", "yellow", "pink"];
+const {
+  brands,
+  reasons,
+  examples,
+  services,
+  steps,
+  categories,
+  faqs,
+  slideTones,
+  faqTitle,
+} = getServicePageContent("d2cWhatsapp");
 
 function ServiceSlides({ services, onBook }) {
   const deckRef = useRef(null);
@@ -604,32 +362,7 @@ function D2cWhatsapp() {
 
   return (
     <>
-      <PageSeo
-        title="D2C WhatsApp Marketing Agency | GrowBrandz"
-        description="GrowBrandz is a WhatsApp marketing agency for Indian D2C brands. We set up your WhatsApp account, write your messages, and run campaigns."
-        path={PAGE_PATH}
-      />
-      <Helmet>
-        <meta name="robots" content="index, follow" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((item) => ({
-                "@type": "Question",
-                name: item.question,
-                acceptedAnswer: { "@type": "Answer", text: Array.isArray(item.answer) ? item.answer.join(" ") : item.answer },
-              })),
-            }),
-          }}
-        />
-      </Helmet>
+      <ServicePageContent page="d2cWhatsapp" />
 
       <main className="d2cPage">
         <section className="container d2cHero servicesHero commonHero">
@@ -823,7 +556,7 @@ function D2cWhatsapp() {
           gridStroke="#000000"
         />
 
-        <ServiceFaq title="WhatsApp questions D2C founders ask" items={faqs} />
+        <ServiceFaq title={faqTitle} items={faqs} />
       </main>
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
     </>

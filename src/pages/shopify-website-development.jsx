@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import ContactFormModal from "../components/contactFormModal";
-import { PageSeo } from "../components/PageSeo";
 import GrowthStories from "../components/GrowthStories";
 import JaferSection from "../components/JaferSection";
 import ServiceFaq from "../components/ServiceFaq";
@@ -14,19 +12,20 @@ import shopDesktopStore from "../assets/img/shopify/shop-desktop-store.jpg";
 import beautyProducts from "../assets/img/shopify/beauty-products.jpg";
 import lifestyleShop from "../assets/img/shopify/lifestyle-shop.jpg";
 import shopAfterLaunch from "../assets/img/shopify/shop-after-launch.jpg";
-import zamZamLogo from "../assets/brands/zam-zam.png";
-import rioGrandeLogo from "../assets/brands/rio-grande.png";
-import earsLogoImage from "../assets/brands/ears-lovingly.png";
-import dripLogo from "../assets/brands/drip.png";
-import veeVeeLogo from "../assets/brands/vee-vee.png";
+import { getServicePageContent } from "../content/servicePageContent";
+import { ServicePageContent } from "../components/ServicePageContent";
 
-const clientBrands = [
-  { name: "Zam Zam", logo: zamZamLogo },
-  { name: "Rio Grande", logo: rioGrandeLogo },
-  { name: "Ears Lovingly", logo: earsLogoImage },
-  { name: "Drip", logo: dripLogo },
-  { name: "Vee Vee", logo: veeVeeLogo },
-];
+const {
+  clientBrands,
+  storeTypes,
+  indiaSetup,
+  services,
+  team,
+  migration,
+  afterLaunch,
+  faqs,
+  faqTitle,
+} = getServicePageContent("shopifyWebsite");
 
 function Icon({ children }) {
   return (
@@ -43,306 +42,6 @@ function Icon({ children }) {
     </svg>
   );
 }
-
-const PAGE_PATH = "/shopify-website-development";
-
-const storeTypes = [
-  {
-    title: "Customised Shopify theme",
-    text: "Start with a proven Shopify theme and customise its colours, fonts, product pages, and collections to match your brand. A good choice if you are launching your first online store.",
-    timeline: "3-4 weeks",
-  },
-  {
-    title: "Shopify theme with essential apps",
-    text: "Add apps for customer reviews, product bundles, subscriptions, and COD verification. We select and test the apps your store actually needs, without adding unnecessary features.",
-    timeline: "4-6 weeks",
-  },
-  {
-    title: "Custom Shopify development",
-    text: "Need something beyond standard themes and apps? We build custom sections, product layouts, and additional features to match your business requirements.",
-    timeline: "6-10 weeks",
-  },
-  {
-    title: "Fully custom Shopify storefront",
-    text: "Get a storefront designed around your brand, product catalogue, and shopping experience. This approach is suitable for businesses with more complex design and functionality requirements.",
-    timeline: "10 weeks or more",
-  },
-];
-
-const indiaSetup = [
-  {
-    title: "UPI, cards, and wallet payments",
-    text: "Connect payment gateways such as Razorpay, Paytm, and Cashfree to accept UPI, debit cards, credit cards, and supported wallets. We test the payment flow to make sure customers can complete their purchases without unnecessary steps.",
-    icon: (
-      <Icon>
-        <rect x="3" y="6" width="18" height="12" rx="2" />
-        <path d="M3 10h18" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Cash on delivery with order verification",
-    text: "Give customers the option to pay when their orders arrive. We can integrate COD verification tools with OTP confirmation and other checks to help reduce fake orders and unnecessary returns.",
-    icon: (
-      <Icon>
-        <path d="M6 9h12l-1 10H7L6 9z" />
-        <path d="M9 9V7a3 3 0 0 1 6 0v2" />
-      </Icon>
-    ),
-  },
-  {
-    title: "GST and invoice configuration",
-    text: "Set up your product tax settings and invoice generation based on your business requirements, making order and tax records easier to manage.",
-    icon: (
-      <Icon>
-        <path d="M4 7h16v10H4z" />
-        <path d="M8 7V5h8v2" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Shipping and delivery integration",
-    text: "Connect courier platforms such as Shiprocket and other supported delivery partners. Customers can check delivery availability, receive tracking updates, and follow their orders after purchase.",
-    icon: (
-      <Icon>
-        <path d="M4 16l5-5 3 3 8-8" />
-        <path d="M14 6h6v6" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Address and PIN code validation",
-    text: "Help customers enter complete delivery details during checkout. PIN code serviceability checks and address validation can reduce avoidable delivery issues.",
-    icon: (
-      <Icon>
-        <circle cx="11" cy="11" r="7" />
-        <path d="M20 20l-3.5-3.5" />
-      </Icon>
-    ),
-  },
-];
-
-const services = [
-  {
-    title: "Shopify store development",
-    text: "Launch a new Shopify store with your product catalogue, collections, payment gateways, shipping options, and essential store settings configured before launch.",
-    tone: "wide",
-    icon: (
-      <Icon>
-        <path d="M6 9h12l-1 10H7L6 9z" />
-        <path d="M9 9V7a3 3 0 0 1 6 0v2" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Shopify website design",
-    text: "Create a store that reflects your brand and makes shopping simple. We design homepages, product pages, collection pages, and other important sections with mobile shoppers in mind.",
-    tone: "tall",
-    icon: (
-      <Icon>
-        <path d="M5 16l4-8 3 5 2-3 5 6" />
-        <path d="M4 19h16" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Shopify store migration",
-    text: "Moving from WooCommerce, Wix, Magento, or another platform? We help transfer your products, customer information, and important website data while planning URL redirects to protect your existing search visibility.",
-    tone: "",
-    icon: (
-      <Icon>
-        <path d="M4 7h7v10H4z" />
-        <path d="M13 12h6" />
-        <path d="M16 9l3 3-3 3" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Shopify theme customization",
-    text: "Make your existing Shopify theme work better for your business. We customise layouts, sections, navigation, and product pages to match your requirements.",
-    tone: "accent",
-    icon: (
-      <Icon>
-        <path d="M4 6h16v12H4z" />
-        <path d="M8 6V4h8v2" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Shopify apps and custom features",
-    text: "Need product reviews, subscriptions, loyalty programmes, or other features? We integrate suitable Shopify apps or develop custom functionality when existing apps do not meet your needs.",
-    tone: "soft",
-    icon: (
-      <Icon>
-        <path d="M12 4v16M4 12h16" />
-        <circle cx="12" cy="12" r="8" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Shopify store optimisation",
-    text: "Improve page loading speed, mobile usability, navigation, and checkout experience. We identify issues that make shopping difficult and work on practical improvements.",
-    tone: "",
-    icon: (
-      <Icon>
-        <path d="M5 16a7 7 0 1 1 14 0" />
-        <path d="M12 13l3-3" />
-      </Icon>
-    ),
-  },
-];
-
-const team = [
-  {
-    title: "Shopify website designers",
-    text: "Our designers create the visual layout of your store, including the homepage, product pages, and shopping experience. The focus is on making your brand look consistent and your products easy to explore.",
-    icon: (
-      <Icon>
-        <circle cx="12" cy="8" r="3" />
-        <path d="M6 19c1.2-2.6 3.2-4 6-4s4.8 1.4 6 4" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Shopify website developers",
-    text: "Our Shopify web developers bring the designs to life. They handle theme development, custom features, payment integrations, shipping connections, and technical setup.",
-    icon: (
-      <Icon>
-        <path d="M8 8l-4 4 4 4M16 8l4 4-4 4" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Dedicated project lead",
-    text: "You have one point of contact throughout the project. They share progress updates, coordinate tasks, and help you get answers to your questions.",
-    icon: (
-      <Icon>
-        <path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
-        <path d="M6 19c1-2.4 3-3.5 6-3.5S17 16.6 18 19" />
-        <path d="M18 8h3M19.5 6.5v3" />
-      </Icon>
-    ),
-  },
-  {
-    title: "Growth marketing support",
-    text: "We also consider what happens after launch. Our marketing team checks important SEO elements, analytics, and conversion tracking so your store is better prepared for marketing campaigns.",
-    icon: (
-      <Icon>
-        <path d="M4 16l5-5 3 3 8-8" />
-        <path d="M14 6h6v6" />
-      </Icon>
-    ),
-  },
-];
-
-const migration = [
-  {
-    title: "Transfer your important store data",
-    text: "We migrate your products, images, customer information, and other supported store data. We also check the transferred information against your existing store.",
-  },
-  {
-    title: "Set up redirects for existing URLs",
-    text: "Your old website URLs are mapped to their relevant new Shopify pages. This helps customers find the right products and helps search engines understand the changes.",
-  },
-  {
-    title: "Test before your new store goes live",
-    text: "We build and test your Shopify store before switching over. Once the important pages, payments, and checkout are ready and you approve the store, we plan the launch.",
-  },
-];
-
-const afterLaunch = [
-  {
-    title: "Week 1 - Order and payment checks",
-    text: "We monitor the initial orders and check for payment, checkout, shipping, and tracking issues. Any identified problems are addressed.",
-  },
-  {
-    title: "Weeks 2-3 - Store performance review",
-    text: "We review page speed, mobile experience, checkout behaviour, and tracking to identify areas that need improvement.",
-  },
-  {
-    title: "Week 4 - Your next improvement plan",
-    text: "You receive a prioritised list of recommended improvements based on the issues identified and opportunities to improve your store.",
-  },
-];
-
-const faqs = [
-  {
-    question: "What does Shopify website development include?",
-    answer:
-      "Shopify website development includes designing, building, and setting up your online store. It covers theme customization, product pages, payment gateways, shipping integrations, apps, testing, and launch. You also receive a handover to help you manage your store.",
-  },
-  {
-    question: "How much does Shopify website development cost in India?",
-    answer:
-      "The cost depends on your store design, required features, integrations, and level of customization. You should also consider ongoing expenses such as your Shopify subscription, payment gateway charges, applicable transaction fees, GST, and paid apps. GrowBrandz provides a project scope and quotation based on your requirements.",
-  },
-  {
-    question: "How long does it take to build a Shopify store?",
-    answer:
-      "A Shopify store using a customised theme usually takes 3-4 weeks. Stores requiring additional apps may take 4-6 weeks, while custom development can take 6-10 weeks or longer. The final timeline depends on the project scope and requirements.",
-  },
-  {
-    question: "Is Shopify Payments available in India?",
-    answer:
-      "No. Shopify Payments is currently unavailable to merchants in India. Indian Shopify stores can use supported third-party payment gateways such as Razorpay, PayU, and Cashfree. Additional transaction fees may apply depending on your Shopify plan and payment setup.",
-  },
-  {
-    question: "Do I need a Shopify website designer or developer?",
-    answer:
-      "A designer focuses on your store's appearance, layout, and shopping experience. A developer handles the technical side, including theme customization, integrations, and custom features. If you need a complete online store, having both skills within one team makes the process easier.",
-  },
-  {
-    question: "Should I hire a Shopify web development agency or a freelancer?",
-    answer:
-      "A freelancer can be suitable for smaller tasks, such as changing a theme section or fixing a particular issue. A Shopify web development agency is a better option when you need design, development, integrations, testing, and ongoing support together.",
-  },
-  {
-    question: "Is Shopify better than WooCommerce for an Indian D2C brand?",
-    answer:
-      "Both platforms can work well. Shopify is a good choice if you want a managed ecommerce platform with hosting, security, and updates handled for you. WooCommerce may suit businesses that need more control over their WordPress website and technical setup. The right choice depends on your business requirements.",
-  },
-  {
-    question: "Will I own my Shopify store after development?",
-    answer:
-      "Yes. Your Shopify store and domain should be registered under your business ownership. Custom code and third-party apps should also have clear ownership and access arrangements. You can work with another development partner whenever you choose.",
-  },
-  {
-    question: "Can you migrate my existing store to Shopify without losing SEO rankings?",
-    answer:
-      "We plan migrations to minimise SEO impact. This includes mapping old URLs to new pages, setting up 301 redirects, transferring relevant content, and checking important pages after launch. However, no agency can guarantee that rankings will remain exactly the same during a platform migration.",
-  },
-  {
-    question: "Do I need Shopify Plus for my D2C business?",
-    answer:
-      "Not necessarily. Most growing D2C businesses can start with a standard Shopify plan. Shopify Plus is worth considering when your business needs advanced features, higher-volume operations, or more complex checkout requirements.",
-  },
-  {
-    question: "Do you provide support after my Shopify store goes live?",
-    answer:
-      "Yes. We review the store during the first 30 days, checking orders, payments, speed, checkout, and tracking. We can also discuss ongoing maintenance and improvement requirements based on your business needs.",
-  },
-];
-
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "GrowBrandz",
-  alternateName: "GrowBrandz D2C & Ecommerce Marketing Agency",
-  url: "https://growbrandz.com",
-  logo: "https://ik.imagekit.io/growbrandz/GROW%E2%80%A8BRANDZ.svg",
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+91-8012005000",
-    contactType: "customer service",
-    areaServed: "IN",
-    availableLanguage: ["en", "Hindi", "Tamil"],
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/growbrandz",
-    "https://growbrandz.com",
-    "https://www.instagram.com/grow_brandz",
-  ],
-};
 
 function useShopReveal() {
   useEffect(() => {
@@ -380,32 +79,7 @@ function ShopifyDevelopment() {
 
   return (
     <>
-      <PageSeo
-        title="Shopify Website Development Agency in India | GrowBrandz"
-        description="GrowBrandz is a Shopify website development agency in India. We build D2C stores with UPI, COD, GST, and speed setup from day one."
-        path={PAGE_PATH}
-      />
-      <Helmet>
-        <meta name="robots" content="index, follow" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((item) => ({
-                "@type": "Question",
-                name: item.question,
-                acceptedAnswer: { "@type": "Answer", text: Array.isArray(item.answer) ? item.answer.join(" ") : item.answer },
-              })),
-            }),
-          }}
-        />
-      </Helmet>
+      <ServicePageContent page="shopifyWebsite" />
 
       <main className="shopPage">
         <section className="container shopHero">
@@ -795,10 +469,7 @@ function ShopifyDevelopment() {
           gridStroke="#000000"
         />
 
-        <ServiceFaq
-          title="Frequently asked questions about Shopify website development"
-          items={faqs}
-        />
+        <ServiceFaq title={faqTitle} items={faqs} />
       </main>
       <ContactFormModal open={formOpen} onClose={() => setFormOpen(false)} />
     </>
