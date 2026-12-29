@@ -2338,6 +2338,282 @@ const socialMediaContent = {
   return socialMediaContent;
 }
 
+function loadPersonalBranding() {
+const reasons = [
+  {
+    title: "People want to know the person behind your business",
+    text: "Your business tells people what you sell. Your personal brand tells them who you are, what you believe in, and why you started. Sharing your journey helps people connect with you beyond your products or services.",
+  },
+  {
+    title: "Show people what you know",
+    text: "You have years of experience, ideas and lessons worth sharing. Personal branding gives you a platform to share that knowledge and become a recognised voice in your industry.",
+  },
+  {
+    title: "Build trust before people contact you",
+    text: "People often check your LinkedIn profile, social media and online presence before starting a conversation. A clear and active personal brand gives them a reason to trust you.",
+  },
+  {
+    title: "Create more business opportunities",
+    text: "A strong personal brand can help you connect with potential customers, investors, partners, and other industry leaders. More people knowing your work can open doors to opportunities you may not find otherwise.",
+  },
+];
+
+const services = [
+  {
+    title: "Personal brand strategy",
+    text: "Before creating content, we understand who you are, what you do, and how you want people to see you. We define your personal brand voice, key topics, target audience, and content direction.",
+  },
+  {
+    title: "LinkedIn profile building",
+    text: "Your LinkedIn profile is often the first place people learn about your professional journey. We improve your headline, About section, experience, profile visuals, and overall presentation to make your profile clear and professional.",
+  },
+  {
+    title: "Content planning and creation",
+    text: "You do not have to think about what to post every day. We plan your monthly content calendar and create posts around your expertise, business journey, industry trends, and audience interests.",
+  },
+  {
+    title: "Founder storytelling",
+    text: "Your journey has stories worth sharing. From starting your business to handling challenges and learning important lessons, we turn your experiences into content that helps people connect with you.",
+  },
+  {
+    title: "Reels and short videos",
+    text: "Short videos help people understand your ideas in a simple and engaging way. We help with video ideas, scripts, editing and publishing for Instagram, LinkedIn and other platforms.",
+  },
+  {
+    title: "YouTube content creation",
+    text: "YouTube gives you space to explain your ideas in more detail. We help plan video topics, write scripts, edit videos and create content that showcases your knowledge and experience.",
+  },
+  {
+    title: "Podcast and interview content",
+    text: "Podcasts and interviews give you an opportunity to share your views and experiences with a wider audience. We help develop topics, prepare content and turn long conversations into shorter clips for social media.",
+  },
+  {
+    title: "Personal brand photography",
+    text: "Your photos are an important part of your online identity. We help plan professional photoshoots and create visuals that match your personality, work and brand image.",
+  },
+  {
+    title: "Social media management",
+    text: "Building a personal brand requires consistency. We manage your social media content, publishing schedule and audience engagement to keep your profiles active and connected with the right people.",
+  },
+  {
+    title: "PR and media coverage",
+    text: "Getting featured in relevant publications, industry platforms, and media outlets can increase your visibility. We help identify opportunities to share your expertise and business story with a wider audience.",
+  },
+  {
+    title: "Personal branding website",
+    text: "Give people one place to learn about you, your work and your achievements. We help create personal websites and portfolios that showcase your experience, expertise, media features, and contact details.",
+  },
+];
+
+const audiences = [
+  {
+    title: "Founders and entrepreneurs",
+    text: "You have built a business from an idea. Share the journey, decisions and lessons behind it. Founder personal branding helps people connect with the person building the company.",
+  },
+  {
+    title: "CEOs and business leaders",
+    text: "Your experience and leadership views can influence how people see your company. CEO personal branding helps you build industry recognition and connect with customers, employees, and business partners.",
+  },
+  {
+    title: "D2C brand founders",
+    text: "People love knowing the story behind the products they buy. Show your audience why you started your brand, how your products are made and what makes your business different.",
+  },
+  {
+    title: "Startup founders",
+    text: "Building a startup comes with new ideas, challenges and milestones. Share your journey, attract attention to your work and build connections with investors, customers and the startup community.",
+  },
+  {
+    title: "Consultants and industry experts",
+    text: "Your knowledge is your biggest strength. Share useful insights, answer common questions and show people why they should choose you for your expertise.",
+  },
+];
+
+const platforms = [
+  {
+    title: "LinkedIn",
+    text: "Build your professional identity, share industry knowledge, publish business insights and connect with other professionals, founders and decision-makers.",
+  },
+  {
+    title: "Instagram",
+    text: "Show the person behind the business through Reels, photos, stories and everyday moments. Make your personal brand more relatable and easier to connect with.",
+  },
+  {
+    title: "YouTube",
+    text: "Share detailed knowledge, business lessons, interviews, and video content. Help people understand your expertise through longer conversations.",
+  },
+  {
+    title: "X (Formerly Twitter)",
+    text: "Share quick thoughts, industry opinions, ideas and updates. Join conversations and connect with people who follow your industry.",
+  },
+  {
+    title: "Podcasts and online media",
+    text: "Reach people beyond your social media followers through interviews, guest appearances, and relevant media features.",
+  },
+];
+
+const steps = [
+  {
+    title: "Understand your story",
+    text: "We start by learning about you, your business, your experience, your goals and the audience you want to reach.",
+  },
+  {
+    title: "Build your personal brand strategy",
+    text: "We decide how you should be positioned, what you should be known for, and which platforms are best for your goals.",
+  },
+  {
+    title: "Plan your content",
+    text: "We create a content calendar with topics, post ideas, videos, and formats that match your expertise and audience interests.",
+  },
+  {
+    title: "Create your content",
+    text: "From writing posts and designing creatives to preparing video scripts and editing Reels, we take care of the content creation process.",
+  },
+  {
+    title: "Publish and grow",
+    text: "We publish content consistently, maintain your online presence and help you connect with your audience across selected platforms.",
+  },
+  {
+    title: "Track your progress",
+    text: "We review your content performance, audience growth, engagement and profile activity. Based on what works, we improve the next content plan.",
+  },
+];
+
+const outcomes = [
+  {
+    title: "Become known in your industry",
+    text: "Share your experience and ideas regularly to build recognition among people who follow your industry.",
+  },
+  {
+    title: "Build trust and credibility",
+    text: "Show people what you know through useful content, real experiences and consistent communication.",
+  },
+  {
+    title: "Get more business enquiries",
+    text: "When people understand your work and trust your expertise, they have more reasons to reach out and discuss business opportunities.",
+  },
+  {
+    title: "Connect with the right people",
+    text: "Build relationships with potential customers, investors, partners and other professionals who share your interests.",
+  },
+  {
+    title: "Create new business opportunities",
+    text: "A recognisable personal brand can lead to speaking opportunities, collaborations, partnerships, media features and new business connections.",
+  },
+];
+
+const choosePoints = [
+  {
+    title: "Strategy that starts with you",
+    text: "Every founder has a different story. We build your personal branding strategy around your experience, goals, personality, and industry.",
+  },
+  {
+    title: "A team to plan and create your content",
+    text: "From content ideas and writing to creative design and video editing, you get support across the content creation process.",
+  },
+  {
+    title: "Content made for your business goals",
+    text: "Whether you want to build industry authority, attract customers or create new connections, your content is planned around what you want to achieve.",
+  },
+  {
+    title: "One team for all your branding needs",
+    text: "From personal branding and social media to website development and digital marketing, GrowBrandz brings different marketing services together under one roof.",
+  },
+];
+
+const faqs = [
+  {
+    question: "What does a personal branding agency do?",
+    answer:
+      "A personal branding agency helps you build and manage how people see you online. This includes defining your identity, creating content, managing social media, improving your online presence and sharing your expertise with the right audience.",
+  },
+  {
+    question: "What services are included in personal branding?",
+    answer:
+      "Personal branding services can include personal brand strategy, LinkedIn optimisation, content creation, ghostwriting, video production, social media management, photography, PR and personal website development.",
+  },
+  {
+    question: "Which platform is best for personal branding?",
+    answer:
+      "It depends on your goals and audience. LinkedIn is useful for professional networking and industry authority. Instagram works well for visual storytelling and short videos. YouTube is useful for sharing detailed knowledge and building an audience through video.",
+  },
+  {
+    question: "How long does it take to build a personal brand?",
+    answer:
+      "Personal branding takes time and consistency. You may start seeing improvements in your content reach and engagement within the first few months. Building strong recognition, trust and authority usually takes longer.",
+  },
+  {
+    question: "Do you create and manage social media content?",
+    answer:
+      "Yes. GrowBrandz can help with content planning, writing, creative design, video editing, publishing and social media management across your selected platforms.",
+  },
+  {
+    question: "Do you offer personal branding for D2C founders?",
+    answer:
+      "Yes. GrowBrandz helps D2C founders share their business journey, product stories, industry knowledge, and personal experiences. We connect founder content with your wider D2C marketing goals.",
+  },
+  {
+    question: "How much do personal branding services cost?",
+    answer:
+      "The cost depends on the services you need, the number of platforms you want to focus on, and how much content you require each month. Contact GrowBrandz to discuss your goals and get a suitable plan.",
+  },
+];
+
+const personalBrandingContent = {
+  path: "/personal-branding-agency",
+  seo: {
+    title: "Personal Branding Agency for Founders & CEOs | GrowBrandz",
+    description:
+      "Build a strong personal brand with GrowBrandz. We help founders and CEOs grow their online presence through strategy, content creation and social media.",
+  },
+  faqTitle: "Personal branding questions founders ask",
+  faqs,
+  heroTitle: (
+    <>
+      Personal branding agency
+      <br />
+      for founders and CEOs
+    </>
+  ),
+  heroLead:
+    "People connect with people, not just businesses. Your ideas, experience, and story can help people understand what you stand for and why they should trust you. GrowBrandz helps founders, CEOs and business leaders build a strong personal brand through content strategy, social media, storytelling and digital marketing.",
+  reasonsTitle: "Why personal branding matters for founders",
+  reasonsLead:
+    "You may have built a great business, but how many people know the person behind it? Today, customers, investors, and business partners want to know who they are working with.",
+  reasons,
+  servicesTitle: "Our personal branding services",
+  servicesLead:
+    "GrowBrandz offers personal branding services that help you build your identity, share your expertise, and grow your online presence.",
+  services,
+  audiencesTitle: "Who we help",
+  audiencesLead:
+    "Personal branding is not limited to celebrities or influencers. Anyone with knowledge, experience, or a business worth sharing can build a strong personal brand. GrowBrandz works with different types of professionals to help them build a clear and recognisable online presence.",
+  audiences,
+  platformsTitle: "Where we build your personal brand",
+  platformsLead:
+    "Your audience may not be on just one platform. Each social media platform gives you a different way to share your story, connect with people and grow your presence.",
+  platforms,
+  stepsTitle: "How we build your personal brand",
+  stepsLead:
+    "You do not need to figure everything out yourself. GrowBrandz follows a clear process to understand your goals, plan your content, and build your presence step by step.",
+  steps,
+  outcomesTitle: "What can personal branding do for you?",
+  outcomesLead:
+    "Personal branding is a long-term investment in how people recognise and remember you. With the right strategy and consistent content, it can create value beyond your social media profiles.",
+  outcomes,
+  chooseTitle: "Why choose GrowBrandz for personal branding?",
+  chooseLead:
+    "You need more than someone to manage your social media posts. You need a team that understands your business, knows how to communicate your story, and creates content with a clear purpose.",
+  choosePoints,
+  ctaTitle: "Let's build your personal brand",
+  ctaLead:
+    "You have the experience, ideas and story. Now it is time to share them with the right audience.",
+  ctaSupport:
+    "Tell us about yourself, your business and what you want to achieve. GrowBrandz will help you plan the right approach to building your personal brand.",
+};
+
+  return personalBrandingContent;
+}
+
 const servicePageContent = {
   d2cPerformance: loadD2cPerformance(),
   d2cWhatsapp: loadD2cWhatsapp(),
@@ -2348,6 +2624,7 @@ const servicePageContent = {
   googleAds: loadGoogleAds(),
   metaAds: loadMetaAds(),
   socialMedia: loadSocialMedia(),
+  personalBranding: loadPersonalBranding(),
 };
 
 export function getServicePageContent(page) {

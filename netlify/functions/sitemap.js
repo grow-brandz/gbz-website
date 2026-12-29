@@ -17,6 +17,7 @@ const URL_PATHS = [
   "/google-ads-agency",
   "/meta-ads-agency",
   "/social-media-marketing-agency",
+  "/personal-branding-agency",
 ];
 
 export async function handler() {

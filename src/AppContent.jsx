@@ -32,7 +32,10 @@ function AppContent() {
     requestAnimationFrame(raf);
 
     const stopForModal = () => {
-      if (document.documentElement.classList.contains("form-modal-open")) {
+      if (
+        document.documentElement.classList.contains("form-modal-open") ||
+        document.documentElement.classList.contains("mobile-menu-open")
+      ) {
         l.stop();
       } else {
         l.start();

@@ -1725,7 +1725,9 @@ h4.d2c {
 }
 
 html.form-modal-open,
-html.form-modal-open body {
+html.form-modal-open body,
+html.mobile-menu-open,
+html.mobile-menu-open body {
   overflow: hidden !important;
 }
 
@@ -5177,6 +5179,8 @@ button.d2cExploreSoon {
     overflow: auto;
     transform: translateY(400px);
     opacity: 0;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     transition:
       transform 0.35s ease,
       opacity 0.35s ease;
@@ -16109,7 +16113,9 @@ html body .shopPage .d2cStories h2 *,
 html body .googleAdsPage .d2cStories h2,
 html body .googleAdsPage .d2cStories h2 *,
 html body .socialPage .d2cStories h2,
-html body .socialPage .d2cStories h2 * {
+html body .socialPage .d2cStories h2 *,
+html body .personalPage .d2cStories h2,
+html body .personalPage .d2cStories h2 * {
   font-family: "Signate", sans-serif;
   font-size: 5.694vw !important;
   line-height: normal !important;
@@ -16131,7 +16137,9 @@ html body .shopPage .d2cStories > p,
 html body .googleAdsPage .d2cStories > .d2cLead,
 html body .googleAdsPage .d2cStories > p,
 html body .socialPage .d2cStories > .d2cLead,
-html body .socialPage .d2cStories > p {
+html body .socialPage .d2cStories > p,
+html body .personalPage .d2cStories > .d2cLead,
+html body .personalPage .d2cStories > p {
   width: min(46vw, 680px);
   max-width: none;
   text-align: center;
@@ -16150,7 +16158,9 @@ html body .googleAdsPage .homeFAQ h2 *,
 html body .metaAdsPage .homeFAQ h2,
 html body .metaAdsPage .homeFAQ h2 *,
 html body .socialPage .homeFAQ h2,
-html body .socialPage .homeFAQ h2 * {
+html body .socialPage .homeFAQ h2 *,
+html body .personalPage .homeFAQ h2,
+html body .personalPage .homeFAQ h2 * {
   font-family: "Signate", sans-serif;
   font-size: clamp(28px, 2.4vw, 36px) !important;
   line-height: 110% !important;
@@ -16176,7 +16186,9 @@ html body .googleAdsPage .homeFAQ .faqQuestion *,
 html body .metaAdsPage .homeFAQ .faqQuestion,
 html body .metaAdsPage .homeFAQ .faqQuestion *,
 html body .socialPage .homeFAQ .faqQuestion,
-html body .socialPage .homeFAQ .faqQuestion * {
+html body .socialPage .homeFAQ .faqQuestion *,
+html body .personalPage .homeFAQ .faqQuestion,
+html body .personalPage .homeFAQ .faqQuestion * {
   font-family: "Signate", sans-serif;
   font-size: 2.014vw !important;
 }
@@ -16187,7 +16199,8 @@ html body .ewdPage .homeFAQ,
 html body .shopPage .homeFAQ,
 html body .googleAdsPage .homeFAQ,
 html body .metaAdsPage .homeFAQ,
-html body .socialPage .homeFAQ {
+html body .socialPage .homeFAQ,
+html body .personalPage .homeFAQ {
   padding: 4.5vw 4vw 6vw;
 }
 
@@ -16203,7 +16216,9 @@ html body .socialPage .homeFAQ {
   html body .googleAdsPage .d2cStories h2,
   html body .googleAdsPage .d2cStories h2 *,
   html body .socialPage .d2cStories h2,
-  html body .socialPage .d2cStories h2 * {
+  html body .socialPage .d2cStories h2 *,
+  html body .personalPage .d2cStories h2,
+  html body .personalPage .d2cStories h2 * {
     font-size: 41px !important;
     line-height: 110% !important;
     width: 100%;
@@ -16222,7 +16237,9 @@ html body .socialPage .homeFAQ {
   html body .metaAdsPage .homeFAQ h2,
   html body .metaAdsPage .homeFAQ h2 *,
   html body .socialPage .homeFAQ h2,
-  html body .socialPage .homeFAQ h2 * {
+  html body .socialPage .homeFAQ h2 *,
+  html body .personalPage .homeFAQ h2,
+  html body .personalPage .homeFAQ h2 * {
     font-size: 26px !important;
     line-height: 110% !important;
     width: 100% !important;
@@ -16240,7 +16257,9 @@ html body .socialPage .homeFAQ {
   html body .googleAdsPage .d2cStories > .d2cLead,
   html body .googleAdsPage .d2cStories > p,
   html body .socialPage .d2cStories > .d2cLead,
-  html body .socialPage .d2cStories > p {
+  html body .socialPage .d2cStories > p,
+  html body .personalPage .d2cStories > .d2cLead,
+  html body .personalPage .d2cStories > p {
     width: 100%;
     font-size: 16px;
   }
@@ -16258,7 +16277,9 @@ html body .socialPage .homeFAQ {
   html body .metaAdsPage .homeFAQ .faqQuestion,
   html body .metaAdsPage .homeFAQ .faqQuestion *,
   html body .socialPage .homeFAQ .faqQuestion,
-  html body .socialPage .homeFAQ .faqQuestion * {
+  html body .socialPage .homeFAQ .faqQuestion *,
+  html body .personalPage .homeFAQ .faqQuestion,
+  html body .personalPage .homeFAQ .faqQuestion * {
     font-size: 22px !important;
   }
 
@@ -16268,7 +16289,8 @@ html body .socialPage .homeFAQ {
   html body .shopPage .homeFAQ,
   html body .googleAdsPage .homeFAQ,
   html body .metaAdsPage .homeFAQ,
-  html body .socialPage .homeFAQ {
+  html body .socialPage .homeFAQ,
+  html body .personalPage .homeFAQ {
     padding: 48px 20px 64px;
   }
 }
@@ -18484,5 +18506,1050 @@ html body .socialPage .homeFAQ {
   .socialMixList h3,
   .socialMetricList h3 {
     font-size: 1.2rem;
+  }
+}
+
+/* src/pages/personal-branding-agency.css */
+.personalPage {
+  --personal-ink: #2d2323;
+  --personal-purple: #6842ef;
+  --personal-yellow: #ffd703;
+  --personal-pink: #ec4899;
+  --personal-peach: #fff2ec;
+  color: var(--personal-ink);
+  background: #fff;
+}
+
+.personalPage h1,
+.personalPage h2,
+.personalPage h3,
+.personalPage p,
+.personalLead {
+  width: auto;
+}
+
+.personalPage h1,
+.personalPage h2,
+.personalPage h3 {
+  font-family: "Signate", "Poppins", sans-serif;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.personalLead,
+.personalSectionHead p,
+.personalWhyHead p,
+.personalWhyGrid p,
+.personalServiceList p,
+.personalAudienceList p,
+.personalPlatformList p,
+.personalStepList p,
+.personalOutcomesHead p,
+.personalOutcomeSlide p,
+.personalChooseList p,
+.personalCta p {
+  color: #474747;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.personalHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(14rem, 0.62fr);
+  gap: 3.5rem;
+  align-items: center;
+  padding-top: 8.5rem;
+  padding-bottom: 4.5rem;
+}
+
+.personalHero h1 {
+  max-width: none;
+  font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  line-height: 0.96;
+}
+
+.personalLead {
+  max-width: 38rem;
+  margin-top: 1.3rem;
+}
+
+.personalActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 1.8rem;
+}
+
+.personalButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1.35rem;
+  background: var(--personal-yellow);
+  color: var(--personal-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.personalTextLink {
+  color: var(--personal-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.personalHeroVisual {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 22rem);
+  margin: 0;
+}
+
+.personalHeroVisual::before {
+  content: "";
+  position: absolute;
+  inset: 1.4rem -1.1rem -1.1rem 1.6rem;
+  border-radius: 2.2rem;
+  background: var(--personal-purple);
+}
+
+.personalHeroVisual img,
+.personalContentVisual img,
+.personalLeadershipVisual img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.personalHeroVisual img {
+  width: 100%;
+  height: auto;
+  max-height: 26rem;
+  aspect-ratio: 4 / 5;
+  border-radius: 2rem;
+}
+
+.personalWhy {
+  padding: 5rem 0 5.4rem;
+  background: var(--personal-peach);
+}
+
+.personalWhyHead {
+  max-width: 44rem;
+  margin: 0 auto 2.6rem;
+  text-align: center;
+}
+
+.personalWhyHead h2,
+.personalSectionHead h2,
+.personalOutcomesHead h2,
+.personalCta h2 {
+  font-size: clamp(2rem, 3.4vw, 3.3rem);
+  line-height: 1.02;
+}
+
+.personalWhyHead p,
+.personalSectionHead p {
+  margin-top: 1rem;
+}
+
+.personalWhyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.personalWhyGrid article {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  min-height: 100%;
+  padding: 1.85rem 1.7rem 1.95rem;
+  border-radius: 1.8rem;
+  background: #fff;
+}
+
+.personalWhyTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.personalWhyGrid article:nth-child(1) {
+  background: var(--personal-yellow);
+  border-radius: 2.1rem 2.1rem 2.1rem 0.55rem;
+}
+
+.personalWhyGrid article:nth-child(2) {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(45, 35, 35, 0.08);
+}
+
+.personalWhyGrid article:nth-child(3) {
+  background: var(--personal-purple);
+  color: #fff;
+  border-radius: 1.8rem 0.55rem 1.8rem 1.8rem;
+}
+
+.personalWhyGrid article:nth-child(3) p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.personalWhyGrid article:nth-child(4) {
+  background: var(--personal-ink);
+  color: #fff;
+  border-radius: 0.55rem 1.8rem 1.8rem 1.8rem;
+}
+
+.personalWhyGrid article:nth-child(4) p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.personalWhyGrid span {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--personal-ink);
+}
+
+.personalWhyGrid span svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.personalWhyGrid article:nth-child(2) span {
+  background: #efe9ff;
+  color: var(--personal-purple);
+}
+
+.personalWhyGrid article:nth-child(3) span {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.personalWhyGrid article:nth-child(4) span {
+  background: rgba(255, 215, 3, 0.16);
+  color: var(--personal-yellow);
+}
+
+.personalWhyGrid h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.12;
+}
+
+.personalWhyGrid p {
+  margin: 0;
+}
+
+.personalServiceList h3,
+.personalAudienceList h3,
+.personalOutcomeSlide h3,
+.personalChooseList h3,
+.personalStepList h3 {
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  line-height: 1.15;
+}
+
+.personalServiceList p,
+.personalAudienceList p,
+.personalOutcomeSlide p,
+.personalChooseList p,
+.personalStepList p {
+  margin-top: 0.55rem;
+}
+
+.personalServices,
+.personalProcess,
+.personalChoose {
+  padding: 4.8rem 0 5.2rem;
+}
+
+.personalSectionHead {
+  max-width: 46rem;
+  margin-bottom: 2.2rem;
+}
+
+.personalServicesHead {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.4rem;
+  text-align: center;
+}
+
+.personalContentVisual {
+  position: relative;
+  margin: 0 0 2.6rem;
+  padding: 0 0.85rem 0.85rem 0;
+  overflow: visible;
+}
+
+.personalContentVisual::before {
+  content: "";
+  position: absolute;
+  inset: 1rem 0 0 1.15rem;
+  border-radius: 2.2rem;
+  background: var(--personal-purple);
+}
+
+.personalContentVisual img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  max-height: 20.5rem;
+  aspect-ratio: 16 / 6.2;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: 2rem;
+}
+
+.personalServiceList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(45, 35, 35, 0.12);
+}
+
+.personalServiceList article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.45rem 1.4rem 1.5rem 0;
+  border-bottom: 1px solid rgba(45, 35, 35, 0.12);
+}
+
+.personalServiceList article:nth-child(odd) {
+  padding-right: 1.8rem;
+  border-right: 1px solid rgba(45, 35, 35, 0.12);
+}
+
+.personalServiceList article:nth-child(even) {
+  padding-left: 1.8rem;
+  padding-right: 0;
+}
+
+.personalServiceList article:last-child {
+  grid-column: 1 / -1;
+  padding-right: 0;
+  padding-left: 0;
+  border-right: 0;
+}
+
+.personalServiceList span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--personal-yellow);
+  color: var(--personal-ink);
+}
+
+.personalServiceList article:nth-child(even) span {
+  background: #efe9ff;
+  color: var(--personal-purple);
+}
+
+.personalServiceList article:last-child span {
+  background: var(--personal-ink);
+  color: var(--personal-yellow);
+}
+
+.personalServiceList span svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.personalServiceList h3 {
+  font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+}
+
+.personalServicesAction {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.2rem;
+}
+
+.personalAudience {
+  padding: 4.8rem 0 5.2rem;
+  background: var(--personal-peach);
+}
+
+.personalAudienceHead {
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.4rem;
+  text-align: center;
+}
+
+.personalAudienceList {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.personalAudienceList article {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  min-height: 100%;
+  padding: 1.7rem 1.5rem 1.8rem;
+  border-radius: 1.8rem;
+  background: #fff;
+}
+
+.personalAudienceList article:nth-child(1),
+.personalAudienceList article:nth-child(2) {
+  grid-column: span 3;
+  padding: 2rem 1.8rem 2.1rem;
+}
+
+.personalAudienceList article:nth-child(3),
+.personalAudienceList article:nth-child(4),
+.personalAudienceList article:nth-child(5) {
+  grid-column: span 2;
+}
+
+.personalAudienceList article:nth-child(1) {
+  background: var(--personal-ink);
+  color: #fff;
+  border-radius: 2.1rem 2.1rem 2.1rem 0.55rem;
+}
+
+.personalAudienceList article:nth-child(1) p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.personalAudienceList article:nth-child(2) {
+  background: var(--personal-yellow);
+  border-radius: 2.1rem 2.1rem 0.55rem 2.1rem;
+}
+
+.personalAudienceList article:nth-child(3) {
+  box-shadow: inset 0 0 0 1.5px rgba(45, 35, 35, 0.08);
+}
+
+.personalAudienceList article:nth-child(4) {
+  background: var(--personal-purple);
+  color: #fff;
+  border-radius: 1.8rem 0.55rem 1.8rem 1.8rem;
+}
+
+.personalAudienceList article:nth-child(4) p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.personalAudienceList article:nth-child(5) {
+  border-radius: 0.55rem 1.8rem 1.8rem 1.8rem;
+  box-shadow: inset 0 0 0 1.5px rgba(45, 35, 35, 0.08);
+}
+
+.personalAudienceList span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 1rem;
+  background: #efe9ff;
+  color: var(--personal-purple);
+}
+
+.personalAudienceList span svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.personalAudienceList article:nth-child(1) span {
+  background: rgba(255, 215, 3, 0.16);
+  color: var(--personal-yellow);
+}
+
+.personalAudienceList article:nth-child(2) span {
+  background: #fff;
+  color: var(--personal-ink);
+}
+
+.personalAudienceList article:nth-child(4) span {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.personalAudienceList h3 {
+  font-size: clamp(1.45rem, 2.1vw, 1.95rem);
+  line-height: 1.12;
+}
+
+.personalAudienceList article:nth-child(1) h3,
+.personalAudienceList article:nth-child(2) h3 {
+  font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+}
+
+.personalAudienceList p {
+  margin: 0;
+}
+
+.personalPlatforms {
+  padding: 4.6rem 0 5rem;
+  background: var(--personal-ink);
+  color: #fff;
+}
+
+.personalPlatforms .personalSectionHead p,
+.personalPlatformList p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.personalPlatformList {
+  display: grid;
+  gap: 0;
+}
+
+.personalPlatformList article {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.42fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.personalPlatformList article:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.personalPlatformName {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.personalPlatformName span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 215, 3, 0.14);
+  color: var(--personal-yellow);
+}
+
+.personalPlatformName span svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.personalPlatformList h3 {
+  color: var(--personal-yellow);
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  line-height: 1;
+}
+
+.personalProcessHead {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.6rem;
+  text-align: center;
+}
+
+.personalStepList {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0.4rem 0 0;
+  list-style: none;
+}
+
+.personalStepList::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.8rem;
+  bottom: 1.4rem;
+  width: 3px;
+  background: var(--personal-yellow);
+  transform: translateX(-50%);
+}
+
+.personalStepList li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.6rem minmax(0, 1fr);
+  align-items: start;
+  padding: 0 0 1.8rem;
+}
+
+.personalStepMarker {
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  background: var(--personal-purple);
+  color: #fff;
+  font-family: "Signate", "Poppins", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 900;
+  box-shadow: 0 0 0 6px #fff;
+}
+
+.personalStepList li:nth-child(even) .personalStepMarker {
+  background: var(--personal-ink);
+  color: var(--personal-yellow);
+}
+
+.personalStepCopy {
+  padding: 0.35rem 1.5rem 0.2rem 0;
+}
+
+.personalStepList li:nth-child(odd) .personalStepCopy {
+  grid-column: 1;
+  text-align: right;
+}
+
+.personalStepList li:nth-child(even) .personalStepCopy {
+  grid-column: 3;
+  padding: 0.35rem 0 0.2rem 1.5rem;
+}
+
+.personalStepList h3 {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+.personalOutcomes {
+  padding: 4.8rem 0 5.2rem;
+  background: var(--personal-peach);
+}
+
+.personalOutcomesHead {
+  max-width: 44rem;
+  margin: 0 auto 2.4rem;
+  text-align: center;
+}
+
+.personalOutcomesHead p {
+  margin-top: 1rem;
+}
+
+.personalOutcomeStage {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.78fr) minmax(0, 1.22fr);
+  gap: 1.2rem;
+  align-items: stretch;
+}
+
+.personalLeadershipVisual {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  min-height: 24rem;
+  border-radius: 2rem 4.2rem 2rem 2rem;
+}
+
+.personalLeadershipVisual img {
+  height: 100%;
+  min-height: 24rem;
+  aspect-ratio: auto;
+}
+
+.personalOutcomeDeck {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: #fff;
+  touch-action: pan-y;
+}
+
+.personalOutcomeTrack {
+  display: flex;
+  flex: 1;
+  transition: transform 0.45s ease;
+}
+
+.personalOutcomeSlide {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 18.5rem;
+  padding: 1.8rem 2rem 1.4rem;
+}
+
+.personalOutcomeSlide:nth-child(1) {
+  background: var(--personal-yellow);
+}
+
+.personalOutcomeSlide:nth-child(2) {
+  background: #fff;
+}
+
+.personalOutcomeSlide:nth-child(3) {
+  background: var(--personal-purple);
+  color: #fff;
+}
+
+.personalOutcomeSlide:nth-child(4) {
+  background: var(--personal-ink);
+  color: #fff;
+}
+
+.personalOutcomeSlide:nth-child(5) {
+  background: #fff;
+}
+
+.personalOutcomeIndex {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-bottom: 1.4rem;
+  font-family: "Signate", "Poppins", sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.personalOutcomeIndex small {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.personalOutcomeSlide h3 {
+  max-width: 16ch;
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+}
+
+.personalOutcomeSlide p {
+  max-width: 34rem;
+  margin-top: 0.8rem;
+}
+
+.personalOutcomeSlide:nth-child(3) p,
+.personalOutcomeSlide:nth-child(4) p {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.personalOutcomeControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem 1.1rem;
+  background: #fff;
+}
+
+.personalOutcomeArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--personal-ink);
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+.personalOutcomeDots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.personalOutcomeDots button {
+  width: 0.7rem;
+  height: 0.7rem;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(45, 35, 35, 0.18);
+}
+
+.personalOutcomeDots button.isActive {
+  width: 1.7rem;
+  background: var(--personal-purple);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personalOutcomeTrack {
+    transition: none;
+  }
+}
+
+.personalChooseHead {
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.4rem;
+  text-align: center;
+}
+
+.personalChooseList {
+  display: grid;
+  gap: 0;
+}
+
+.personalChooseList article {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr);
+  gap: 1.2rem 1.6rem;
+  align-items: start;
+  padding: 1.5rem 0 1.6rem;
+  border-top: 1px solid rgba(45, 35, 35, 0.12);
+}
+
+.personalChooseList article:last-child {
+  border-bottom: 1px solid rgba(45, 35, 35, 0.12);
+}
+
+.personalChooseList article:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) 3.6rem;
+  padding-left: 14%;
+  text-align: right;
+}
+
+.personalChooseIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: var(--personal-yellow);
+  color: var(--personal-ink);
+}
+
+.personalChooseIcon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.personalChooseList article:nth-child(even) .personalChooseIcon {
+  order: 2;
+  background: #efe9ff;
+  color: var(--personal-purple);
+}
+
+.personalChooseList h3 {
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+}
+
+.personalChooseList p {
+  max-width: 38rem;
+}
+
+.personalChooseList article:nth-child(even) p {
+  margin-left: auto;
+}
+
+.personalCta {
+  padding: 4.4rem 0;
+  background: var(--personal-yellow);
+}
+
+.personalCtaInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto;
+  gap: 2rem;
+  align-items: center;
+}
+
+.personalCta p + p {
+  margin-top: 0.8rem;
+}
+
+.personalCta .personalButton {
+  background: var(--personal-ink);
+  color: #fff;
+}
+
+@media (max-width: 980px) {
+  .personalHero,
+  .personalOutcomeStage,
+  .personalCtaInner,
+  .personalPlatformList article {
+    grid-template-columns: 1fr;
+  }
+
+  .personalAudienceList {
+    grid-template-columns: 1fr;
+  }
+
+  .personalAudienceList article:nth-child(1),
+  .personalAudienceList article:nth-child(2),
+  .personalAudienceList article:nth-child(3),
+  .personalAudienceList article:nth-child(4),
+  .personalAudienceList article:nth-child(5) {
+    grid-column: auto;
+  }
+
+  .personalStepList::before {
+    left: 1.45rem;
+    transform: none;
+  }
+
+  .personalStepList li {
+    grid-template-columns: 3.2rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .personalStepMarker {
+    grid-column: 1;
+    width: 3.2rem;
+    height: 3.2rem;
+    font-size: 1.2rem;
+  }
+
+  .personalStepList li:nth-child(odd) .personalStepCopy,
+  .personalStepList li:nth-child(even) .personalStepCopy {
+    grid-column: 2;
+    padding: 0.2rem 0 0;
+    text-align: left;
+  }
+
+  .personalHero {
+    padding-top: 7.2rem;
+    gap: 2.2rem;
+  }
+
+  .personalHeroVisual {
+    justify-self: start;
+    width: min(100%, 20rem);
+  }
+
+  .personalHero h1 {
+    max-width: none;
+  }
+
+  .personalHeroVisual img {
+    max-height: 24rem;
+  }
+
+  .personalContentVisual img {
+    max-height: 16rem;
+    aspect-ratio: 16 / 8;
+  }
+
+  .personalLeadershipVisual {
+    min-height: 0;
+  }
+
+  .personalLeadershipVisual img {
+    height: auto;
+    min-height: 0;
+    max-height: 22rem;
+    aspect-ratio: 16 / 10;
+  }
+
+  .personalOutcomeSlide {
+    min-height: 15.5rem;
+    padding: 1.5rem 1.3rem 1.2rem;
+  }
+
+  .personalServiceList,
+  .personalWhyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .personalChooseList article,
+  .personalChooseList article:nth-child(even) {
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    padding-left: 0;
+    text-align: left;
+  }
+
+  .personalChooseList article:nth-child(even) .personalChooseIcon {
+    order: 0;
+  }
+
+  .personalChooseList article:nth-child(even) p {
+    margin-left: 0;
+  }
+
+  .personalServiceList article:nth-child(odd),
+  .personalServiceList article:nth-child(even),
+  .personalServiceList article:last-child {
+    padding-left: 0;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .personalHero,
+  .personalWhy,
+  .personalServices,
+  .personalAudience,
+  .personalPlatforms,
+  .personalProcess,
+  .personalOutcomes,
+  .personalChoose,
+  .personalCta {
+    padding-top: 3.2rem;
+    padding-bottom: 3.2rem;
+  }
+
+  .personalHero {
+    padding-top: 6.6rem;
+    gap: 0;
+  }
+
+  .personalHeroVisual {
+    display: none;
+  }
+
+  .personalHero h1 {
+    font-size: clamp(2.1rem, 11vw, 2.8rem);
+  }
+
+  .personalLeadershipVisual img {
+    max-height: 16rem;
+    aspect-ratio: 16 / 10;
+  }
+
+  .personalOutcomeSlide {
+    min-height: 15rem;
+  }
+
+  .personalContentVisual img {
+    max-height: 13.5rem;
+    aspect-ratio: 16 / 9;
+  }
+
+  .personalWhyGrid h3,
+  .personalServiceList h3,
+  .personalAudienceList h3,
+  .personalAudienceList article:nth-child(1) h3,
+  .personalAudienceList article:nth-child(2) h3,
+  .personalOutcomeSlide h3,
+  .personalChooseList h3,
+  .personalStepList h3,
+  .personalPlatformList h3 {
+    font-size: 1.35rem;
   }
 }

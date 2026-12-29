@@ -14,6 +14,7 @@ import {
   GoogleAdsAgency,
   MetaAdsAgency,
   SocialMediaMarketing,
+  PersonalBrandingAgency,
   Home,
   NotFound,
   OurApproach,
@@ -61,6 +62,10 @@ function AppRoutes() {
         <Route
           path="/social-media-marketing-agency"
           element={<SocialMediaMarketing />}
+        />
+        <Route
+          path="/personal-branding-agency"
+          element={<PersonalBrandingAgency />}
         />
         <Route path="/contact" element={<Contact />} />
 

@@ -32,7 +32,6 @@ export const serviceMenu = [
     label: "PERFORMANCE MARKETING",
     items: [
       { label: "Google Ads", to: "/google-ads-agency" },
-      { label: "PPC Advertising" },
       { label: "Meta Ads (Facebook & Instagram)", to: "/meta-ads-agency" },
     ],
   },
@@ -40,7 +39,7 @@ export const serviceMenu = [
 
 export const serviceLinks = [
   { label: "Social Media Marketing", to: "/social-media-marketing-agency" },
-  { label: "Personal Branding" },
+  { label: "Personal Branding", to: "/personal-branding-agency" },
 ];
 
 export function ServiceChevron() {
@@ -106,10 +105,16 @@ function Header() {
   const lastScrollY = useRef(0);
   const desktopServicesRef = useRef(null);
   const mobileServicesRef = useRef(null);
+  const mobileMenuRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
+
+      if (document.documentElement.classList.contains("mobile-menu-open")) {
+        lastScrollY.current = currentScrollY;
+        return;
+      }
 
       // Show header when scrolling up
       if (currentScrollY < lastScrollY.current) {
@@ -128,13 +133,28 @@ function Header() {
   }, []);
 
   useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.documentElement.classList.add("mobile-menu-open");
+    document.body.style.overflow = "hidden";
+    setShowHeader(true);
+
+    return () => {
+      document.documentElement.classList.remove("mobile-menu-open");
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
+
+  useEffect(() => {
     if (!servicesOpen) return undefined;
 
     const onPointerDown = (event) => {
       const target = event.target;
       if (
         desktopServicesRef.current?.contains(target) ||
-        mobileServicesRef.current?.contains(target)
+        mobileServicesRef.current?.contains(target) ||
+        mobileMenuRef.current?.contains(target)
       ) {
         return;
       }
@@ -159,7 +179,7 @@ function Header() {
   };
 
   return (
-    <header className={`container header ${showHeader ? "visible" : "hidden"}`}>
+    <header className={`container header ${showHeader || menuOpen ? "visible" : "hidden"}`}>
       <Link className="headerLogo" to="/" aria-label="Growbrandz">
         <svg className="logo" viewBox="0 0 97 48" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M22.661 16.7455V24.4677H16.7627V17.2693H16.5932L15.5085 23.1159C15.339 24.0171 14.7966 24.4677 13.8814 24.4677H11.4915C7.77401 24.4677 4.92655 23.4201 2.94915 21.3248C0.983051 19.2182 0 16.1823 0 12.217C0 8.27419 0.988701 5.25515 2.9661 3.15985C4.9435 1.05328 7.78531 0 11.4915 0C14.9718 0 17.6723 0.918103 19.5932 2.75431C21.5254 4.57925 22.548 7.20401 22.661 10.6286H16.5593C16.4463 8.9501 15.9774 7.71094 15.1525 6.91112C14.3277 6.1113 13.1073 5.71139 11.4915 5.71139C9.61582 5.71139 8.24294 6.23521 7.37288 7.28287C6.50282 8.33052 6.0678 9.97522 6.0678 12.217C6.0678 14.47 6.50282 16.1259 7.37288 17.1849C8.24294 18.2325 9.60452 18.7563 11.4576 18.7563H11.7288C12.6215 18.7563 13.1751 18.3733 13.3898 17.6073L13.4915 17.2693H10.7966V11.7269H17.6271C19.2768 11.7269 20.5254 12.155 21.3729 13.0112C22.2316 13.856 22.661 15.1008 22.661 16.7455Z" fill="currentColor" />
@@ -208,8 +228,12 @@ function Header() {
           <rect width="48" height="48" rx="24" fill="white" />
           <path d="M15 30V28H33V30H15ZM15 25V23H33V25H15ZM15 20V18H33V20H15Z" fill="#6842EF" />
         </svg>
-        <div className={`mobileMenu ${menuOpen ? "open" : ""}`}>
-          <div className="menuCover">
+        <div
+          className={`mobileMenu ${menuOpen ? "open" : ""}`}
+          ref={mobileMenuRef}
+          data-lenis-prevent
+        >
+          <div className="menuCover" data-lenis-prevent>
             <svg className="close" onClick={() => setMenuOpen(false)} width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="48" height="48" rx="24" fill="white" />
               <path d="M16.8 33L15 31.2L22.2 24L15 16.8L16.8 15L24 22.2L31.2 15L33 16.8L25.8 24L33 31.2L31.2 33L24 25.8L16.8 33Z" fill="#6842EF" />
