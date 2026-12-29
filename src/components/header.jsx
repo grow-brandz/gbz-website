@@ -40,7 +40,7 @@ export const serviceMenu = [
 
 export const serviceLinks = [
   { label: "Social Media Marketing", to: "/social-media-marketing-agency" },
-  { label: "Personal Branding" },
+  { label: "Personal Branding", to: "/personal-branding-agency" },
 ];
 
 export function ServiceChevron() {
