@@ -1725,7 +1725,9 @@ h4.d2c {
 }
 
 html.form-modal-open,
-html.form-modal-open body {
+html.form-modal-open body,
+html.mobile-menu-open,
+html.mobile-menu-open body {
   overflow: hidden !important;
 }
 
@@ -5177,6 +5179,8 @@ button.d2cExploreSoon {
     overflow: auto;
     transform: translateY(400px);
     opacity: 0;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     transition:
       transform 0.35s ease,
       opacity 0.35s ease;
@@ -18670,6 +18674,12 @@ html body .personalPage .homeFAQ {
   background: #fff;
 }
 
+.personalWhyTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
 .personalWhyGrid article:nth-child(1) {
   background: var(--personal-yellow);
   border-radius: 2.1rem 2.1rem 2.1rem 0.55rem;
@@ -18702,6 +18712,7 @@ html body .personalPage .homeFAQ {
 
 .personalWhyGrid span {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   width: 3.15rem;
@@ -18732,6 +18743,7 @@ html body .personalPage .homeFAQ {
 }
 
 .personalWhyGrid h3 {
+  margin: 0;
   font-size: clamp(1.45rem, 2.2vw, 1.9rem);
   line-height: 1.12;
 }

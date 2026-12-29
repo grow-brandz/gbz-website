@@ -2,7 +2,10 @@ import { useRef, useState } from "react";
 import ContactFormModal from "../components/contactFormModal";
 import Divider from "../components/divider";
 import GrowthStories from "../components/GrowthStories";
+import JaferSection from "../components/JaferSection";
 import ServiceFaq from "../components/ServiceFaq";
+import { getHomeData } from "../services/api";
+import { useSsrPageData } from "../hooks/useSsrPageData";
 import { getServicePageContent } from "../content/servicePageContent";
 import { ServicePageContent } from "../components/ServicePageContent";
 import personalHero from "../assets/img/personal/personal-hero-identity.jpg";
@@ -200,6 +203,8 @@ function PersonalBrandingAgency() {
   const [formOpen, setFormOpen] = useState(false);
   const [outcomeSlide, setOutcomeSlide] = useState(0);
   const outcomeTouchX = useRef(null);
+  const homeData = useSsrPageData("/", getHomeData);
+  const story = homeData?.our_story;
   const openForm = () => setFormOpen(true);
   const showOutcome = (next) => {
     const total = outcomes.length;
@@ -246,8 +251,10 @@ function PersonalBrandingAgency() {
             <div className="personalWhyGrid">
               {reasons.map((item, index) => (
                 <article key={item.title}>
-                  <span aria-hidden="true">{reasonIcons[index]}</span>
-                  <h3>{item.title}</h3>
+                  <div className="personalWhyTitle">
+                    <span aria-hidden="true">{reasonIcons[index]}</span>
+                    <h3>{item.title}</h3>
+                  </div>
                   <p>{item.text}</p>
                 </article>
               ))}
@@ -349,6 +356,33 @@ function PersonalBrandingAgency() {
             </ol>
           </div>
         </section>
+
+        <Divider
+          bgColor="#FFD703"
+          fillColor="#FFFFFF"
+          boxStroke="#000000"
+          gridStroke="#FFFFFF"
+        />
+
+        <section className="personalCta">
+          <div className="container personalCtaInner">
+            <div>
+              <h2>{ctaTitle}</h2>
+              <p>{ctaLead}</p>
+              <p>{ctaSupport}</p>
+            </div>
+            <button type="button" className="personalButton" onClick={openForm}>
+              Book your free consultation <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <Divider
+          bgColor="#FFF2EC"
+          fillColor="#FFD703"
+          boxStroke="#000000"
+          gridStroke="#000000"
+        />
 
         <section className="personalOutcomes">
           <div className="container">
@@ -465,21 +499,10 @@ function PersonalBrandingAgency() {
           gridStroke="#FFFFFF"
         />
 
-        <section className="personalCta">
-          <div className="container personalCtaInner">
-            <div>
-              <h2>{ctaTitle}</h2>
-              <p>{ctaLead}</p>
-              <p>{ctaSupport}</p>
-            </div>
-            <button type="button" className="personalButton" onClick={openForm}>
-              Book your free consultation <span aria-hidden="true">↗</span>
-            </button>
-          </div>
-        </section>
+        <JaferSection story={story} onBook={openForm} />
 
         <Divider
-          bgColor="#6842EF"
+          bgColor="#EC4899"
           fillColor="#FFD703"
           boxStroke="#000000"
           gridStroke="#000000"
